@@ -4,6 +4,10 @@
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing any code. Heed deprecation notices.
 <!-- END:nextjs-agent-rules -->
 
+# Website Architecture V2.0
+
+Before any website redesign, navigation or information architecture work, read [docs/website-architecture-v2.md](docs/website-architecture-v2.md): approved roadmap, scope boundaries, release status and the only authorized next assignment. Update it in the same pull request.
+
 # Shared development rules (Claude Code and Codex)
 
 These apply to every agent working in this repository. Procedure: [docs/WORKFLOW.md](docs/WORKFLOW.md). Release and rollback detail: [DEPLOY.md](DEPLOY.md).
