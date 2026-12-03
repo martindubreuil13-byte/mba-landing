@@ -10,7 +10,7 @@ An incremental evolution of the existing website, not a rebuild. It aims to impr
 |---|---|
 | Last accepted release | Phase 01, live. **Personally tested and accepted by the owner.** |
 | Current release | Phase 02, navigation clustering, on `feat/navigation-clustering` |
-| State | **Visual preview approved by the owner, 2026-12-03.** Awaiting controlled production release by Codex: [handover](website-architecture-v2/phase-02-release-handover.md). Not merged, not deployed |
+| State | **Released and smoke-tested in production, 2026-12-03. Awaiting the owner's personal production validation and acceptance.** [Handover and execution record](website-architecture-v2/phase-02-release-handover.md) |
 | Next authorized assignment | **None beyond Phase 02.** Do not start Phase 03 without a new brief |
 
 ## Roadmap
@@ -19,7 +19,7 @@ An incremental evolution of the existing website, not a rebuild. It aims to impr
 |---|---|---|
 | 00 | Baseline and targeted audit | Accepted 2026-12-03 |
 | 01 | Navigation visual identity | Live; accepted by the owner |
-| 02 | Navigation interaction and information clustering | Visual preview approved; release pending |
+| 02 | Navigation interaction and information clustering | Live; owner production acceptance pending |
 | 03 | Knowledge Hub | Not authorized |
 | 04 | Library | Not authorized |
 | 05 | Academy | Not authorized |
@@ -138,7 +138,10 @@ Screenshots: [homepage, Architecture open](website-architecture-v2/phase-02/desk
 
 ## Production baseline
 
-- Live release: Phase 01, merge `0d455c7c73e81856caf7b4cddc8faef1ec3e01e5` ([PR #14](https://github.com/martindubreuil13-byte/mba-landing/pull/14)), deployment `dpl_HnjHnEfhzmX2K5VKCJeKeak2oejQ`, [deployment URL](https://mba-site-cz5zwsdmz-martindubreuil13-bytes-projects.vercel.app). Personally tested and accepted by the owner.
+- Current live release: Phase 02, merge `671d848cd72ddef2f0322bbd0c4187384f9c8295` ([PR #16](https://github.com/martindubreuil13-byte/mba-landing/pull/16)), deployment `dpl_8f4QrSF2kymCEh1b3aATdDuhr1Ne`, [deployment URL](https://mba-site-jqcx561e0-martindubreuil13-bytes-projects.vercel.app). Vercel **Ready / Current** on `modernbusinessarchitect.com`; owner production acceptance is pending.
+- Phase 02 safeguards: `autoAssignCustomDomains=false` confirmed before merge, on the Ready staged build and after promotion/restoration. Phase 01 stayed live until the separately approved promotion. No other saved configuration or flags were changed.
+
+- Previous accepted release and Phase 02 rollback target: Phase 01, merge `0d455c7c73e81856caf7b4cddc8faef1ec3e01e5` ([PR #14](https://github.com/martindubreuil13-byte/mba-landing/pull/14)), deployment `dpl_HnjHnEfhzmX2K5VKCJeKeak2oejQ`, [deployment URL](https://mba-site-cz5zwsdmz-martindubreuil13-bytes-projects.vercel.app). Personally tested and accepted by the owner.
 - `main` at the start of Phase 02: `823101f` (PR #15, documentation only).
 - Rollback target recorded before the Phase 01 release: `dpl_h6oRdzAqU9QC3E3CdfJr1s7bWt1m`, commit `34be4b22e781a2e3ecf99ac434b7980b71ae8c6c`, [rollback deployment](https://mba-site-1rmye144x-martindubreuil13-bytes-projects.vercel.app).
 - `autoAssignCustomDomains=false` was confirmed throughout the Phase 01 release. Check it again for every release, per [WORKFLOW.md](WORKFLOW.md#6-staged-vercel-deployments-and-explicit-promotion).
@@ -149,7 +152,7 @@ Screenshots: [homepage, Architecture open](website-architecture-v2/phase-02/desk
 | Phase | Branch | Merge commit | Deployment | Accepted |
 |---|---|---|---|---|
 | 01 | `feat/nav-shell-visual-identity` (approved head `70cfec6`, code `139119a`) | `0d455c7c73e81856caf7b4cddc8faef1ec3e01e5` — PR #14 | `dpl_HnjHnEfhzmX2K5VKCJeKeak2oejQ` — Ready / Current | Accepted by the owner |
-| 02 | `feat/navigation-clustering` (approved head `3d85db7`, code `94648f6`) | not merged | not deployed | visual preview approved; release pending |
+| 02 | `feat/navigation-clustering` (approved head `3d85db7`, code `94648f6`) | `671d848cd72ddef2f0322bbd0c4187384f9c8295` — PR #16 | `dpl_8f4QrSF2kymCEh1b3aATdDuhr1Ne` — Ready / Current | Owner production validation and acceptance pending |
 
 ## Phase 01 production release — 2026-12-03
 
@@ -173,6 +176,40 @@ Later personally tested and accepted by the owner. At release time the owner rev
 - No browser console errors were captured during live navigation checks. The new deployment's error/fatal runtime-log scan returned no entries in the 15-minute window ending 09:09 UTC.
 - No form submissions, bookings, payments or email sends were performed. This was targeted browser/HTTP verification, not a repeat of the full local investigation. Safari, Firefox, physical touch devices and screen readers were not tested in this release session.
 - Release blockers: none observed. Existing technical issues below remain deferred.
+
+## Phase 02 production release — 2026-12-03
+
+### Approval and release
+
+- The owner separately approved merging PR #16 at the exact candidate `3d85db7e05f3f65a1fa38dba9aa4f35d9d42488f`. Codex merged with an expected-head check; no direct push to main.
+- GitHub PR `verify` passed in [run 47088301015](https://github.com/martindubreuil13-byte/mba-landing/actions/runs/47088301015), as did `Vercel – mba-site`. The clean, full-history candidate checkout passed `npm run release:check`: 222 protected route files and three admin tabs.
+- The production-target build of merge `671d848cd72ddef2f0322bbd0c4187384f9c8295` became Ready as `dpl_8f4QrSF2kymCEh1b3aATdDuhr1Ne`. Staged checks were reported while the domain still served Phase 01.
+- The owner then explicitly approved promoting that deployment and accepted the documented verification limitations for this frontend-only release. Codex promoted it through `mba-site`, restored `autoAssignCustomDomains=false`, and confirmed Ready / Current and the live commit.
+- Rollback remains the Ready Phase 01 deployment `dpl_HnjHnEfhzmX2K5VKCJeKeak2oejQ`, commit `0d455c7c73e81856caf7b4cddc8faef1ec3e01e5`: [rollback URL](https://mba-site-cz5zwsdmz-martindubreuil13-bytes-projects.vercel.app). It was rechecked after promotion; no rollback was performed.
+- Retained the text MBA logo. No extra application development, backend/admin/database/infrastructure changes, dependency changes or unrelated refactoring. Phase 03 is not authorized.
+
+### Targeted staged and live checks
+
+- Desktop: Architecture, Knowledge, Library, About and permanent Let's Talk render at 1280px; the 1024px staged layout has no navigation overlap. Click-open submenus and Escape passed.
+- My Approach and Pick My Brain land below the fixed bar; repeated selections were exercised on staging.
+- At 390px the current category opens expanded; category switching, Escape with focus restoration, scroll restoration, and menu close after following Free Resources & Tools passed on staging and live.
+- Let's Talk reaches `/lets-talk`. All documented destination pages render their intended headings. The Resources index shows eight real resource links; Architect Your Consulting Practice and Build The Bridge First render their content and covers.
+- Business Re-Architecture is absent from primary navigation, its footer link remains available, its URL works, and the compact bar reads RE-ARCHITECTURE.
+- All 18 sampled live endpoints returned HTTP 200. The 17 endpoints shared with the pre-release sample retained their main content and metadata; the additional real booking URL `/book/complementary-session` also loaded. The bare `/book` baseline 404 was an incomplete URL, not a regression.
+- The staged booking calendar loaded eight available days. No booking, form submission, payment or email send was made.
+- Staged admin sign-in is present; the unauthenticated staged scheduling-health endpoint returns Unauthorized.
+- No browser console errors were captured in staged/live navigation checks. No error/fatal runtime entries were returned for the new deployment in the post-promotion 15-minute scan ending 11:03 UTC.
+- The existing Vercel protection remained enabled. A connector fetch that would create a 23-hour share link was rejected by automatic review; no share link or protection change was used. The read-only cron authentication check instead used the existing signed-in browser.
+
+### Outstanding verification limitations — accepted by the owner before promotion
+
+- No authenticated MBA admin session: signed-in admin sections, provider connections, recovery heartbeat and authenticated webhook health were not inspected.
+- Unsigned webhook POST probes were not performed against the protected staged deployment.
+- Pure hover and JavaScript-disabled behavior were not independently rerun in this browser; Claude's recorded 221 local checks include those cases and failed-script fallback.
+- Safari, Firefox, physical touch devices and screen readers were not tested.
+- The known `/thinking` 320px overflow and existing V2 backlog remain deferred.
+
+The release is **not accepted on the owner's behalf**. Stop for personal production validation and acceptance. Do not begin Phase 03.
 
 ## Phase 07 visual harmonization backlog
 

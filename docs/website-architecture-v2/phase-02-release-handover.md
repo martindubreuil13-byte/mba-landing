@@ -1,5 +1,13 @@
 # Phase 02 production release handover
 
+## Execution status — 2026-12-03
+
+The owner separately approved the merge of PR #16 and promotion of the Ready production build. Phase 02 is now live at `671d848cd72ddef2f0322bbd0c4187384f9c8295`, deployment `dpl_8f4QrSF2kymCEh1b3aATdDuhr1Ne` (Ready / Current). `autoAssignCustomDomains=false` was restored and visibly confirmed. Rollback is Phase 01 deployment `dpl_HnjHnEfhzmX2K5VKCJeKeak2oejQ` at `0d455c7`.
+
+Targeted production smoke tests passed. The owner accepted the recorded verification limitations for this frontend-only release before promotion; the [V2.0 release record](../website-architecture-v2.md#phase-02-production-release--2026-12-03) lists the checks and outstanding limitations. Personal production validation and acceptance remain pending. Do not begin Phase 03.
+
+The original handover below is retained as the historical execution brief; it is not a new authorization. This documentation branch requires its own approval before merge.
+
 For Codex. Prepared by Claude Code on 2026-12-03. Read [AGENTS.md](../../AGENTS.md), [WORKFLOW.md](../WORKFLOW.md) (sections 5 to 7), [DEPLOY.md](../../DEPLOY.md) and the [V2.0 record](../website-architecture-v2.md).
 
 ## Assignment
