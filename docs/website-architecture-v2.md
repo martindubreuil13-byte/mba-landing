@@ -10,7 +10,7 @@ An incremental evolution of the existing website, not a rebuild. It aims to impr
 |---|---|
 | Last accepted release | Phase 01, live. **Personally tested and accepted by the owner.** |
 | Current release | Phase 02, navigation clustering, on `feat/navigation-clustering` |
-| State | Built and verified locally. **Awaiting owner visual approval.** Not merged, not deployed |
+| State | Pushed, CI passed, preview built. **Awaiting owner visual approval.** Not merged, not deployed |
 | Next authorized assignment | **None beyond Phase 02.** Do not start Phase 03 without a new brief |
 
 ## Roadmap
@@ -132,6 +132,8 @@ Configured in one place, [navigation-structure.ts](../app/components/navigation-
 - [Navigation.test.tsx](../app/components/Navigation.test.tsx) covers structure, destinations existing, category matching and the server-rendered fallback. Two older assertions about the previous navigation source were rewritten to check the configuration.
 - Not verified: Safari, Firefox, physical touch devices, screen readers, and the `/resources` index (needs a database).
 
+Code commit `94648f6`: GitHub `verify` passed ([run 47083362181](https://github.com/martindubreuil13-byte/mba-landing/actions/runs/47083362181)). [mba-site preview](https://mba-site-5apgavpd1-martindubreuil13-bytes-projects.vercel.app) built (Vercel sign-in required; not inspected by an agent). Later commits that change only documentation do not change the application.
+
 Screenshots: [homepage, Architecture open](website-architecture-v2/phase-02/desktop-home-architecture.png), [internal page, Knowledge open](website-architecture-v2/phase-02/desktop-internal-knowledge.png), [1024px, Library open](website-architecture-v2/phase-02/desktop-1024-library.png), [tablet menu](website-architecture-v2/phase-02/tablet-menu.png), [mobile closed](website-architecture-v2/phase-02/mobile-closed.png), [mobile menu expanded](website-architecture-v2/phase-02/mobile-menu-expanded.png), [mobile without JavaScript](website-architecture-v2/phase-02/mobile-no-javascript.png).
 
 ## Production baseline
@@ -147,7 +149,7 @@ Screenshots: [homepage, Architecture open](website-architecture-v2/phase-02/desk
 | Phase | Branch | Merge commit | Deployment | Accepted |
 |---|---|---|---|---|
 | 01 | `feat/nav-shell-visual-identity` (approved head `70cfec6`, code `139119a`) | `0d455c7c73e81856caf7b4cddc8faef1ec3e01e5` — PR #14 | `dpl_HnjHnEfhzmX2K5VKCJeKeak2oejQ` — Ready / Current | Accepted by the owner |
-| 02 | `feat/navigation-clustering` | not merged | not deployed | pending |
+| 02 | `feat/navigation-clustering` (code `94648f6`) | not merged | not deployed | pending |
 
 ## Phase 01 production release — 2026-12-03
 
