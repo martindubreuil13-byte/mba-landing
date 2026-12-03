@@ -19,9 +19,6 @@ type State =
 const INITIAL_RESULTS = 3;
 const FIELD_LABEL = "Ask a question or type a topic";
 
-/** Lets another search field on the same page hand its question to the hub presentation, so there is one search and one set of results. */
-export const PMB_SEARCH_EVENT = "pick-my-brain:search";
-
 // Private or utility pages where a site-wide discovery prompt doesn't belong.
 const EXCLUDED_PREFIXES = ["/admin", "/contact", "/transition", "/book/", "/scheduling-preview", "/resources/business-idea-reality-check/result"];
 
@@ -41,8 +38,6 @@ export default function PickMyBrain({ variant = "site" }: { variant?: "site" | "
   const ask = useAskMartin();
 
   const inputRef = React.useRef<HTMLInputElement>(null);
-  const sectionRef = React.useRef<HTMLElement>(null);
-  const headingRef = React.useRef<HTMLHeadingElement>(null);
 
   // A new page is a new context: start clean rather than carrying over the
   // previous page's search.
@@ -55,8 +50,9 @@ export default function PickMyBrain({ variant = "site" }: { variant?: "site" | "
     // eslint-disable-next-line react-hooks/exhaustive-deps -- only a change of page resets the search
   }, [pathname]);
 
-  const search = async (text: string) => {
-    const trimmed = text.replace(/\s+/g, " ").trim();
+  const runSearch = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const trimmed = query.replace(/\s+/g, " ").trim();
     if (trimmed.length < 2) {
       inputRef.current?.focus();
       return;
@@ -100,29 +96,6 @@ export default function PickMyBrain({ variant = "site" }: { variant?: "site" | "
   };
 
   const openAsk = () => ask.open(lastQuery || query);
-
-  const runSearch = (e: React.FormEvent) => {
-    e.preventDefault();
-    search(query);
-  };
-
-  const latestSearch = React.useRef(search);
-  React.useEffect(() => {
-    latestSearch.current = search;
-  });
-
-  React.useEffect(() => {
-    if (variant !== "hub") return;
-    const onRequest = (event: Event) => {
-      const text = (event as CustomEvent<string>).detail;
-      setQuery(text);
-      headingRef.current?.focus({ preventScroll: true });
-      sectionRef.current?.scrollIntoView();
-      latestSearch.current(text);
-    };
-    window.addEventListener(PMB_SEARCH_EVENT, onRequest);
-    return () => window.removeEventListener(PMB_SEARCH_EVENT, onRequest);
-  }, [variant]);
 
   if (EXCLUDED_PREFIXES.some((prefix) => pathname.startsWith(prefix))) {
     return null;
@@ -289,7 +262,7 @@ export default function PickMyBrain({ variant = "site" }: { variant?: "site" | "
 
   if (variant === "hub") {
     return (
-      <section ref={sectionRef} id="pick-my-brain" aria-labelledby="pick-my-brain-heading" className="scroll-mt-16 grid w-full grid-cols-1 bg-[#f5f1ed] text-[#1a1816] lg:grid-cols-12">
+      <section id="pick-my-brain" aria-labelledby="pick-my-brain-heading" className="scroll-mt-16 grid w-full grid-cols-1 bg-[#f5f1ed] text-[#1a1816] lg:grid-cols-12">
         <div className="relative overflow-hidden bg-[#6b1f1f] px-6 py-16 text-[#f5f1ed] md:px-12 md:py-24 lg:col-span-5 lg:px-16 lg:py-28">
           {/* Drafting construction: two arcs struck from one corner, with their axes. */}
           <svg aria-hidden="true" viewBox="0 0 400 400" fill="none" stroke="currentColor" className="pointer-events-none absolute -bottom-px -right-px h-64 w-64 opacity-25 md:h-96 md:w-96">
@@ -298,7 +271,7 @@ export default function PickMyBrain({ variant = "site" }: { variant?: "site" | "
           </svg>
           <div className="relative">
             <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#f5f1ed]/75">03 — Search the writing</p>
-            <h2 ref={headingRef} tabIndex={-1} id="pick-my-brain-heading" className="mt-8 text-5xl font-medium leading-[0.95] tracking-tight focus:outline-none md:text-7xl">
+            <h2 id="pick-my-brain-heading" className="mt-8 text-5xl font-medium leading-[0.95] tracking-tight md:text-7xl">
               PICK MY
               <br />
               BRAIN.
@@ -315,14 +288,13 @@ export default function PickMyBrain({ variant = "site" }: { variant?: "site" | "
 
   return (
     <section
-      ref={sectionRef}
       id="pick-my-brain"
       aria-labelledby="pick-my-brain-heading"
       className="scroll-mt-16 w-full bg-[#f5f1ed] text-[#1a1816] border-t border-[#1a1816]/8 px-6 md:px-12 lg:px-16 pt-20 pb-20 md:pt-24 md:pb-28"
     >
       <div className="max-w-6xl mx-auto">
         <div className="max-w-3xl">
-          <h2 ref={headingRef} id="pick-my-brain-heading" className="text-4xl md:text-5xl font-light leading-tight tracking-tight">
+          <h2 id="pick-my-brain-heading" className="text-4xl md:text-5xl font-light leading-tight tracking-tight">
             PICK MY BRAIN.
           </h2>
           <p className="mt-6 text-lg md:text-xl leading-relaxed text-[#1a1816]/70">{intro}</p>

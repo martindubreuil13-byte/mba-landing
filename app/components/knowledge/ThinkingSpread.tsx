@@ -1,14 +1,14 @@
 import Link from "next/link";
 import { THINKING_ARTICLES } from "@/app/lib/knowledge/thinking";
+import CollectionIndex from "./CollectionIndex";
 import { GUTTER, KICKER, MEASURE } from "./surface";
 
-const SUPPORTING = 4;
 const LIGHT_FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f5f1ed]";
 
-/** A magazine spread: the piece marked as featured in the shared list leads, with the newest others beside it. */
+/** A magazine spread: the piece marked as featured in the shared list leads, beside the index of every published piece. */
 export default function ThinkingSpread() {
   const feature = THINKING_ARTICLES.find((article) => article.featured) ?? THINKING_ARTICLES[0];
-  const supporting = THINKING_ARTICLES.filter((article) => article !== feature).slice(0, SUPPORTING);
+  const items = THINKING_ARTICLES.map((article) => ({ href: article.href, number: article.number, title: article.title, meta: `${article.category} · ${article.date}`, lead: article === feature }));
 
   return (
     <section id="thinking" aria-labelledby="thinking-heading" className={`scroll-mt-16 overflow-hidden bg-[#1a1816] py-16 text-[#f5f1ed] md:py-24 lg:py-28 ${GUTTER}`}>
@@ -40,17 +40,9 @@ export default function ThinkingSpread() {
             </Link>
           </article>
 
-          <ul className="border-t border-[#f5f1ed]/20 lg:col-span-5 lg:border-t-0 lg:pl-12 lg:pt-6">
-            {supporting.map((article) => (
-              <li key={article.href} className="border-b border-[#f5f1ed]/20 last:border-b-0">
-                <Link href={article.href} className={`group block py-9 ${LIGHT_FOCUS}`}>
-                  <p className={`text-[#f5f1ed]/65 ${KICKER}`}>{article.category} · No. {article.number}</p>
-                  <h3 className="mt-4 font-serif text-2xl leading-snug underline-offset-4 group-hover:underline group-hover:decoration-1 md:text-3xl">{article.title}</h3>
-                  <p className="mt-3 text-xs text-[#f5f1ed]/65">{article.date}</p>
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <div className="border-t border-[#f5f1ed]/20 pt-10 lg:col-span-5 lg:border-t-0 lg:pl-12 lg:pt-12">
+            <CollectionIndex id="thinking-index" label="All pieces" noun="pieces" items={items} tone="dark" />
+          </div>
         </div>
       </div>
     </section>

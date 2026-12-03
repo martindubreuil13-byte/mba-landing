@@ -5,6 +5,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import Footer from "@/app/components/Footer";
 import { ANSWERS } from "@/app/lib/knowledge/answers";
+import { TERRITORIES } from "@/app/lib/knowledge/atlas";
 import { THINKING_ARTICLES } from "@/app/lib/knowledge/thinking";
 import KnowledgePage, { metadata } from "./page";
 
@@ -23,8 +24,31 @@ const text = (html: string) => html.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&
 describe("Knowledge Hub", () => {
   it("opens with the approved words", () => {
     const words = text(main());
-    for (const line of ["Before you build, consider this.", "Questions worth asking.", "Perspectives worth exploring.", "Knowledge worth building on.", "What are you trying to figure out?"]) {
+    for (const line of ["Before you build, consider this.", "Questions worth asking.", "Perspectives worth exploring.", "Knowledge worth building on.", "Choose a territory"]) {
       expect(words).toContain(line);
+    }
+  });
+
+  it("opens on the Atlas, not on a search field", () => {
+    const opening = main().split(/<section[^>]* id="questions"/)[0];
+    expect(opening).not.toMatch(/<input|<form|<textarea/);
+    for (const territory of TERRITORIES) expect(text(opening)).toContain(territory.name.join(" "));
+  });
+
+  it("maps only published pieces onto the Atlas, and leaves none off it", () => {
+    const published = [...ANSWERS, ...THINKING_ARTICLES].map((entry) => entry.href);
+    const mapped = TERRITORIES.flatMap((territory) => territory.pieces);
+    expect(mapped.filter((href) => !published.includes(href))).toEqual([]);
+    expect(published.filter((href) => !mapped.includes(href))).toEqual([]);
+    for (const { pieces } of TERRITORIES) expect(new Set(pieces).size).toBe(pieces.length);
+    expect(new Set(TERRITORIES.map((territory) => territory.id)).size).toBe(TERRITORIES.length);
+  });
+
+  it("indexes every question and every perspective beside the leading piece", () => {
+    const html = main();
+    for (const [id, list] of [["question-index", ANSWERS], ["thinking-index", THINKING_ARTICLES]] as const) {
+      const index = new RegExp(`<ol id="${id}"[\\s\\S]*?</ol>`).exec(html)![0];
+      expect([...index.matchAll(/href="([^"]+)"/g)].map((match) => match[1])).toEqual(list.map((entry) => entry.href));
     }
   });
 
@@ -70,7 +94,7 @@ describe("Knowledge Hub", () => {
 
   it("never offers a button that cannot work yet, and keeps ids unique", () => {
     const html = main();
-    expect(html).toMatch(/<button type="submit" disabled=""[^>]*>Search/);
+    expect(html).toMatch(/<button type="button" data-expander="true" disabled=""/);
     expect(html).toMatch(/<button type="submit" disabled=""[^>]*>Send it/);
     const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((match) => match[1]);
     expect(new Set(ids).size).toBe(ids.length);

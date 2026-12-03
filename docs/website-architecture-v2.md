@@ -9,8 +9,8 @@ An incremental evolution of the existing website, not a rebuild. It aims to impr
 | | |
 |---|---|
 | Last accepted release | Phase 02, live. **Personally tested on desktop and mobile and accepted by the owner, 2026-12-03.** |
-| Current release | Phase 03A, Knowledge Hub foundation, on `feat/knowledge-hub-foundation` |
-| State | **Built, awaiting owner preview review.** Not merged, not deployed. Phase 02 is closed ([handover and execution record](website-architecture-v2/phase-02-release-handover.md)) |
+| Current release | Phase 03A, Knowledge Hub, [creative iteration 02: the Knowledge Atlas](#creative-iteration-02-the-knowledge-atlas), on `feat/knowledge-hub-foundation` |
+| State | **Iteration 02 built, awaiting owner preview review.** Not merged, not deployed. Phase 02 is closed ([handover and execution record](website-architecture-v2/phase-02-release-handover.md)) |
 | Next authorized assignment | **None beyond Phase 03A.** Do not merge, promote or start Phase 03B without explicit authorization |
 
 ## Roadmap
@@ -20,7 +20,7 @@ An incremental evolution of the existing website, not a rebuild. It aims to impr
 | 00 | Baseline and targeted audit | Accepted 2026-12-03 |
 | 01 | Navigation visual identity | Live; accepted by the owner |
 | 02 | Navigation interaction and information clustering | Live; personally accepted by the owner; formally closed 2026-12-03 |
-| 03A | Knowledge Hub foundation | Built; awaiting preview review |
+| 03A | Knowledge Hub foundation | Iteration 02 built; awaiting preview review |
 | 03B onwards | Knowledge Hub, later steps, including [adaptive knowledge organization](#knowledge-organization-principle) | Not authorized |
 | 04 | Library | Not authorized |
 | 05 | Academy | Not authorized |
@@ -152,6 +152,8 @@ The Knowledge Hub must eventually support adaptive knowledge organization rather
 State in Phase 03A: the hub has no category or tag interface, its question ledger can take any number of labels under a title, and a test holds every question to a category-free address. The `category` label on each Thinking piece is existing editorial data and is not the future set of territories.
 
 ## Phase 03A: Knowledge Hub foundation
+
+This section records iteration 01. The opening, the two indexes and the entrance search have since changed: see [iteration 02](#creative-iteration-02-the-knowledge-atlas). Everything else here still applies.
 
 Owner brief, 2026-12-03. Starting point: `main` `90c0649bd52918c76038863eacb84360be78a5aa`; production `671d848cd72ddef2f0322bbd0c4187384f9c8295`.
 
@@ -296,6 +298,48 @@ From the Phase 02 approval (owner, 2026-12-03; not a blocker for Phase 02):
   - Consider desktop, mobile and favicon variations.
 
 Why: the official asset, [mba-logo.png](../public/brand/mba-logo.png) (1254px square, opaque maroon background, with tagline), was tried unaltered in the 64px bar and does not work there: at a 48px-high logo the tagline capitals are about 2px high, and on a 375px phone the section name is cut off. The owner decided to keep the text "MBA" logo for now and **not to crop, modify or adapt the original asset**.
+
+### Creative iteration 02: the Knowledge Atlas
+
+Owner brief and refinement, 2026-12-03: keep substantially more of iteration 01; transform the opening and the relationship between knowledge territories. Iteration 01 is recoverable at the annotated tag `v2-phase03a-iteration01` (`0e6f7dda4eb7b52d99b3988a45e051c27651e15f`).
+
+#### What changed
+
+| Section | Iteration 02 |
+|---|---|
+| Opening | A single drawing sheet: the headline and seven territories on one plan, with the statement and a reading plate beside it. Choosing a territory draws its connections and opens its questions and perspectives. The search field and the "first question / first argument" band are gone |
+| 01 Questions & Answers | Featured question on the left; scrollable index of all 18 on the right |
+| 02 Thinking | The dark spread kept; featured piece on the left; scrollable index of all 14 on the right |
+| 03 Pick My Brain | Oxblood treatment kept. It is now the only search on the page, after the browsable knowledge, so there is one discovery journey and no duplicate field |
+| 04 Ask a Question | Unchanged |
+
+- Below 1024px the plan becomes an editorial index of territories (native disclosures, one open at a time). The two long indexes show five entries and open in place. Nothing scrolls inside anything else.
+- Territories are a **presentation-layer map only**, in [atlas.ts](../app/lib/knowledge/atlas.ts): no database, embeddings, clustering, URLs or stored categories. A piece may sit in several. Lines on the plan join only territories that share a piece, and the counts are real.
+- **A new Answer or Thinking piece must also be added to at least one territory**; a test fails until it is.
+- The mobile index and the reading plate take any number of territories. The desktop plan places each by hand, so adding or merging territories means setting positions.
+- Without JavaScript, desktop territories link to the question index, mobile rows still open, and both long indexes arrive complete.
+- Motion is limited to the plan settling in, the cursor moving to a chosen territory and the sheet appearing. With reduced motion there is no movement.
+
+#### Awaiting owner decision
+
+- **The territory mapping and the seven names**: an editorial judgement made for this prototype from each piece's title and description. AI & Intelligence holds one question and six perspectives.
+- New wording: the seven one-line territory descriptions in `atlas.ts`; "Choose a territory"; "Choose a territory. See what has been asked there, and what has been argued."; "Newest question"; "Newest perspective"; "Perspectives" as the Atlas's name for Thinking pieces; "Leads on to"; "Leading here"; "Knowledge Atlas, provisional edition"; "Walk the whole collection".
+- The approved search invitation "What are you trying to figure out?" is no longer on the page, following the refinement that removed the opening search.
+- The iteration 01 decisions on menu, typeface and Ask a Question remain open.
+
+#### Verification (local, 2026-12-03)
+
+- Release guard, tests (database tests off: 1,635 passed, 110 skipped), `tsc`, lint (0 errors, 41 warnings, unchanged) and production build passed.
+- 92 browser checks in headless Chrome against a local build with a local stand-in database and no email key: plan layout without overlap at 1024, 1280, 1440 and 1920px; selecting, closing and keyboard use; both indexes; the mobile index at 390 and 820px; no nested scrolling; search and both question forms; reduced motion; JavaScript disabled; internal links. No sideways overflow from 320 to 1920px. The browser script is not committed.
+- **Development issue indicator in the owner's screenshots:** the local development server reports one issue on the homepage because this checkout has no database settings ("Home: could not load the featured publication"). It is expected locally, the overlay does not exist in production, and the homepage was not changed.
+
+#### Limitations
+
+- On short desktop screens (for example 1024×768) the lowest territory sits just below the first screen. An opened sheet is taller than the plan, so its perspectives may need a scroll.
+- Safari, Firefox, physical devices and screen readers were not tested.
+- Previews still have no database: search and question sending report "Something went wrong" there.
+
+Screenshots: [desktop opening](website-architecture-v2/phase-03a/iteration-02/desktop-atlas.jpg), [territory open](website-architecture-v2/phase-03a/iteration-02/desktop-territory-open.jpg), [desktop full page](website-architecture-v2/phase-03a/iteration-02/desktop-full.jpg), [mobile opening](website-architecture-v2/phase-03a/iteration-02/mobile-opening.jpg), [mobile territory open](website-architecture-v2/phase-03a/iteration-02/mobile-territory-open.jpg), [mobile full page](website-architecture-v2/phase-03a/iteration-02/mobile-full.jpg).
 
 ## Outstanding technical issues
 

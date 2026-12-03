@@ -182,6 +182,13 @@ img {
 
 /* ANIMATIONS */
 
+/* Knowledge Atlas: the construction lines settle in. */
+@keyframes atlasFade {
+  from {
+    opacity: 0;
+  }
+}
+
 @keyframes fadeInUp {
   from {
     opacity: 0;
