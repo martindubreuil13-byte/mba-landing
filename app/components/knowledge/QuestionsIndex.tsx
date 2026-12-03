@@ -4,9 +4,10 @@ import { STATIC_DISCOVERY_RECORDS } from "@/app/lib/pick-my-brain/content";
 import { FOCUS, GUTTER, KICKER, MEASURE } from "./surface";
 
 const LISTED = 7;
-const COLUMNS = "grid grid-cols-[3.25rem_1fr] gap-x-4 md:grid-cols-[4.5rem_1fr_10rem] md:gap-x-6";
+// The middle column may shrink below its content, so whatever is later set under a title wraps inside it.
+const COLUMNS = "grid grid-cols-[3.25rem_minmax(0,1fr)] gap-x-4 md:grid-cols-[4.5rem_minmax(0,1fr)_10rem] md:gap-x-6";
 
-/** The newest question in full, then a ledger of the ones before it. The ledger's columns are where categories and sorting can arrive later. */
+/** The newest question in full, then a ledger of the ones before it. Nothing here assumes a set of categories or tags: none, one or many can follow a title. */
 export default function QuestionsIndex() {
   const [lead, ...earlier] = ANSWERS;
   const description = STATIC_DISCOVERY_RECORDS.find((record) => record.href === lead.href)?.description;

@@ -55,6 +55,10 @@ describe("Knowledge Hub", () => {
     }
   });
 
+  it("keeps every question at a permanent address that names no category", () => {
+    for (const { href } of ANSWERS) expect(href).toMatch(/^\/answers\/[a-z0-9-]+$/);
+  });
+
   it("has one Pick My Brain: its own, not a second one from the footer", () => {
     const page = render();
     const footer = renderToStaticMarkup(<Footer />);

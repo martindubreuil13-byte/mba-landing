@@ -21,7 +21,7 @@ An incremental evolution of the existing website, not a rebuild. It aims to impr
 | 01 | Navigation visual identity | Live; accepted by the owner |
 | 02 | Navigation interaction and information clustering | Live; personally accepted by the owner; formally closed 2026-12-03 |
 | 03A | Knowledge Hub foundation | Built; awaiting preview review |
-| 03B onwards | Knowledge Hub, later steps | Not authorized |
+| 03B onwards | Knowledge Hub, later steps, including [adaptive knowledge organization](#knowledge-organization-principle) | Not authorized |
 | 04 | Library | Not authorized |
 | 05 | Academy | Not authorized |
 | 06 | Business Architecture and commercial journey | Not authorized |
@@ -137,6 +137,20 @@ Code commit `94648f6`: GitHub `verify` passed ([run 47083362181](https://github.
 
 Screenshots: [homepage, Architecture open](website-architecture-v2/phase-02/desktop-home-architecture.png), [internal page, Knowledge open](website-architecture-v2/phase-02/desktop-internal-knowledge.png), [1024px, Library open](website-architecture-v2/phase-02/desktop-1024-library.png), [tablet menu](website-architecture-v2/phase-02/tablet-menu.png), [mobile closed](website-architecture-v2/phase-02/mobile-closed.png), [mobile menu expanded](website-architecture-v2/phase-02/mobile-menu-expanded.png), [mobile without JavaScript](website-architecture-v2/phase-02/mobile-no-javascript.png).
 
+## Knowledge organization principle
+
+Owner direction, 2026-12-03, for Phase 03B. Recorded only: **do not build the intelligence engine, new database structures or dynamic clustering** without authorization.
+
+The Knowledge Hub must eventually support adaptive knowledge organization rather than rely exclusively on a predefined, rigid category hierarchy.
+
+- Keep a **small, stable set of core knowledge territories**. Their names and number are not yet decided.
+- Let **AI-assisted tags, semantic relationships and emerging topic clusters** evolve as published content, questions and audience interests accumulate.
+- Clusters may form, merge, subdivide or evolve over time, **subject to human editorial approval**.
+- **Question URLs are permanent and independent of category membership.** A question stays at `/answers/<slug>` however it is classified or reclassified.
+- The interface must not assume a fixed number of categories or tags.
+
+State in Phase 03A: the hub has no category or tag interface, its question ledger can take any number of labels under a title, and a test holds every question to a category-free address. The `category` label on each Thinking piece is existing editorial data and is not the future set of territories.
+
 ## Phase 03A: Knowledge Hub foundation
 
 Owner brief, 2026-12-03. Starting point: `main` `90c0649bd52918c76038863eacb84360be78a5aa`; production `671d848cd72ddef2f0322bbd0c4187384f9c8295`.
@@ -171,7 +185,8 @@ Owner brief, 2026-12-03. Starting point: `main` `90c0649bd52918c76038863eacb8436
 
 ### Verification (local, 2026-12-03)
 
-- Release guard passed (223 route files). Tests (database tests off): 1,631 passed, 110 skipped. `tsc` clean. Lint: 0 errors, 41 warnings, the same count as before. Production build passed.
+- Release guard passed (223 route files). Tests (database tests off): 1,632 passed, 110 skipped. `tsc` clean. Lint: 0 errors, 41 warnings, the same count as before. Production build passed.
+- The question ledger was probed in the browser with 0, 1, 7 and 24 temporary labels under each title, at 320, 390 and 1440px: no sideways overflow, columns unchanged.
 - 65 browser checks in headless Chrome, at 1440 and 390px, against a local build pointed at a **local stand-in for the database** with no email key: search from the entrance, results, no-match, both question forms (validation, sending, failure), one Pick My Brain per page, anchors, menu, back navigation, the site-wide block on `/answers`, keyboard order and JavaScript disabled. All passed. Layout checked for sideways overflow from 320 to 1920px. The browser script is not committed.
 - [knowledge.test.tsx](../app/knowledge/knowledge.test.tsx) covers the approved words, section order, real links, a single Pick My Brain and disabled buttons before scripts run.
 
