@@ -35,6 +35,7 @@ export const NAV_CATEGORIES: NavCategory[] = [
     Icon: Brain,
     sections: ["/answers", "/thinking"],
     links: [
+      { href: "/knowledge", label: "Knowledge Hub" },
       { href: "/answers", label: "Questions & Answers" },
       { href: "/thinking", label: "Thinking" },
       { href: "/answers#pick-my-brain", label: "Pick My Brain" },

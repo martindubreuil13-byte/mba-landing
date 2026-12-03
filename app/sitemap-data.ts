@@ -21,6 +21,7 @@ const publicRoutes = [
   "/business-rearchitecture",
   "/resources",
   "/privacy",
+  "/knowledge",
   "/thinking",
   "/thinking/your-business-idea-is-worth-nothing",
   "/thinking/an-app-is-not-a-business",

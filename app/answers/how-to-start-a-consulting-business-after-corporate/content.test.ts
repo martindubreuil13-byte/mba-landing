@@ -43,7 +43,7 @@ describe("answer: starting a consulting business after corporate", () => {
   });
 
   it("is discoverable: index page, sitemap, llms.txt, site search and the reciprocal links", () => {
-    for (const file of ["app/answers/page.tsx", "app/sitemap-data.ts"]) assert.ok(read(file).includes(`"${PATH}"`), file);
+    for (const file of ["app/lib/knowledge/answers.ts", "app/sitemap-data.ts"]) assert.ok(read(file).includes(`"${PATH}"`), file);
     assert.ok(read("app/llms.txt/route.ts").includes(PATH));
     assert.ok(STATIC_DISCOVERY_RECORDS.some((record) => record.href === PATH && record.title === HEADLINE));
     for (const file of [

@@ -33,7 +33,7 @@ describe("structure", () => {
   it("is exactly the approved menu", () => {
     expect(NAV_CATEGORIES.map((c) => [c.label, c.links.map((l) => [l.label, l.href])])).toEqual([
       ["ARCHITECTURE", [["Business Architecture", "/answers/what-is-business-architecture"], ["My Approach", "/work#why-heading"], ["Work With Me", "/work"], ["Case Studies", "/cases"]]],
-      ["KNOWLEDGE", [["Questions & Answers", "/answers"], ["Thinking", "/thinking"], ["Pick My Brain", "/answers#pick-my-brain"]]],
+      ["KNOWLEDGE", [["Knowledge Hub", "/knowledge"], ["Questions & Answers", "/answers"], ["Thinking", "/thinking"], ["Pick My Brain", "/answers#pick-my-brain"]]],
       ["LIBRARY", [["Books & Publications", "/publications"], ["Free Resources & Tools", "/resources"]]],
       ["ABOUT", [["My Story", "/martin"]]],
     ]);
@@ -74,6 +74,7 @@ describe("desktop navigation", () => {
     ["/cases/kill-it", "architecture"],
     ["/business-rearchitecture", undefined],
     ["/answers/what-is-business-architecture", "architecture"],
+    ["/knowledge", "knowledge"],
     ["/answers", "knowledge"],
     ["/answers/how-do-i-find-a-business-idea", "knowledge"],
     ["/thinking/the-being-economy", "knowledge"],
