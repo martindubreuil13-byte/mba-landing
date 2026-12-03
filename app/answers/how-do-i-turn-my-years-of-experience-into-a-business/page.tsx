@@ -241,6 +241,11 @@ export default function AnswerPage() {
                       title: "Your Corporate Experience May Be Working Against You",
                       summary: "Why leading an established business and creating one from nothing are different games.",
                     },
+                    {
+                      href: "/answers/how-to-start-a-consulting-business-after-corporate",
+                      title: "How do I start a consulting business after years in corporate?",
+                      summary: "Choosing what to consult on when your experience covers many things, then designing a first offer and a business that fits.",
+                    },
                   ].map((item, i) => (
                     <Link key={item.href} href={item.href} className="group block">
                       <motion.div

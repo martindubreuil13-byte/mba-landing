@@ -37,6 +37,21 @@ export type DiscoveryRecord = {
 export const STATIC_DISCOVERY_RECORDS: DiscoveryRecord[] = [
   // ANSWERS
   {
+    href: "/answers/how-to-start-a-consulting-business-after-corporate",
+    type: "Answer",
+    title: "How do I start a consulting business after years in corporate?",
+    description: "How to choose what to consult on when you have experience in many things, design a first offer and build a consulting business that fits the life you want.",
+    intents: [
+      "How do I start a consulting business after years in corporate?",
+      "How do I decide what to consult on when I have experience in so many things?",
+      "How do I become an independent consultant after a corporate career?",
+      "How do I choose a consulting niche?",
+      "How do I design my first consulting offer?",
+      "I have too many skills to pick one consulting specialization",
+    ],
+    topics: ["consulting", "corporate career transition", "positioning", "specialization", "offer design", "advisory", "second act"],
+  },
+  {
     href: "/answers/can-i-start-a-business-without-risking-my-financial-future",
     type: "Answer",
     title: "Can I Start a Business Without Risking My Financial Future?",

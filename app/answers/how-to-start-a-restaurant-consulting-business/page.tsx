@@ -225,6 +225,11 @@ export default function AnswerPage() {
                       summary: "Choosing a customer, a problem and the simplest way to deliver a result before choosing a business model.",
                     },
                     {
+                      href: "/answers/how-to-start-a-consulting-business-after-corporate",
+                      title: "How do I start a consulting business after years in corporate?",
+                      summary: "Choosing what to consult on when your experience covers many things, then designing a first offer and a business that fits.",
+                    },
+                    {
                       href: "/resources/business-idea-reality-check",
                       title: "Business Idea Reality Check",
                       summary: "A free assessment to test your business idea before committing time and money.",

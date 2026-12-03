@@ -235,6 +235,11 @@ export default function AnswerPage() {
                       title: "How Do I Find a Business Idea?",
                       summary: "A practical way to find business ideas by observing real problems, desires, changes and opportunities.",
                     },
+                    {
+                      href: "/answers/how-to-start-a-consulting-business-after-corporate",
+                      title: "How do I start a consulting business after years in corporate?",
+                      summary: "Choosing what to consult on when your experience covers many things, then designing a first offer and a business that fits.",
+                    },
                   ].map((item, i) => (
                     <Link key={item.href} href={item.href} className="group block">
                       <motion.div
