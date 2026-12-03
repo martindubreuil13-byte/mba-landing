@@ -8,10 +8,10 @@ An incremental evolution of the existing website, not a rebuild. It aims to impr
 
 | | |
 |---|---|
-| Last accepted release | Phase 02, live. **Personally tested on desktop and mobile and accepted by the owner, 2026-12-03.** |
+| Last accepted release | Phase 03A, live at `db3c3ca`. **Production personally tested and accepted by the owner, 2026-12-03.** |
 | Current release | Phase 03A, [Knowledge Hub](#phase-03a-knowledge-hub), live at `db3c3ca` |
-| State | **Promoted with explicit owner approval on 2026-12-03; production verified. Awaiting owner personal validation and final acceptance.** Phase 02 remains the last accepted release. |
-| Next authorized assignment | Await owner final acceptance of Phase 03A. No Phase 03B or Phase 04 work is authorized. No further production promotion required. |
+| State | **Phase 03A formally closed following explicit owner production acceptance, 2026-12-03.** |
+| Next authorized assignment | None. Development session ended. Phase 03B and Phase 04 remain pending architectural approval. No further promotion, branch deletion or development authorized. |
 
 ## Roadmap
 
@@ -20,7 +20,7 @@ An incremental evolution of the existing website, not a rebuild. It aims to impr
 | 00 | Baseline and targeted audit | Accepted 2026-12-03 |
 | 01 | Navigation visual identity | Live; accepted by the owner |
 | 02 | Navigation interaction and information clustering | Live; personally accepted by the owner; formally closed 2026-12-03 |
-| 03A | Knowledge Hub | Live; verified; awaiting owner personal acceptance |
+| 03A | Knowledge Hub | Live; personally tested and accepted by the owner; formally closed 2026-12-03 |
 | 03B onwards | Knowledge Hub, later steps, including [adaptive knowledge organization](#knowledge-organization-principle) | Not authorized |
 | 04 | Library | Not authorized |
 | 05 | Academy | Not authorized |
@@ -380,4 +380,4 @@ Outstanding limitations, retained without changes:
 - Authenticated operational checks used the existing live Safari admin session; staged admin authentication rejection was verified separately. Full physical-device, screen-reader, cross-browser and JavaScript-disabled audits were not repeated. Earlier implementation browser checks used a stand-in database; database integration tests remain skipped.
 - Deferred product/design work remains as previously recorded. No Phase 03B or Phase 04 work was started.
 
-**Acceptance is pending.** The owner will personally validate production. Do not mark Phase 03A accepted or closed until that explicit acceptance arrives. This documentation-only record does not require another production promotion.
+**Owner acceptance and formal closure — 2026-12-03.** The owner explicitly stated: "Phase 03A production release tested and accepted by the owner." This records personal owner acceptance, not an agent inference. Phase 03A is formally closed. Production remains `db3c3ca` / `dpl_FmyLxqjakvmcXAV6oGXLPnuM3Qiw`; the recorded rollback and deployment safeguards remain in place. The owner authorized merging documentation PR #19 after documentation-only review and green checks, synchronizing local main, and ending the development session. No further production promotion or branch deletion. Phase 03B and Phase 04 remain pending architectural approval; no additional development is authorized. Outstanding limitations above remain recorded.
