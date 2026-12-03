@@ -147,8 +147,9 @@ export default function PickMyBrain() {
 
   return (
     <section
+      id="pick-my-brain"
       aria-labelledby="pick-my-brain-heading"
-      className="w-full bg-[#f5f1ed] text-[#1a1816] border-t border-[#1a1816]/8 px-6 md:px-12 lg:px-16 pt-20 pb-20 md:pt-24 md:pb-28"
+      className="scroll-mt-16 w-full bg-[#f5f1ed] text-[#1a1816] border-t border-[#1a1816]/8 px-6 md:px-12 lg:px-16 pt-20 pb-20 md:pt-24 md:pb-28"
     >
       <div className="max-w-6xl mx-auto">
         <div className="max-w-3xl">

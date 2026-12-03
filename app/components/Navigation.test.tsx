@@ -1,22 +1,17 @@
+import fs from "node:fs";
+import path from "node:path";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import Navigation from "./Navigation";
+import { NAV_CATEGORIES, NAV_CTA, activeCategory } from "./navigation-structure";
 
-/** The public navigation shell: destinations, current-page marking and section labels. Menu behaviour needs a real browser and is not covered here. */
+/** The public navigation: structure, destinations, current-page marking. Opening and closing menus needs a real browser and is not covered here. */
 const route = vi.hoisted(() => ({ pathname: "/" }));
 vi.mock("next/navigation", () => ({ usePathname: () => route.pathname }));
 
-const DESTINATIONS: [string, string][] = [
-  ["/", "HOME"],
-  ["/work", "WORK"],
-  ["/martin", "MARTIN"],
-  ["/cases", "CASES"],
-  ["/thinking", "THINKING"],
-  ["/publications", "PUBLICATIONS"],
-  ["/lets-talk", "LET&#x27;S TALK"],
-];
-
+const APP = path.resolve(__dirname, "..");
+const read = (file: string) => fs.readFileSync(path.join(APP, file), "utf8");
 const render = (pathname: string) => {
   route.pathname = pathname;
   return renderToStaticMarkup(<Navigation />);
@@ -25,69 +20,125 @@ const nav = (html: string, label: string) => new RegExp(`<nav[^>]*aria-label="${
 const links = (html: string) =>
   [...html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)].map((m) => ({
     href: /href="([^"]*)"/.exec(m[1])![1],
-    text: m[2].replace(/<[^>]+>/g, "").trim(),
-    current: m[1].includes('aria-current="page"'),
-    inner: m[2],
+    text: m[2].replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&#x27;/g, "'").trim(),
+    current: /aria-current="([^"]*)"/.exec(m[1])?.[1],
   }));
-const section = (html: string) => /<span data-section-name[^>]*>([^<]*)<\/span>/.exec(html)![1];
+const allLinks = NAV_CATEGORIES.flatMap((category) => category.links);
 
 beforeEach(() => {
   route.pathname = "/";
 });
 
-describe("desktop navigation", () => {
-  it("keeps the logo, every destination, their labels and their order", () => {
-    const all = links(nav(render("/"), "Primary navigation"));
-    expect(all.map((l) => [l.href, l.text])).toEqual([["/", "MBA"], ...DESTINATIONS]);
+describe("structure", () => {
+  it("is exactly the approved menu", () => {
+    expect(NAV_CATEGORIES.map((c) => [c.label, c.links.map((l) => [l.label, l.href])])).toEqual([
+      ["ARCHITECTURE", [["Business Architecture", "/answers/what-is-business-architecture"], ["My Approach", "/work#why-heading"], ["Work With Me", "/work"], ["Case Studies", "/cases"]]],
+      ["KNOWLEDGE", [["Questions & Answers", "/answers"], ["Thinking", "/thinking"], ["Pick My Brain", "/answers#pick-my-brain"]]],
+      ["LIBRARY", [["Books & Publications", "/publications"], ["Free Resources & Tools", "/resources"]]],
+      ["ABOUT", [["My Story", "/martin"]]],
+    ]);
+    expect(NAV_CTA).toEqual({ href: "/lets-talk", label: "LET'S TALK" });
   });
 
-  it("gives every destination except the call to action a decorative icon", () => {
-    for (const link of links(nav(render("/"), "Primary navigation")).slice(1)) {
-      if (link.href === "/lets-talk") expect(link.inner).not.toContain("<svg");
-      else expect(link.inner, link.href).toMatch(/<svg[^>]*aria-hidden="true"/);
-    }
+  it("keeps Business Re-Architecture out of the primary navigation and in the footer", () => {
+    expect(render("/")).not.toContain('href="/business-rearchitecture"');
+    expect(read("components/Footer.tsx")).toContain('href="/business-rearchitecture"');
+  });
+
+  it.each([...allLinks, NAV_CTA].map((l) => l.href))("leads somewhere real: %s", (href) => {
+    const [pathname, anchor] = href.split("#");
+    expect(fs.existsSync(path.join(APP, pathname.slice(1), "page.tsx")), pathname).toBe(true);
+    if (anchor === "why-heading") expect(read("work/page.tsx")).toMatch(/id="why-heading" className="scroll-mt-/);
+    else if (anchor === "pick-my-brain") expect(read("components/PickMyBrain.tsx")).toMatch(/id="pick-my-brain"[\s\S]{0,120}scroll-mt-/);
+    else expect(anchor).toBeUndefined();
+  });
+});
+
+describe("desktop navigation", () => {
+  it("has the logo as Home, four categories in order and the call to action; every destination is a link in the page", () => {
+    const html = nav(render("/privacy"), "Primary navigation");
+    expect(links(html).map((l) => l.href)).toEqual(["/", ...allLinks.map((l) => l.href), "/lets-talk"]);
+    expect([...html.matchAll(/tracking-\[0\.14em\]">([^<]+)</g)].map((m) => m[1])).toEqual(["ARCHITECTURE", "KNOWLEDGE", "LIBRARY", "ABOUT"]);
+    expect(links(html).some((l) => l.text === "HOME")).toBe(false);
+  });
+
+  it("gives a submenu button to categories with several destinations, and a direct link to a category with one", () => {
+    const html = nav(render("/"), "Primary navigation");
+    expect([...html.matchAll(/<button[^>]*aria-expanded="false" aria-controls="navigation-panel-([a-z]+)"/g)].map((m) => m[1])).toEqual(["architecture", "knowledge", "library"]);
+    expect(links(html).find((l) => l.href === "/martin")!.text).toBe("ABOUT");
   });
 
   it.each([
-    ["/", "/"],
-    ["/work/idea-validation", "/work"],
-    ["/martin", "/martin"],
-    ["/cases/kill-it", "/cases"],
-    ["/thinking/the-being-economy", "/thinking"],
-    ["/publications", "/publications"],
-    ["/lets-talk", "/lets-talk"],
-  ])("marks only the matching destination as current on %s", (pathname, href) => {
-    expect(links(nav(render(pathname), "Primary navigation")).filter((l) => l.current).map((l) => l.href)).toEqual([href]);
+    ["/work", "architecture"],
+    ["/work/business-re-architecture", "architecture"],
+    ["/cases/kill-it", "architecture"],
+    ["/business-rearchitecture", undefined],
+    ["/answers/what-is-business-architecture", "architecture"],
+    ["/answers", "knowledge"],
+    ["/answers/how-do-i-find-a-business-idea", "knowledge"],
+    ["/thinking/the-being-economy", "knowledge"],
+    ["/publications/some-book", "library"],
+    ["/resources/napkin-principle", "library"],
+    ["/martin", "about"],
+    ["/", undefined],
+    ["/lets-talk", undefined],
+    ["/privacy", undefined],
+    ["/workshop", undefined],
+  ])("%s belongs to %s", (pathname, id) => {
+    expect(activeCategory(pathname)?.id).toBe(id);
   });
 
-  it("marks nothing as current outside the listed destinations", () => {
-    expect(links(nav(render("/answers"), "Primary navigation")).some((l) => l.current)).toBe(false);
+  it("marks the category and the exact page, never a section anchor", () => {
+    const html = nav(render("/work"), "Primary navigation");
+    expect(html).toMatch(/aria-controls="navigation-panel-architecture" aria-current="true"/);
+    expect(html.match(/<button[^>]*aria-current/g)).toHaveLength(1);
+    expect(links(html).filter((l) => l.current).map((l) => [l.href, l.current])).toEqual([["/work", "page"]]);
+    expect(links(nav(render("/answers"), "Primary navigation")).filter((l) => l.current).map((l) => l.href)).toEqual(["/answers"]);
   });
 });
 
 describe("mobile and tablet bar", () => {
-  it("shows the logo and the Let's Talk call to action, with the menu closed", () => {
-    const bar = nav(render("/thinking"), "Mobile navigation");
-    expect(links(bar).map((l) => [l.href, l.text])).toEqual([["/", "MBA"], ["/lets-talk", "LET&#x27;S TALK"]]);
-    expect(bar).toContain('aria-expanded="false"');
-    expect(bar).not.toContain("aria-controls");
+  it("shows the logo and the Let's Talk call to action", () => {
+    const bar = nav(render("/thinking"), "Mobile navigation").replace(/<details[\s\S]*?<\/details>/, "");
+    expect(links(bar).map((l) => l.href)).toEqual(["/", "/lets-talk"]);
   });
 
   it.each([
-    ["/", "HOME"],
-    ["/work/idea-validation", "WORK"],
-    ["/martin", "MARTIN"],
-    ["/cases", "CASES"],
-    ["/thinking", "THINKING"],
-    ["/publications/some-book", "PUBLICATIONS"],
-    ["/lets-talk", "LET&#x27;S TALK"],
-    ["/answers", "ANSWERS"],
-    ["/answers/how-do-i-find-a-business-idea", "ANSWERS"],
-    ["/resources", "RESOURCES"],
-    ["/resources/napkin-principle", "RESOURCES"],
+    ["/work", "ARCHITECTURE"],
+    ["/thinking", "KNOWLEDGE"],
+    ["/resources", "LIBRARY"],
+    ["/martin", "ABOUT"],
     ["/business-rearchitecture", "RE-ARCHITECTURE"],
-    ["/privacy", "HOME"],
-  ])("names the current section on %s", (pathname, expected) => {
-    expect(section(render(pathname))).toBe(expected);
+    ["/", null],
+    ["/privacy", null],
+    ["/lets-talk", null],
+  ])("names the category on %s: %s", (pathname, label) => {
+    expect(/<span data-section-name[^>]*>([^<]*)<\/span>/.exec(render(pathname))?.[1] ?? null).toBe(label);
+  });
+});
+
+describe("server-rendered page, before or without JavaScript", () => {
+  // Static rendering is exactly what a crawler, or a visitor whose scripts do not run, receives.
+  it("contains every destination as an ordinary link, with nothing hidden inside <noscript>", () => {
+    const html = render("/");
+    for (const { href } of [...allLinks, NAV_CTA]) expect(html, href).toContain(`href="${href}"`);
+    expect(html).not.toContain("<noscript");
+  });
+
+  it("offers every destination in a native disclosure on small screens, without a dead button", () => {
+    const mobile = nav(render("/cases"), "Mobile navigation");
+    const fallback = /<details[\s\S]*?<\/details>/.exec(mobile)![0];
+    expect(links(fallback).map((l) => l.href)).toEqual(allLinks.map((l) => l.href));
+    expect(links(fallback).filter((l) => l.current).map((l) => l.href)).toEqual(["/cases"]);
+    expect(mobile).not.toContain("<button");
+  });
+
+  it("opens the desktop submenus with CSS on hover and keyboard focus", () => {
+    const panels = [...render("/").matchAll(/<div id="navigation-panel-[a-z]+" data-nav-panel="true" class="([^"]*)"/g)];
+    expect(panels).toHaveLength(3);
+    for (const [, classes] of panels) {
+      expect(classes).toContain("group-hover/item:visible");
+      expect(classes).toContain("group-focus-within/item:visible");
+    }
   });
 });

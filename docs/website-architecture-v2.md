@@ -8,17 +8,18 @@ An incremental evolution of the existing website, not a rebuild. It aims to impr
 
 | | |
 |---|---|
-| Current release | Phase 01, navigation shell, on `feat/nav-shell-visual-identity` |
-| State | Owner approved the preview and authorized release. **Promoted and verified in production on 2026-12-03; awaiting owner production validation.** |
-| Next authorized assignment | **None beyond Phase 01.** Do not start Phase 02 without a new brief |
+| Last accepted release | Phase 01, live. **Personally tested and accepted by the owner.** |
+| Current release | Phase 02, navigation clustering, on `feat/navigation-clustering` |
+| State | Built and verified locally. **Awaiting owner visual approval.** Not merged, not deployed |
+| Next authorized assignment | **None beyond Phase 02.** Do not start Phase 03 without a new brief |
 
 ## Roadmap
 
 | Phase | Scope | State |
 |---|---|---|
 | 00 | Baseline and targeted audit | Accepted 2026-12-03 |
-| 01 | Navigation visual identity | Live; awaiting owner production validation |
-| 02 | Navigation interaction and information clustering | Not authorized |
+| 01 | Navigation visual identity | Live; accepted by the owner |
+| 02 | Navigation interaction and information clustering | Awaiting visual approval |
 | 03 | Knowledge Hub | Not authorized |
 | 04 | Library | Not authorized |
 | 05 | Academy | Not authorized |
@@ -59,7 +60,7 @@ A premium, architectural visual language: contemporary editorial design with an 
 - Two tests read the component's source: `app/lib/publications/publications.guards.test.ts` and `app/business-rearchitecture/content.test.ts`.
 - The mobile menu's Close button was covered by the top bar, Escape did nothing, the page behind still scrolled and focus did not move. Fixed in Phase 01.
 
-## Phase 01 decisions
+## Phase 01 decisions (superseded in part by Phase 02)
 
 | Item | Icon |
 |---|---|
@@ -96,23 +97,61 @@ Screenshots:
 - [Mobile, menu closed](website-architecture-v2/phase-01/mobile-closed.png)
 - [Mobile, menu open](website-architecture-v2/phase-01/mobile-open.png)
 
+## Phase 02: current navigation
+
+Configured in one place, [navigation-structure.ts](../app/components/navigation-structure.ts): add a link or a category there. A category with one link is a direct link; from two it opens a submenu. List only destinations that exist.
+
+| Category | Destinations |
+|---|---|
+| Architecture | Business Architecture `/answers/what-is-business-architecture`, My Approach `/work#why-heading`, Work With Me `/work`, Case Studies `/cases` |
+| Knowledge | Questions & Answers `/answers`, Thinking `/thinking`, Pick My Brain `/answers#pick-my-brain` |
+| Library | Books & Publications `/publications`, Free Resources & Tools `/resources` |
+| About | direct link to `/martin` |
+| Always visible | MBA logo (Home), Let's Talk `/lets-talk` |
+
+### Decisions (owner approved)
+
+- **Business Re-Architecture stays out of the primary navigation.** It is a distinct, enterprise-oriented commercial proposition. Its page, URL and footer link are unchanged (the homepage's slim legal strip never linked it), and the compact bar on that page still reads RE-ARCHITECTURE without highlighting a category. A dedicated **Enterprise** category may be introduced in a later release, when the offering and its intellectual property are developed enough.
+- **Transitional:** the "My Approach" section anchor (revisit in the Business Architecture phase) and the "Books & Publications" label (revisit in the Library phase; guides currently sit under Resources).
+- **Deferred:** Academy (no content exists), Philosophy, Manifesto, and Ask a Question (today only a follow-up form inside Pick My Brain). No placeholders.
+- "Business Architecture" points at the explanatory Answer, not the `/work/business-architecture` program.
+- The compact bar names the current category, and nothing on pages outside the categories.
+
+### Interaction
+
+- Desktop (1024px and up): one submenu at a time. Mouse hover opens after 100ms and closes 200ms after leaving; click, tap, Enter or Space keep it open; Down Arrow moves in; Escape, outside click and tabbing away close it.
+- Below 1024px: categories expand in place, one at a time, with the current one open. Phase 01 focus handling, scroll lock, Escape and consent banner spacing are kept.
+- **Progressive enhancement:** every destination is an ordinary link in the server-rendered HTML. Until React takes over (JavaScript off, blocked, failed or still loading), desktop submenus open with CSS on hover and keyboard focus, and small screens get a native `<details>` menu. Pick My Brain's search itself needs JavaScript.
+- Next does not re-scroll to an anchor already in the address, so a repeated choice scrolls explicitly (`repeatAnchor`).
+
+### Verification (local, 2026-12-03)
+
+- Release guard passed. Tests (database tests off): 1,622 passed, 110 skipped. `tsc` clean. Lint: 0 errors, 41 warnings, the same count as before. Production build passed.
+- 221 browser checks in headless Chrome against a local production-mode build with no credentials: layout at 320 to 1440px, every destination, anchors, hover, click, emulated touch, keyboard, mobile menu, consent banner, JavaScript disabled, and scripts failing to load. All passed (`/thinking` keeps its known 320px overflow). The browser script is not committed.
+- Server HTML checked directly for all destination links in both navigations.
+- [Navigation.test.tsx](../app/components/Navigation.test.tsx) covers structure, destinations existing, category matching and the server-rendered fallback. Two older assertions about the previous navigation source were rewritten to check the configuration.
+- Not verified: Safari, Firefox, physical touch devices, screen readers, and the `/resources` index (needs a database).
+
+Screenshots: [homepage, Architecture open](website-architecture-v2/phase-02/desktop-home-architecture.png), [internal page, Knowledge open](website-architecture-v2/phase-02/desktop-internal-knowledge.png), [1024px, Library open](website-architecture-v2/phase-02/desktop-1024-library.png), [tablet menu](website-architecture-v2/phase-02/tablet-menu.png), [mobile closed](website-architecture-v2/phase-02/mobile-closed.png), [mobile menu expanded](website-architecture-v2/phase-02/mobile-menu-expanded.png), [mobile without JavaScript](website-architecture-v2/phase-02/mobile-no-javascript.png).
+
 ## Production baseline
 
-- Last accepted release: PR #13, merge `34be4b22e781a2e3ecf99ac434b7980b71ae8c6c` (an Answer article), accepted by the owner. The article and main public routes responded on `modernbusinessarchitect.com` on 2026-12-03.
-- Phase 01 live deployment: `dpl_HnjHnEfhzmX2K5VKCJeKeak2oejQ`, merge `0d455c7c73e81856caf7b4cddc8faef1ec3e01e5` ([PR #14](https://github.com/martindubreuil13-byte/mba-landing/pull/14)), [deployment URL](https://mba-site-cz5zwsdmz-martindubreuil13-bytes-projects.vercel.app). Vercel shows **Ready / Current** on `modernbusinessarchitect.com`.
-- Rollback target recorded before release: `dpl_h6oRdzAqU9QC3E3CdfJr1s7bWt1m`, commit `34be4b22e781a2e3ecf99ac434b7980b71ae8c6c`, [rollback deployment](https://mba-site-1rmye144x-martindubreuil13-bytes-projects.vercel.app).
-- `autoAssignCustomDomains=false` visibly confirmed before merge, after merge while staged, before promotion, and after promotion/restoration. Domain stayed on the rollback target until explicit promotion. No environment variables, feature flags, backend, admin, database, provider configuration or infrastructure were changed; only the authorized deployment safeguard was restored.
+- Live release: Phase 01, merge `0d455c7c73e81856caf7b4cddc8faef1ec3e01e5` ([PR #14](https://github.com/martindubreuil13-byte/mba-landing/pull/14)), deployment `dpl_HnjHnEfhzmX2K5VKCJeKeak2oejQ`, [deployment URL](https://mba-site-cz5zwsdmz-martindubreuil13-bytes-projects.vercel.app). Personally tested and accepted by the owner.
+- `main` at the start of Phase 02: `823101f` (PR #15, documentation only).
+- Rollback target recorded before the Phase 01 release: `dpl_h6oRdzAqU9QC3E3CdfJr1s7bWt1m`, commit `34be4b22e781a2e3ecf99ac434b7980b71ae8c6c`, [rollback deployment](https://mba-site-1rmye144x-martindubreuil13-bytes-projects.vercel.app).
+- `autoAssignCustomDomains=false` was confirmed throughout the Phase 01 release. Check it again for every release, per [WORKFLOW.md](WORKFLOW.md#6-staged-vercel-deployments-and-explicit-promotion).
 - Merging and promoting each need the owner's explicit approval.
 
 ## Release log
 
 | Phase | Branch | Merge commit | Deployment | Accepted |
 |---|---|---|---|---|
-| 01 | `feat/nav-shell-visual-identity` (approved head `70cfec6`, code `139119a`) | `0d455c7c73e81856caf7b4cddc8faef1ec3e01e5` — PR #14 | `dpl_HnjHnEfhzmX2K5VKCJeKeak2oejQ` — Ready / Current | Owner production validation pending |
+| 01 | `feat/nav-shell-visual-identity` (approved head `70cfec6`, code `139119a`) | `0d455c7c73e81856caf7b4cddc8faef1ec3e01e5` — PR #14 | `dpl_HnjHnEfhzmX2K5VKCJeKeak2oejQ` — Ready / Current | Accepted by the owner |
+| 02 | `feat/navigation-clustering` | not merged | not deployed | pending |
 
 ## Phase 01 production release — 2026-12-03
 
-The owner reviewed the preview, accepted the current visual direction as an architectural foundation rather than the final aesthetic, and explicitly authorized PR creation, merge, production promotion, safeguards, targeted verification and this shared record. No additional development was performed. Phase 01 remains open until the owner personally validates production; Phase 02 is not authorized.
+Later personally tested and accepted by the owner. At release time the owner reviewed the preview, accepted the current visual direction as an architectural foundation rather than the final aesthetic, and explicitly authorized PR creation, merge, production promotion, safeguards, targeted verification and this shared record. No additional development was performed.
 
 ### Release checks
 
@@ -143,11 +182,10 @@ These are considerations for Phase 07, not authorization to implement refinement
 
 ## Outstanding technical issues
 
-Recorded, deliberately not fixed in Phase 01.
+Recorded, not yet fixed.
 
 - `/thinking` scrolls sideways by 12px at 320px: its headline is too wide. Present in production before Phase 01.
-- Pages outside the listed sections other than Answers and Resources (for example `/privacy`) still show "HOME" in the compact bar.
-- Answers and Resources have no primary navigation link (Phase 02).
+- `/business-rearchitecture` and the `/work/business-re-architecture` program have similar names.
 - `app/globals.css` still carries an unused dark theme on `body`, which shows through translucent surfaces.
 - `app/components/ui/Navbar.tsx` is not imported anywhere.
 - `app/answers/layout.tsx` emits duplicate `WebPage` structured data on every Answer.

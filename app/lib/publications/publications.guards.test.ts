@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
+import { NAV_CATEGORIES, NAV_CTA, activeCategory } from "@/app/components/navigation-structure";
 
 /**
  * Static guards for the Publications feature: they read the source and fail if a future change opens a door that
@@ -105,11 +106,11 @@ describe("Resources and its storage rules are untouched", () => {
 });
 
 describe("navigation", () => {
-  it("Publications follows Thinking in the primary navigation and has a section label", () => {
-    const nav = read("app/components/Navigation.tsx");
-    expect(nav.indexOf('label: "THINKING"')).toBeLessThan(nav.indexOf('label: "PUBLICATIONS"'));
-    expect(nav.indexOf('label: "PUBLICATIONS"')).toBeLessThan(nav.indexOf('label: "LET\'S TALK"'));
-    expect(nav).toMatch(/startsWith\("\/publications"\)\) return "PUBLICATIONS"/);
+  it("Publications sits in the Library, after Thinking and before Let's Talk", () => {
+    const order = [...NAV_CATEGORIES.flatMap((c) => c.links), NAV_CTA].map((l) => l.href);
+    expect(order.indexOf("/thinking")).toBeLessThan(order.indexOf("/publications"));
+    expect(order.indexOf("/publications")).toBeLessThan(order.indexOf("/lets-talk"));
+    expect(activeCategory("/publications/any-book")?.id).toBe("library");
   });
   it("both footers link to Publications", () => {
     expect(read("app/components/Footer.tsx").match(/href="\/publications"/g)?.length).toBe(2);

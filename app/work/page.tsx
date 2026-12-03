@@ -47,7 +47,7 @@ export default function WorkPage() {
         {/* 2. Why a Business Architect */}
         <section aria-labelledby="why-heading" className="px-6 py-20 md:px-12 md:py-28 lg:px-16">
           <div className="mx-auto max-w-6xl">
-            <h2 id="why-heading" className="max-w-3xl text-3xl font-light leading-tight tracking-tight md:text-5xl">
+            <h2 id="why-heading" className="scroll-mt-24 max-w-3xl text-3xl font-light leading-tight tracking-tight md:text-5xl">
               Why work with a Business Architect?
             </h2>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[#1a1816]/80">
