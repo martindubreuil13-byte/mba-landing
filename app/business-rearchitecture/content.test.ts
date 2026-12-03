@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest";
 import { CTA_COPY, ENGAGEMENT_POINTS, EXPLORE_FURTHER, FAQS, FOUNDING, FUNCTIONS, HERO_HEADLINE, OUTCOMES, PHASES, SYSTEM_NODES } from "./content";
 import { INTRO_BOOKING_MINUTES } from "@/app/lib/booking";
 import { contentCategory } from "@/app/lib/intelligence/content";
+import { NAV_CATEGORIES, NAV_CTA, activeCategory, sectionLabel } from "@/app/components/navigation-structure";
 
 const APP = path.resolve(__dirname, "..");
 const read = (rel: string) => fs.readFileSync(path.join(APP, rel), "utf8");
@@ -77,8 +78,10 @@ describe("/business-rearchitecture wiring", () => {
   });
 
   it("is NOT in the primary navigation", () => {
-    // Only the mobile section label mentions it; there is no navigation link (neither the desktop bar nor the menu lists it).
-    expect(read("components/Navigation.tsx")).not.toMatch(/href:\s*["']\/business-rearchitecture/);
+    // A distinct enterprise proposition: reachable from the footer, not listed in the primary navigation.
+    expect([...NAV_CATEGORIES.flatMap((c) => c.links), NAV_CTA].some((l) => l.href.startsWith("/business-rearchitecture"))).toBe(false);
+    expect(read("components/Navigation.tsx")).not.toMatch(/href[:=]\s*["']\/business-rearchitecture/);
+    expect(activeCategory("/business-rearchitecture")).toBeUndefined();
   });
 
   it("the call to action takes its destination from the resolver, not from a hard-coded link", () => {
@@ -104,11 +107,9 @@ describe("/business-rearchitecture wiring", () => {
     for (const c of [CTA_COPY.booking, CTA_COPY.message]) expect(c.footnote).toMatch(/paid engagement/);
   });
 
-  it("labels the mobile navigation RE-ARCHITECTURE for this page only, and leaves the default alone", () => {
-    const nav = read("components/Navigation.tsx");
-    expect(nav).toMatch(/pathname === "\/business-rearchitecture" \|\| pathname\.startsWith\("\/business-rearchitecture\/"\)\) return "RE-ARCHITECTURE"/);
-    expect(nav).toMatch(/return "RE-ARCHITECTURE";\s*return "HOME";\s*\};/);
-    expect(nav.match(/RE-ARCHITECTURE/g)).toHaveLength(1);
+  it("labels the compact navigation RE-ARCHITECTURE for this page only", () => {
+    expect(sectionLabel("/business-rearchitecture")).toBe("RE-ARCHITECTURE");
+    expect(sectionLabel("/privacy")).toBeUndefined();
   });
 
   it("is listed in the release manifest so a release cannot silently drop it", () => {
