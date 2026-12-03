@@ -9,9 +9,9 @@ An incremental evolution of the existing website, not a rebuild. It aims to impr
 | | |
 |---|---|
 | Last accepted release | Phase 02, live. **Personally tested on desktop and mobile and accepted by the owner, 2026-12-03.** |
-| Current release | Phase 03A, Knowledge Hub, [creative iteration 02: the Knowledge Atlas](#creative-iteration-02-the-knowledge-atlas), on `feat/knowledge-hub-foundation` |
-| State | **Iteration 02 built, awaiting owner preview review.** Not merged, not deployed. Phase 02 is closed ([handover and execution record](website-architecture-v2/phase-02-release-handover.md)) |
-| Next authorized assignment | **None beyond Phase 03A.** Do not merge, promote or start Phase 03B without explicit authorization |
+| Current release | Phase 03A, [Knowledge Hub](#phase-03a-knowledge-hub), on `feat/knowledge-hub-foundation` |
+| State | **Art direction approved and frozen by the owner, 2026-12-03. Release candidate prepared; not merged, not deployed** ([release handover](website-architecture-v2/phase-03a-release-handover.md)). Phase 02 is closed ([handover and execution record](website-architecture-v2/phase-02-release-handover.md)) |
+| Next authorized assignment | **None beyond handing Phase 03A to release.** Do not merge, deploy, or begin the Library phase or Phase 03B without explicit authorization |
 
 ## Roadmap
 
@@ -20,7 +20,7 @@ An incremental evolution of the existing website, not a rebuild. It aims to impr
 | 00 | Baseline and targeted audit | Accepted 2026-12-03 |
 | 01 | Navigation visual identity | Live; accepted by the owner |
 | 02 | Navigation interaction and information clustering | Live; personally accepted by the owner; formally closed 2026-12-03 |
-| 03A | Knowledge Hub foundation | Iteration 02 built; awaiting preview review |
+| 03A | Knowledge Hub | Design approved; release candidate prepared; not merged or deployed |
 | 03B onwards | Knowledge Hub, later steps, including [adaptive knowledge organization](#knowledge-organization-principle) | Not authorized |
 | 04 | Library | Not authorized |
 | 05 | Academy | Not authorized |
@@ -32,7 +32,7 @@ An incremental evolution of the existing website, not a rebuild. It aims to impr
 | Destination | Contents | Suggested icon metaphor |
 |---|---|---|
 | Architecture | Business Architecture, My Approach, Work With Me | drafting compass |
-| Knowledge | Questions & Answers, Thinking, Pick My Brain, Ask a Question | brain |
+| Knowledge | one direct link to the Knowledge Hub, which holds Questions & Answers, Thinking and Pick My Brain; Ask a Question stays a contextual action | brain |
 | Library | Books & Guides, Free Resources & Tools | books |
 | Academy | Modern Entrepreneurship, AI Academy | graduation cap |
 | About | My Story, Philosophy, Manifesto | fingerprint |
@@ -105,7 +105,7 @@ Configured in one place, [navigation-structure.ts](../app/components/navigation-
 | Category | Destinations |
 |---|---|
 | Architecture | Business Architecture `/answers/what-is-business-architecture`, My Approach `/work#why-heading`, Work With Me `/work`, Case Studies `/cases` |
-| Knowledge | Questions & Answers `/answers`, Thinking `/thinking`, Pick My Brain `/answers#pick-my-brain` |
+| Knowledge | direct link to `/knowledge` (changed in [Phase 03A](#phase-03a-knowledge-hub); Phase 02 had a submenu, and production keeps it until Phase 03A is released) |
 | Library | Books & Publications `/publications`, Free Resources & Tools `/resources` |
 | About | direct link to `/martin` |
 | Always visible | MBA logo (Home), Let's Talk `/lets-talk` |
@@ -149,57 +149,83 @@ The Knowledge Hub must eventually support adaptive knowledge organization rather
 - **Question URLs are permanent and independent of category membership.** A question stays at `/answers/<slug>` however it is classified or reclassified.
 - The interface must not assume a fixed number of categories or tags.
 
-State in Phase 03A: the hub has no category or tag interface, its question ledger can take any number of labels under a title, and a test holds every question to a category-free address. The `category` label on each Thinking piece is existing editorial data and is not the future set of territories.
+State in Phase 03A: there is no category or tag interface. Each index takes a plain list, so a later phase can narrow or regroup it without changing the composition, and a test holds every question to a category-free address. The `category` label on each Thinking piece is existing editorial data and is not the future set of territories.
 
-## Phase 03A: Knowledge Hub foundation
+## Phase 03A: Knowledge Hub
 
-This section records iteration 01. The opening, the two indexes and the entrance search have since changed: see [iteration 02](#creative-iteration-02-the-knowledge-atlas). Everything else here still applies.
+Approved and frozen by the owner on 2026-12-03: "No further creative iterations." Application code: `45798084b5e7ca27dbe40b69eeb0423a6aea209d`. Starting point: `main` `90c0649bd52918c76038863eacb84360be78a5aa`; production `671d848cd72ddef2f0322bbd0c4187384f9c8295`.
 
-Owner brief, 2026-12-03. Starting point: `main` `90c0649bd52918c76038863eacb84360be78a5aa`; production `671d848cd72ddef2f0322bbd0c4187384f9c8295`.
+![The Knowledge Hub at 1440 by 900](website-architecture-v2/phase-03a/art-direction/hub-desktop-1440x900.jpg)
 
-### Route and content decisions
+### Routes
 
-- The hub is a **new route, `/knowledge`**. No existing URL changed; `/answers`, `/thinking` and every article keep their addresses and remain the full indexes. Added to the sitemap, `llms.txt`, the release route manifest and, as the first entry, the Knowledge menu.
-- **One list per content type.** The Answers and Thinking lists moved out of their index pages into [answers.ts](../app/lib/knowledge/answers.ts) and [thinking.ts](../app/lib/knowledge/thinking.ts). **Publishing a new Answer or Thinking piece now means adding it there** (plus, as before, the sitemap, search index and related-content index). Both lists must stay newest first. The rendered `/answers` and `/thinking` content was identical before and after the move.
-- Nothing on the hub is hand-curated: the lead question is the newest; the lead essay is the one marked `featured`, with the four newest others; the "first question" and "first argument" are the oldest entries.
-
-### Page
-
-| Section | Content |
+| Route | Role |
 |---|---|
-| Entrance | Approved headline, supporting statement and search invitation; contents list; first question and first essay |
-| 01 Questions & Answers | Newest question with its existing description, then a ledger of seven earlier ones and a link to `/answers` |
-| 02 Thinking | Dark editorial spread: one feature, four supporting pieces, link to `/thinking` |
-| 03 Pick My Brain | The existing component in a hub layout. The footer's copy is not shown on this page |
-| 04 Ask a Question | The existing private "Ask Martin" submission, offered without a search first |
+| `/knowledge` (new) | A gateway, not a long page: headline, two portals, Pick My Brain, footer. Search results open in place |
+| `/answers` | Light editorial page: latest question featured, scrollable archive of all, "Ask me directly." |
+| `/thinking` | Ink editorial page: large italic masthead, latest essay featured, archive of all, "Let's hear it." |
+| Ask a Question | A private dialog on those three pages, opened by their invitations, by a failed search on the hub, or by `#ask` |
 
-- The entrance search field has no search of its own: it hands the question to Pick My Brain and moves there, so there is one search, one set of results and one logging path.
-- The "Ask Martin" form moved to [AskMartin.tsx](../app/components/pick-my-brain/AskMartin.tsx), shared by both places. It posts to the unchanged `/api/pick-my-brain/ask`: stored for the admin, emailed to Martin, not published. No backend, database, admin, email or privacy change. Field errors are now linked to their fields for screen readers, on both forms.
-- Visual language: ivory, ink, oxblood and white; existing sans for display, the existing serif stack for editorial text; hairline grids, drafting geometry and a paper grain drawn by the browser from inline SVG. No new dependency, font or image.
-- Before React takes over, or without JavaScript, all content and links work; the two submit buttons are disabled and say why.
+No existing URL changed. `/knowledge` is in the sitemap, `llms.txt`, the release route manifest and the navigation.
 
-### Awaiting owner decision
+### Owner decisions (2026-12-03)
 
-- New wording: "The Knowledge Hub", "The first question", "The first argument", "03 — Search the writing", "It searches what is already published on this site: answers, essays, cases, services and free resources.", "Some questions are better asked directly.", and "Send yours privately. It comes to me, not onto this page. It may become one of the next questions I answer; sending it doesn't guarantee a personal reply."
-- Offering Ask a Question without a search first may increase the number of questions received.
-- Whether the "Knowledge Hub" menu entry, its label and its position are right, and whether the menu's "Pick My Brain" and a future "Ask a Question" entry should point to the hub. Today "Pick My Brain" still goes to `/answers#pick-my-brain`.
-- Typeface: the serif is whatever the system provides (Georgia in most browsers). A chosen editorial face would be a separate decision.
+- Typography, proportions, responsive adjustments and entrance animation are retained as built.
+- **Pick My Brain stays on `/answers` and `/thinking`** (the site-wide block above the footer): visitors arriving from search engines or AI recommendations must reach it without going to the hub. Existing anchors, notably `/answers#pick-my-brain`, are preserved.
+- Question submission wording, in the dialog and in the site-wide block: "Your question is sent privately. I may contact you about answering it publicly, but nothing will be published without your permission." No personal reply is promised. The privacy line and the submission itself are unchanged.
+- **Knowledge is a direct link to `/knowledge` in every form of the menu**, including without JavaScript (`direct: true` in [navigation-structure.ts](../app/components/navigation-structure.ts)). Other categories are unchanged. `/answers/what-is-business-architecture` still highlights Architecture.
+- Editorial content, metadata, author attribution, structured data and article URLs are preserved. The index presentation may lead with the latest piece without removing underlying editorial information.
 
-### Verification (local, 2026-12-03)
+### Publishing
 
-- Release guard passed (223 route files). Tests (database tests off): 1,632 passed, 110 skipped. `tsc` clean. Lint: 0 errors, 41 warnings, the same count as before. Production build passed.
-- The question ledger was probed in the browser with 0, 1, 7 and 24 temporary labels under each title, at 320, 390 and 1440px: no sideways overflow, columns unchanged.
-- 65 browser checks in headless Chrome, at 1440 and 390px, against a local build pointed at a **local stand-in for the database** with no email key: search from the entrance, results, no-match, both question forms (validation, sending, failure), one Pick My Brain per page, anchors, menu, back navigation, the site-wide block on `/answers`, keyboard order and JavaScript disabled. All passed. Layout checked for sideways overflow from 320 to 1920px. The browser script is not committed.
-- [knowledge.test.tsx](../app/knowledge/knowledge.test.tsx) covers the approved words, section order, real links, a single Pick My Brain and disabled buttons before scripts run.
+One list per content type, newest first: [answers.ts](../app/lib/knowledge/answers.ts) and [thinking.ts](../app/lib/knowledge/thinking.ts). A new piece added at the top leads its page and heads its archive with no layout change. It must also be added to the sitemap, the related-content index and the Pick My Brain records; tests fail if a page is missing from its list, the sitemap or (apart from the known gap below) search. The featured Question takes its description from its Pick My Brain record.
 
-### Limitations
+### What the index pages show
 
-- Previews have no database, so on a hosted preview **search and question sending report "Something went wrong"**. Neither has been exercised against a real database or email service for this change.
-- Search needs JavaScript (unchanged). Safari, Firefox, physical devices and screen readers were not tested.
-- The admin's content analytics will file `/knowledge` under "Other": its labelling was not changed.
-- Not built, by instruction: categories, tags, sorting, ranking, popularity, private replies, publication approval, lead qualification and market intelligence.
+Compared with the previous `/answers` and `/thinking`: the two lists are entry-for-entry identical (18 and 14), and article pages and both layouts (metadata, structured data) are untouched. The new presentation shows a standfirst only for the featured essay, and no author line against each entry; standfirsts remain in `thinking.ts` and attribution on every article.
 
-Screenshots: [desktop entrance](website-architecture-v2/phase-03a/desktop-entrance.jpg), [desktop full page](website-architecture-v2/phase-03a/desktop-full.jpg), [search results](website-architecture-v2/phase-03a/desktop-search-results.jpg) (local stand-in), [tablet](website-architecture-v2/phase-03a/tablet-full.jpg), [mobile entrance](website-architecture-v2/phase-03a/mobile-entrance.jpg), [mobile full page](website-architecture-v2/phase-03a/mobile-full.jpg).
+### Gateway page visual reference
+
+Use this when designing another gateway page. It is a reference, not authorization to build one.
+
+- **Role:** an entrance. One screen on a large desktop: masthead, headline, supporting line, two destinations, one discreet utility, footer. Nothing else underneath.
+- **Canvas and colour:** ivory `#f5f1ed` with the paper grain in [surface.ts](../app/components/knowledge/surface.ts); oxblood `#6b1f1f`; ink `#1a1816`; warm grey `#6f655d` for fine rules. No other accents, gradients, shadows or rounded cards.
+- **Type:** the existing system serif (no external font). Masthead 11px uppercase, tracked, oxblood. Headline centred on one axis, about 96px at 1440px, second line italic oxblood. Supporting statements in a single row with hairline separators from 1024px, stacked below.
+- **Grid:** one centred container, 1152px at most, shared by headline, portals and utility. Roughly 45 / 40 / 15 per cent of the composition.
+- **Portals:** two equal sharp-cornered panels, 12–16px apart, solid oxblood and solid ink, ivory text. Numbered label, title (upright for structured knowledge, italic for exploration), one line, action label, diagonal arrow. The whole surface is one ordinary link.
+- **Drafting geometry:** inline SVG ([Drafting.tsx](../app/components/knowledge/Drafting.tsx)): compass arcs, axes, intersections, graduations. A large composition upper right, a small detail lower left, one motif per portal. Low contrast, kept to the perimeter, never through text, decorative only.
+- **Utility:** no box. A label row, an italic serif prompt on one hairline, a blinking oxblood cursor that comes to rest, a plain arrow.
+- **Motion:** CSS only, finished in under a second (940ms), opacity and transform only, no layout shift; none with reduced motion. Hover moves the arrow and brings up the lines, 300ms.
+- **Mobile:** same identity, stacked, portals of equal substantial height, less geometry, natural scrolling.
+- **Avoid:** a monochrome page, destinations as ruled text links, full-height split screens, network diagrams, a dominant search, archives beneath the opening.
+
+More views: [mobile full page](website-architecture-v2/phase-03a/art-direction/hub-mobile-390-full.jpg), [1024 by 768](website-architecture-v2/phase-03a/art-direction/hub-desktop-1024x768.jpg), [hover](website-architecture-v2/phase-03a/art-direction/hub-desktop-hover.jpg), [search results](website-architecture-v2/phase-03a/art-direction/hub-results.jpg), [no result](website-architecture-v2/phase-03a/art-direction/hub-no-match.jpg), [question dialog](website-architecture-v2/phase-03a/art-direction/hub-ask-dialog.jpg), [site-wide question form](website-architecture-v2/phase-03a/art-direction/answers-pick-my-brain-form.jpg), [desktop navigation](website-architecture-v2/phase-03a/art-direction/nav-desktop.jpg), [tablet menu](website-architecture-v2/phase-03a/art-direction/nav-menu-820.jpg), [mobile menu](website-architecture-v2/phase-03a/art-direction/nav-menu-390.jpg), [menu without JavaScript](website-architecture-v2/phase-03a/art-direction/nav-menu-no-javascript-390.jpg).
+
+### Verification (local, 2026-12-03, application code `4579808`)
+
+- Tests (database tests off): 1,645 passed, 110 skipped. `tsc` clean. Lint: 0 errors, 37 warnings (41 before this phase). Production build passed. `npm run release:check` passed on a fresh clone: 223 protected route files and three admin tabs.
+- 119 browser checks in headless Chrome against a local production-mode build with a **local stand-in for the database** and no email key: layout from 320 to 1920px, 45 internal addresses including all 32 articles, portals, search, results, no result, both question forms (validation, failure, success), deep links, archives, desktop, tablet and mobile navigation, keyboard, JavaScript disabled, reduced motion. All passed. The browser script is not committed.
+- GitHub `verify` passed on `4579808` ([run 47121989732](https://github.com/martindubreuil13-byte/mba-landing/actions/runs/47121989732)).
+- Compared with `main`, no API route, database migration, dependency, environment variable, workflow, or build or deployment configuration changed. The one release-guard change adds `app/knowledge/page.tsx` to the protected route manifest.
+
+### Known limitations
+
+- **Five Thinking essays have no Pick My Brain record, so search cannot return them**, including the latest: `business-ai-agent-readiness-security`, `your-next-customer-might-not-be-human`, `anticipatory-business-architecture`, `architecting-intelligence`, `your-next-customer-might-not-visit-your-website`. Already so on `main`; not changed here.
+- Previews have no database: search and question sending report "Something went wrong" there. Neither has been exercised against the real database or email service for this change. The API is unchanged and its schema already accepts a question with no search.
+- Safari, Firefox, physical touch devices and screen readers were not tested. The serif is whatever the system provides.
+- The visual reference the owner attached to the final brief did not reach the agent; the design was built from the written specification and then approved as built.
+- Search needs JavaScript. The confirmation after sending is unchanged: "It's on the list of questions worth answering."
+- The admin's content analytics files `/knowledge` under "Other".
+- Not built: categories, tags, ranking, private replies, publication approval, lead qualification, market intelligence.
+
+### Design history
+
+| Iteration | Where it is |
+|---|---|
+| 01, hub as a long page | tag `v2-phase03a-iteration01` (`0e6f7dd`); [screenshot](website-architecture-v2/phase-03a/desktop-full.jpg) |
+| 02, Knowledge Atlas (territory map) | commit `316e365`, in this branch's history; [screenshot](website-architecture-v2/phase-03a/iteration-02/desktop-atlas.jpg). Dropped as too complex; its territory map was removed |
+| 03 and a corrective pass, simplified openings | never approved, never committed |
+| Final art direction | approved; above |
 
 ## Production baseline
 
@@ -211,6 +237,7 @@ Screenshots: [desktop entrance](website-architecture-v2/phase-03a/desktop-entran
 - Rollback target recorded before the Phase 01 release: `dpl_h6oRdzAqU9QC3E3CdfJr1s7bWt1m`, commit `34be4b22e781a2e3ecf99ac434b7980b71ae8c6c`, [rollback deployment](https://mba-site-1rmye144x-martindubreuil13-bytes-projects.vercel.app).
 - `autoAssignCustomDomains=false` was confirmed throughout the Phase 01 release. Check it again for every release, per [WORKFLOW.md](WORKFLOW.md#6-staged-vercel-deployments-and-explicit-promotion).
 - Merging and promoting each need the owner's explicit approval.
+- `main` at the Phase 03A release candidate: `90c0649bd52918c76038863eacb84360be78a5aa` (PR #17, documentation only, on top of the live release).
 
 ## Release log
 
@@ -299,53 +326,12 @@ From the Phase 02 approval (owner, 2026-12-03; not a blocker for Phase 02):
 
 Why: the official asset, [mba-logo.png](../public/brand/mba-logo.png) (1254px square, opaque maroon background, with tagline), was tried unaltered in the 64px bar and does not work there: at a 48px-high logo the tagline capitals are about 2px high, and on a 375px phone the section name is cut off. The owner decided to keep the text "MBA" logo for now and **not to crop, modify or adapt the original asset**.
 
-### Creative iteration 02: the Knowledge Atlas
-
-Owner brief and refinement, 2026-12-03: keep substantially more of iteration 01; transform the opening and the relationship between knowledge territories. Iteration 01 is recoverable at the annotated tag `v2-phase03a-iteration01` (`0e6f7dda4eb7b52d99b3988a45e051c27651e15f`).
-
-#### What changed
-
-| Section | Iteration 02 |
-|---|---|
-| Opening | A single drawing sheet: the headline and seven territories on one plan, with the statement and a reading plate beside it. Choosing a territory draws its connections and opens its questions and perspectives. The search field and the "first question / first argument" band are gone |
-| 01 Questions & Answers | Featured question on the left; scrollable index of all 18 on the right |
-| 02 Thinking | The dark spread kept; featured piece on the left; scrollable index of all 14 on the right |
-| 03 Pick My Brain | Oxblood treatment kept. It is now the only search on the page, after the browsable knowledge, so there is one discovery journey and no duplicate field |
-| 04 Ask a Question | Unchanged |
-
-- Below 1024px the plan becomes an editorial index of territories (native disclosures, one open at a time). The two long indexes show five entries and open in place. Nothing scrolls inside anything else.
-- Territories are a **presentation-layer map only**, in [atlas.ts](../app/lib/knowledge/atlas.ts): no database, embeddings, clustering, URLs or stored categories. A piece may sit in several. Lines on the plan join only territories that share a piece, and the counts are real.
-- **A new Answer or Thinking piece must also be added to at least one territory**; a test fails until it is.
-- The mobile index and the reading plate take any number of territories. The desktop plan places each by hand, so adding or merging territories means setting positions.
-- Without JavaScript, desktop territories link to the question index, mobile rows still open, and both long indexes arrive complete.
-- Motion is limited to the plan settling in, the cursor moving to a chosen territory and the sheet appearing. With reduced motion there is no movement.
-
-#### Awaiting owner decision
-
-- **The territory mapping and the seven names**: an editorial judgement made for this prototype from each piece's title and description. AI & Intelligence holds one question and six perspectives.
-- New wording: the seven one-line territory descriptions in `atlas.ts`; "Choose a territory"; "Choose a territory. See what has been asked there, and what has been argued."; "Newest question"; "Newest perspective"; "Perspectives" as the Atlas's name for Thinking pieces; "Leads on to"; "Leading here"; "Knowledge Atlas, provisional edition"; "Walk the whole collection".
-- The approved search invitation "What are you trying to figure out?" is no longer on the page, following the refinement that removed the opening search.
-- The iteration 01 decisions on menu, typeface and Ask a Question remain open.
-
-#### Verification (local, 2026-12-03)
-
-- Release guard, tests (database tests off: 1,635 passed, 110 skipped), `tsc`, lint (0 errors, 41 warnings, unchanged) and production build passed.
-- 92 browser checks in headless Chrome against a local build with a local stand-in database and no email key: plan layout without overlap at 1024, 1280, 1440 and 1920px; selecting, closing and keyboard use; both indexes; the mobile index at 390 and 820px; no nested scrolling; search and both question forms; reduced motion; JavaScript disabled; internal links. No sideways overflow from 320 to 1920px. The browser script is not committed.
-- **Development issue indicator in the owner's screenshots:** the local development server reports one issue on the homepage because this checkout has no database settings ("Home: could not load the featured publication"). It is expected locally, the overlay does not exist in production, and the homepage was not changed.
-
-#### Limitations
-
-- On short desktop screens (for example 1024×768) the lowest territory sits just below the first screen. An opened sheet is taller than the plan, so its perspectives may need a scroll.
-- Safari, Firefox, physical devices and screen readers were not tested.
-- Previews still have no database: search and question sending report "Something went wrong" there.
-
-Screenshots: [desktop opening](website-architecture-v2/phase-03a/iteration-02/desktop-atlas.jpg), [territory open](website-architecture-v2/phase-03a/iteration-02/desktop-territory-open.jpg), [desktop full page](website-architecture-v2/phase-03a/iteration-02/desktop-full.jpg), [mobile opening](website-architecture-v2/phase-03a/iteration-02/mobile-opening.jpg), [mobile territory open](website-architecture-v2/phase-03a/iteration-02/mobile-territory-open.jpg), [mobile full page](website-architecture-v2/phase-03a/iteration-02/mobile-full.jpg).
-
 ## Outstanding technical issues
 
 Recorded, not yet fixed.
 
-- `/thinking` scrolls sideways by 12px at 320px: its headline is too wide. Present in production before Phase 01.
+- `/thinking` scrolls sideways by 12px at 320px in production (present before Phase 01). Resolved by the unreleased Phase 03A page.
+- Five Thinking essays are missing from Pick My Brain's search records (listed under [Phase 03A known limitations](#known-limitations)).
 - `/business-rearchitecture` and the `/work/business-re-architecture` program have similar names.
 - `app/globals.css` still carries an unused dark theme on `body`, which shows through translucent surfaces.
 - `app/components/ui/Navbar.tsx` is not imported anywhere.
