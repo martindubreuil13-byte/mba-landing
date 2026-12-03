@@ -9,7 +9,7 @@ An incremental evolution of the existing website, not a rebuild. It aims to impr
 | | |
 |---|---|
 | Current release | Phase 01, navigation shell, on `feat/nav-shell-visual-identity` |
-| State | Pushed, CI passed, preview built. **Awaiting owner visual approval.** Not merged, not deployed |
+| State | Owner approved the preview and authorized release. **Promoted and verified in production on 2026-12-03; awaiting owner production validation.** |
 | Next authorized assignment | **None beyond Phase 01.** Do not start Phase 02 without a new brief |
 
 ## Roadmap
@@ -17,7 +17,7 @@ An incremental evolution of the existing website, not a rebuild. It aims to impr
 | Phase | Scope | State |
 |---|---|---|
 | 00 | Baseline and targeted audit | Accepted 2026-12-03 |
-| 01 | Navigation visual identity | Awaiting visual approval |
+| 01 | Navigation visual identity | Live; awaiting owner production validation |
 | 02 | Navigation interaction and information clustering | Not authorized |
 | 03 | Knowledge Hub | Not authorized |
 | 04 | Library | Not authorized |
@@ -99,14 +99,47 @@ Screenshots:
 ## Production baseline
 
 - Last accepted release: PR #13, merge `34be4b22e781a2e3ecf99ac434b7980b71ae8c6c` (an Answer article), accepted by the owner. The article and main public routes responded on `modernbusinessarchitect.com` on 2026-12-03.
-- **Not verified:** the live deployment ID and source commit, the previous known-good deployment, and `autoAssignCustomDomains`. Confirm all of these before releasing, per [WORKFLOW.md](WORKFLOW.md#6-staged-vercel-deployments-and-explicit-promotion).
+- Phase 01 live deployment: `dpl_HnjHnEfhzmX2K5VKCJeKeak2oejQ`, merge `0d455c7c73e81856caf7b4cddc8faef1ec3e01e5` ([PR #14](https://github.com/martindubreuil13-byte/mba-landing/pull/14)), [deployment URL](https://mba-site-cz5zwsdmz-martindubreuil13-bytes-projects.vercel.app). Vercel shows **Ready / Current** on `modernbusinessarchitect.com`.
+- Rollback target recorded before release: `dpl_h6oRdzAqU9QC3E3CdfJr1s7bWt1m`, commit `34be4b22e781a2e3ecf99ac434b7980b71ae8c6c`, [rollback deployment](https://mba-site-1rmye144x-martindubreuil13-bytes-projects.vercel.app).
+- `autoAssignCustomDomains=false` visibly confirmed before merge, after merge while staged, before promotion, and after promotion/restoration. Domain stayed on the rollback target until explicit promotion. No environment variables, feature flags, backend, admin, database, provider configuration or infrastructure were changed; only the authorized deployment safeguard was restored.
 - Merging and promoting each need the owner's explicit approval.
 
 ## Release log
 
 | Phase | Branch | Merge commit | Deployment | Accepted |
 |---|---|---|---|---|
-| 01 | `feat/nav-shell-visual-identity` (code `139119a`) | not merged | not deployed | pending |
+| 01 | `feat/nav-shell-visual-identity` (approved head `70cfec6`, code `139119a`) | `0d455c7c73e81856caf7b4cddc8faef1ec3e01e5` — PR #14 | `dpl_HnjHnEfhzmX2K5VKCJeKeak2oejQ` — Ready / Current | Owner production validation pending |
+
+## Phase 01 production release — 2026-12-03
+
+The owner reviewed the preview, accepted the current visual direction as an architectural foundation rather than the final aesthetic, and explicitly authorized PR creation, merge, production promotion, safeguards, targeted verification and this shared record. No additional development was performed. Phase 01 remains open until the owner personally validates production; Phase 02 is not authorized.
+
+### Release checks
+
+- GitHub main and live production matched the expected baseline `34be4b2`; approved branch head matched `70cfec6230a8afa8bc57705509cbb15692eec5b8`, two commits ahead with no divergence. The application implementation is `139119a`; the other commit changed documentation only.
+- Reviewed scope: Navigation.tsx, its test, AGENTS.md continuity pointer, V2 documentation and screenshots. No unrelated changes. The existing local checkout was clean and was not used as a deployment source.
+- Required PR `verify` passed in [run 47071489516](https://github.com/martindubreuil13-byte/mba-landing/actions/runs/47071489516): release guard, tests, types, lint and production build. `Vercel – mba-site` passed at the approved head. Claude's local verification above was not repeated.
+- PR #14 merged through GitHub with an expected-head check; no direct push to main. The production-target build of the merge commit was Ready before promotion; its homepage/navigation and Publications page were checked while staged.
+
+### Targeted live verification
+
+- Desktop at 1280px and the 1024px boundary: approved icon navigation, unchanged destinations/order, correct active state, visible Let's Talk CTA and no navigation overlap.
+- Mobile at 390px: menu open/close, initial focus, backward Tab staying within navigation, Escape closing and restoring focus, document scroll locking/restoration, menu closing after following Publications, and section labels all passed.
+- At 320px the resource page/navigation had no horizontal overflow and the CTA remained visible. Opening the menu at 1023px and widening to 1024px closed it and restored document scrolling.
+- Followed desktop Work, mobile Publications, the permanent Let's Talk CTA, and a Resources-index link to Architect Your Consulting Practice. Intended pages rendered with correct headings; the representative resource cover had no broken image.
+- All 15 sampled endpoints returned HTTP 200: Home, Work, Martin, Cases, Thinking, Publications, Answers, Let's Talk, Resources, both consulting/bridge resource pages, the consulting Answer, sitemap, llms.txt and robots.txt. Their main content and metadata matched the pre-release baseline.
+- The database-backed Resources index and both resource detail pages loaded actual content. No preview database or infrastructure changes were made.
+- No browser console errors were captured during live navigation checks. The new deployment's error/fatal runtime-log scan returned no entries in the 15-minute window ending 09:09 UTC.
+- No form submissions, bookings, payments or email sends were performed. This was targeted browser/HTTP verification, not a repeat of the full local investigation. Safari, Firefox, physical touch devices and screen readers were not tested in this release session.
+- Release blockers: none observed. Existing technical issues below remain deferred.
+
+### Phase 07 owner design considerations — recorded only
+
+- Explore subtle architectural texture.
+- Refine icon prominence and visual character.
+- Improve visual separation between navigation and page content.
+
+These are considerations for Phase 07, not authorization to implement refinements now.
 
 ## Outstanding technical issues
 
