@@ -19,6 +19,7 @@ Principal: Martin Dubreuil
 - [Anonymized business cases](${SITE_URL}/cases)
 - [Thinking and perspectives](${SITE_URL}/thinking)
 - [Answers to common business questions](${SITE_URL}/answers)
+- [How do I start a consulting business after years in corporate? Choosing what to consult on, designing a first offer and building a business that fits](${SITE_URL}/answers/how-to-start-a-consulting-business-after-corporate)
 - [Start a conversation](${SITE_URL}/lets-talk)
 - [Business Re-Architecture: AI and business redesign for established manufacturing and retail businesses](${SITE_URL}/business-rearchitecture)
 

@@ -41,6 +41,7 @@ const THINKING: ReadonlyArray<readonly [string, string]> = [
 ];
 
 const ANSWERS: ReadonlyArray<readonly [string, string]> = [
+  ["/answers/how-to-start-a-consulting-business-after-corporate", "How do I start a consulting business after years in corporate?"],
   ["/answers/can-i-start-a-business-without-risking-my-financial-future", "Can I Start a Business Without Risking My Financial Future?"],
   ["/answers/how-to-start-a-restaurant-consulting-business", "I Want to Start a Restaurant Consulting Business. Where Do I Begin?"],
   ["/answers/full-time-or-flexible-job-starting-business", "Should I Take a Full-Time Job or a Flexible Job While Starting My Own Business?"],

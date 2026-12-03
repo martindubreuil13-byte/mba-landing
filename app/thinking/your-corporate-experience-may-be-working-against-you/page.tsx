@@ -632,6 +632,22 @@ export default function ThinkingPage() {
                       </p>
                     </motion.div>
                   </Link>
+                  <Link href="/answers/how-to-start-a-consulting-business-after-corporate" className="group block">
+                    <motion.div
+                      initial={{ opacity: 0 }}
+                      whileInView={{ opacity: 1 }}
+                      transition={{ duration: 0.7, delay: 0.3 }}
+                      viewport={{ once: true }}
+                      className="space-y-2"
+                    >
+                      <h3 className="text-lg font-light text-[#1a1816] group-hover:text-[#6b1f1f] transition-colors">
+                        How do I start a consulting business after years in corporate?
+                      </h3>
+                      <p className="text-sm text-[#1a1816]/65 leading-relaxed">
+                        Choosing what to consult on when your experience covers many things, then designing a first offer and a business that fits.
+                      </p>
+                    </motion.div>
+                  </Link>
                 </div>
               </div>
 

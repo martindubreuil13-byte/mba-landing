@@ -8,11 +8,18 @@ import Navigation from "@/app/components/Navigation";
 export default function AnswersPage() {
   const answers = [
     {
+      href: "/answers/how-to-start-a-consulting-business-after-corporate",
+      number: "018",
+      title: "How do I start a consulting business after years in corporate?",
+      date: "December 3, 2026",
+      featured: true,
+    },
+    {
       href: "/answers/can-i-start-a-business-without-risking-my-financial-future",
       number: "017",
       title: "Can I Start a Business Without Risking My Financial Future?",
       date: "October 15, 2026",
-      featured: true,
+      featured: false,
     },
     {
       href: "/answers/how-to-start-a-restaurant-consulting-business",

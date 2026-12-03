@@ -54,6 +54,7 @@ const publicRoutes = [
   "/answers/full-time-or-flexible-job-starting-business",
   "/answers/how-to-start-a-restaurant-consulting-business",
   "/answers/can-i-start-a-business-without-risking-my-financial-future",
+  "/answers/how-to-start-a-consulting-business-after-corporate",
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
