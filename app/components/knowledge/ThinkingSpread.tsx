@@ -5,22 +5,22 @@ import { GUTTER, KICKER, MEASURE } from "./surface";
 
 const LIGHT_FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f5f1ed]";
 
-/** A magazine spread: the piece marked as featured in the shared list leads, beside the index of every published piece. */
+/** The Thinking page: the latest essay in full, beside the archive of every published piece. */
 export default function ThinkingSpread() {
-  const feature = THINKING_ARTICLES.find((article) => article.featured) ?? THINKING_ARTICLES[0];
+  const feature = THINKING_ARTICLES[0];
   const items = THINKING_ARTICLES.map((article) => ({ href: article.href, number: article.number, title: article.title, meta: `${article.category} · ${article.date}`, lead: article === feature }));
 
   return (
-    <section id="thinking" aria-labelledby="thinking-heading" className={`scroll-mt-16 overflow-hidden bg-[#1a1816] py-16 text-[#f5f1ed] md:py-24 lg:py-28 ${GUTTER}`}>
+    <section id="thinking" aria-labelledby="thinking-heading" className={`overflow-hidden bg-[#1a1816] py-14 text-[#f5f1ed] md:py-20 lg:py-24 ${GUTTER}`}>
       <div className={MEASURE}>
-        <header className="flex flex-col gap-y-6 border-b border-[#f5f1ed]/25 pb-8 md:flex-row md:items-end md:justify-between">
-          <div>
-            <p className={`text-[#f5f1ed]/70 ${KICKER}`}>02 — Entrepreneurial business architecture</p>
-            <h2 id="thinking-heading" className="mt-5 font-serif text-6xl italic leading-none tracking-tight md:text-8xl lg:text-9xl">Thinking</h2>
-          </div>
-          <Link href="/thinking" className={`self-start border-b-2 border-[#f5f1ed] pb-1 md:self-auto ${KICKER} ${LIGHT_FOCUS}`}>
-            All {THINKING_ARTICLES.length} pieces <span aria-hidden="true">→</span>
-          </Link>
+        <header className="flex flex-col gap-x-12 gap-y-6 border-b border-[#f5f1ed]/25 pb-8 lg:flex-row lg:items-end lg:justify-between">
+          <h1 id="thinking-heading">
+            <span className={`block text-[#f5f1ed]/70 ${KICKER}`}>Entrepreneurial business architecture.</span>{" "}
+            <span className="mt-5 block font-serif text-6xl font-normal italic leading-none tracking-tight md:text-8xl lg:text-9xl">Thinking</span>
+          </h1>
+          <p className="max-w-md leading-relaxed text-[#f5f1ed]/80 lg:pb-3">
+            How we find the right business for an entrepreneur, test whether the idea has a real chance, work out how the business should work, and make it exist.
+          </p>
         </header>
 
         <div className="grid grid-cols-1 lg:grid-cols-12">
@@ -31,7 +31,7 @@ export default function ThinkingSpread() {
             <Link href={feature.href} className={`group relative block pb-14 ${LIGHT_FOCUS}`}>
               <span aria-hidden="true" className="block h-2.5 w-24 bg-[#6b1f1f]" />
               <p className={`mt-24 text-[#f5f1ed]/70 md:mt-36 ${KICKER}`}>{feature.category} · No. {feature.number}</p>
-              <h3 className="mt-6 font-serif text-4xl leading-[1.07] tracking-tight underline-offset-8 group-hover:underline group-hover:decoration-1 md:text-6xl">{feature.title}</h3>
+              <h2 className="mt-6 font-serif text-4xl leading-[1.07] tracking-tight underline-offset-8 group-hover:underline group-hover:decoration-1 md:text-6xl">{feature.title}</h2>
               <p className="mt-7 max-w-xl text-lg leading-relaxed text-[#f5f1ed]/80">{feature.standfirst}</p>
               <p className="mt-8 flex flex-wrap items-baseline gap-x-8 gap-y-3">
                 <span className={KICKER}>Read the essay <span aria-hidden="true">→</span></span>
@@ -44,6 +44,11 @@ export default function ThinkingSpread() {
             <CollectionIndex id="thinking-index" label="All pieces" noun="pieces" items={items} tone="dark" />
           </div>
         </div>
+
+        <p className="mt-14 border-t border-[#f5f1ed]/25 pt-7 font-serif text-xl leading-relaxed text-[#f5f1ed]/90 md:text-2xl">
+          Have a different perspective or a question?{" "}
+          <a href="#ask" data-ask="perspective" className={`inline-block italic text-[#f5f1ed] underline decoration-1 underline-offset-8 hover:decoration-2 ${LIGHT_FOCUS}`}>Let&apos;s hear it.</a>
+        </p>
       </div>
     </section>
   );

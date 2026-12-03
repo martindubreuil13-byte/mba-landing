@@ -5,9 +5,17 @@ import React from "react";
 import Link from "next/link";
 import { motion, type HTMLMotionProps } from "framer-motion";
 
+/** Asks the page's dialog to take a question, carrying what the visitor already typed and the search it came from. */
+export const ASK_EVENT = "ask-martin:open";
+export type AskRequest = { question: string; searchId: string | null };
+export const requestAsk = (detail: AskRequest) => window.dispatchEvent(new CustomEvent<AskRequest>(ASK_EVENT, { detail }));
+
+/** What a visitor is told wherever a question can be sent (owner-approved wording). It promises no reply, and no publication without permission. */
+export const PRIVATE_NOTE = "Your question is sent privately. I may contact you about answering it publicly, but nothing will be published without your permission.";
+
 /**
  * "Ask Martin": a question sent privately through /api/pick-my-brain/ask, which stores it for the admin and emails it to Martin.
- * One implementation, used after a Pick My Brain search and by the Knowledge Hub's Ask a Question section.
+ * One implementation, used after a Pick My Brain search and by the Ask a Question dialog of the knowledge pages.
  */
 export type AskState = "closed" | "open" | "sending" | "sent";
 
@@ -82,11 +90,12 @@ type FormProps = Omit<HTMLMotionProps<"form">, "onSubmit"> & {
   /** Keeps field ids unique when two forms share a page. */
   idPrefix?: string;
   intro?: string;
+  questionLabel?: string;
   /** False while the page cannot submit yet (before React has taken over). */
   ready?: boolean;
 };
 
-export function AskMartinForm({ ask, searchId, pagePath, idPrefix = "pmb", intro, ready = true, ...formProps }: FormProps) {
+export function AskMartinForm({ ask, searchId, pagePath, idPrefix = "pmb", intro, questionLabel = "Question", ready = true, ...formProps }: FormProps) {
   const sending = ask.status === "sending";
   const id = (field: string) => `${idPrefix}-${field}`;
   const field = (name: "question" | "name" | "email") => ({
@@ -114,7 +123,7 @@ export function AskMartinForm({ ask, searchId, pagePath, idPrefix = "pmb", intro
 
       <div>
         <label htmlFor={id("question")} className={LABEL_CLASS}>
-          Question
+          {questionLabel}
         </label>
         <textarea {...field("question")} rows={3} maxLength={1000} value={ask.question} onChange={(e) => ask.setQuestion(e.target.value)} className={`${INPUT_CLASS} resize-none`} />
         {fieldError("question")}

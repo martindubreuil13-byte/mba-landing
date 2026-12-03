@@ -168,18 +168,28 @@ export default function Navigation() {
               <span className={`hidden group-open:block ${menuButtonLabelClass}`}>CLOSE</span>
             </summary>
             <div className={`px-6 py-4 md:px-12 ${menuPanelClass}`}>
-              {NAV_CATEGORIES.map((category) => (
-                <div key={category.id} className="border-b border-[#1a1816]/10 py-3 last:border-b-0">
-                  <p className="text-[11px] font-semibold tracking-[0.18em] text-[#1a1816]/70">{category.label}</p>
-                  <ul>
-                    {category.links.map((link) => (
-                      <li key={link.href}>
-                        <Link href={link.href} prefetch={false} aria-current={link.href === pathname ? "page" : undefined} className={`${childClass} ${tone(link.href === pathname)}`}>{link.label}</Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
+              {NAV_CATEGORIES.map((category) => {
+                const [{ href }] = category.links;
+                const active = current?.id === category.id;
+                return (
+                  <div key={category.id} className="border-b border-[#1a1816]/10 py-3 last:border-b-0">
+                    {category.direct ? (
+                      <Link href={href} prefetch={false} aria-current={href === pathname ? "page" : active ? "true" : undefined} className={`flex min-h-12 items-center text-[11px] font-semibold tracking-[0.18em] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#6b1f1f] ${tone(active)}`}>{category.label}</Link>
+                    ) : (
+                      <>
+                        <p className="text-[11px] font-semibold tracking-[0.18em] text-[#1a1816]/70">{category.label}</p>
+                        <ul>
+                          {category.links.map((link) => (
+                            <li key={link.href}>
+                              <Link href={link.href} prefetch={false} aria-current={link.href === pathname ? "page" : undefined} className={`${childClass} ${tone(link.href === pathname)}`}>{link.label}</Link>
+                            </li>
+                          ))}
+                        </ul>
+                      </>
+                    )}
+                  </div>
+                );
+              })}
             </div>
           </details>
         )}

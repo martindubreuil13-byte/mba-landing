@@ -5,7 +5,8 @@ import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { ACTION_CLASS, AskMartinForm, AskMartinSent, useAskMartin } from "@/app/components/pick-my-brain/AskMartin";
+import { ACTION_CLASS, AskMartinForm, AskMartinSent, PRIVATE_NOTE, requestAsk, useAskMartin } from "@/app/components/pick-my-brain/AskMartin";
+import { useReady } from "@/app/components/knowledge/useReady";
 
 type Result = { href: string; type: string; title: string; description: string };
 
@@ -18,6 +19,8 @@ type State =
 
 const INITIAL_RESULTS = 3;
 const FIELD_LABEL = "Ask a question or type a topic";
+const HUB_PROMPT = "What are you trying to figure out?";
+const SHEET = "mt-8";
 
 // Private or utility pages where a site-wide discovery prompt doesn't belong.
 const EXCLUDED_PREFIXES = ["/admin", "/contact", "/transition", "/book/", "/scheduling-preview", "/resources/business-idea-reality-check/result"];
@@ -26,7 +29,7 @@ function ctaFor(type: string) {
   return type === "Free Resource" ? "View →" : "Read →";
 }
 
-/** "site" is the block above the footer on every page; "hub" is its presentation inside the Knowledge Hub. Same behaviour. */
+/** "site" is the block above the footer on every page; "hub" is the search line of the Knowledge Hub. Same search and same submission. */
 export default function PickMyBrain({ variant = "site" }: { variant?: "site" | "hub" }) {
   const pathname = usePathname();
   const [query, setQuery] = React.useState("");
@@ -36,6 +39,8 @@ export default function PickMyBrain({ variant = "site" }: { variant?: "site" | "
   const [showAll, setShowAll] = React.useState(false);
 
   const ask = useAskMartin();
+  const ready = useReady();
+  const hub = variant === "hub";
 
   const inputRef = React.useRef<HTMLInputElement>(null);
 
@@ -95,7 +100,8 @@ export default function PickMyBrain({ variant = "site" }: { variant?: "site" | "
     else fetch("/api/pick-my-brain/click", { method: "POST", body: payload, keepalive: true }).catch(() => {});
   };
 
-  const openAsk = () => ask.open(lastQuery || query);
+  // In the Knowledge Hub the question is taken in the page's private dialog; elsewhere the form opens here, below the results.
+  const openAsk = () => (hub ? requestAsk({ question: lastQuery || query, searchId }) : ask.open(lastQuery || query));
 
   if (EXCLUDED_PREFIXES.some((prefix) => pathname.startsWith(prefix))) {
     return null;
@@ -108,41 +114,69 @@ export default function PickMyBrain({ variant = "site" }: { variant?: "site" | "
   const intro =
     "I've written about a lot of what goes into starting and building a business. The answer may already be here. If it isn't, challenge accepted.";
 
-  const experience = (
-    <>
-      <form role="search" onSubmit={runSearch} className={variant === "hub" ? "" : "mt-12 md:mt-14"}>
-        <label htmlFor="pick-my-brain-query" className={variant === "hub" ? "mb-3 block text-[11px] font-semibold uppercase tracking-[0.22em] text-[#6b1f1f]" : "sr-only"}>
-          {FIELD_LABEL}
-        </label>
-        <div className={`flex items-end gap-4 border-b-2 focus-within:border-[#6b1f1f] transition ${variant === "hub" ? "border-[#1a1816]" : "border-[#1a1816]/20"}`}>
-          <input
-            ref={inputRef}
-            id="pick-my-brain-query"
-            type="search"
-            enterKeyHint="search"
-            autoComplete="off"
-            maxLength={200}
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder={variant === "hub" ? "" : `${FIELD_LABEL}…`}
-            className="flex-1 min-w-0 bg-transparent text-xl md:text-2xl font-light leading-relaxed text-[#1a1816] placeholder-[#1a1816]/30 focus:outline-none py-3 [&::-webkit-search-cancel-button]:hidden"
-          />
-          <button
-            type="submit"
-            aria-label="Search"
-            disabled={state.status === "searching"}
-            className="shrink-0 pb-3 text-2xl md:text-3xl font-light text-[#6b1f1f] transition-transform hover:translate-x-0.5 disabled:opacity-40"
-          >
-            →
-          </button>
+  const input = (
+    <input
+      ref={inputRef}
+      id="pick-my-brain-query"
+      type="search"
+      enterKeyHint="search"
+      autoComplete="off"
+      maxLength={200}
+      value={query}
+      onChange={(e) => setQuery(e.target.value)}
+      placeholder={hub ? HUB_PROMPT : `${FIELD_LABEL}…`}
+      className={`flex-1 min-w-0 w-full bg-transparent leading-relaxed text-[#1a1816] focus:outline-none [&::-webkit-search-cancel-button]:hidden ${
+        hub ? "peer py-2 pl-2 font-serif italic text-base min-[430px]:text-lg md:text-2xl xl:text-[1.65rem] caret-[#6b1f1f] placeholder:text-[#1a1816]/60 max-md:placeholder:text-[clamp(0.875rem,4.6vw,1.125rem)]" : "py-3 text-xl md:text-2xl font-light placeholder-[#1a1816]/30"
+      }`}
+    />
+  );
+
+  const form = hub ? (
+    <form role="search" onSubmit={runSearch}>
+      <label htmlFor="pick-my-brain-query" className="sr-only">
+        {HUB_PROMPT}
+      </label>
+      <div className="flex items-center gap-1 border-b border-[#1a1816]/25 md:gap-3 transition-[border-color,box-shadow] focus-within:border-[#6b1f1f] focus-within:shadow-[0_1px_0_0_#6b1f1f]">
+        <div className="relative flex min-w-0 flex-1">
+          {input}
+          {/* A waiting cursor while the line is empty and untouched; the browser's own takes over on focus. It blinks a few times, then rests. */}
+          <span aria-hidden="true" className="pointer-events-none absolute left-0 top-1/2 hidden h-[1.35em] w-0.5 -translate-y-1/2 bg-[#6b1f1f] text-lg peer-[:placeholder-shown:not(:focus)]:block motion-safe:animate-[caretBlink_1.1s_step-end_4] md:text-2xl" />
         </div>
-      </form>
+        <button
+          type="submit"
+          aria-label="Search"
+          disabled={!ready || state.status === "searching"}
+          className="shrink-0 cursor-pointer px-1 py-2 font-serif text-2xl leading-none md:text-3xl text-[#6b1f1f] transition-transform hover:translate-x-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#6b1f1f] disabled:cursor-default disabled:opacity-50 motion-reduce:transition-none"
+        >
+          →
+        </button>
+      </div>
+      <noscript>
+        <p className="mt-3 text-sm text-[#6b1f1f]">Search needs JavaScript. Questions &amp; Answers and Thinking can be read without it.</p>
+      </noscript>
+    </form>
+  ) : (
+    <form role="search" onSubmit={runSearch} className="mt-12 md:mt-14">
+      <label htmlFor="pick-my-brain-query" className="sr-only">
+        {FIELD_LABEL}
+      </label>
+      <div className="flex items-end gap-4 border-b-2 border-[#1a1816]/20 focus-within:border-[#6b1f1f] transition">
+        {input}
+        <button
+          type="submit"
+          aria-label="Search"
+          disabled={state.status === "searching"}
+          className="shrink-0 pb-3 text-2xl md:text-3xl font-light text-[#6b1f1f] transition-transform hover:translate-x-0.5 disabled:opacity-40"
+        >
+          →
+        </button>
+      </div>
+    </form>
+  );
 
-      {variant === "hub" && state.status === "idle" && (
-        <p className="mt-5 max-w-md leading-relaxed text-[#1a1816]/70">It searches what is already published on this site: answers, essays, cases, services and free resources.</p>
-      )}
-
-      <div aria-live="polite" className="mt-12">
+  // Whatever the search brings back arrives beneath the field.
+  const outcome = (
+      <div aria-live="polite" className={hub ? (state.status === "idle" ? "" : SHEET) : "mt-12"}>
         <AnimatePresence mode="wait">
           {state.status === "searching" && (
             <motion.p
@@ -170,12 +204,12 @@ export default function PickMyBrain({ variant = "site" }: { variant?: "site" | "
               exit={{ opacity: 0 }}
               transition={{ duration: 0.4 }}
             >
-              <ul className="border-t border-[#1a1816]/10">
+              <ul className={hub ? "" : "border-t border-[#1a1816]/10"}>
                 {visible.map((result) => (
                   <li key={result.href} className="border-b border-[#1a1816]/10">
-                    <Link href={result.href} onClick={() => trackClick(result.href)} className="group block py-7 md:py-8">
+                    <Link href={result.href} onClick={() => trackClick(result.href)} className={`group block ${hub ? "py-6 [li:first-child>&]:pt-0" : "py-7 md:py-8"}`}>
                       <p className="text-xs tracking-widest uppercase text-[#6b1f1f] font-semibold">{result.type}</p>
-                      <h3 className="mt-3 text-xl md:text-2xl font-light leading-snug text-[#1a1816] group-hover:text-[#6b1f1f] transition-colors">
+                      <h3 className={`mt-3 text-xl md:text-2xl leading-snug text-[#1a1816] group-hover:text-[#6b1f1f] transition-colors ${hub ? "font-serif" : "font-light"}`}>
                         {result.title}
                       </h3>
                       <p className="mt-2 text-sm md:text-base text-[#1a1816]/65 leading-relaxed">{result.description}</p>
@@ -205,7 +239,7 @@ export default function PickMyBrain({ variant = "site" }: { variant?: "site" | "
                       onClick={openAsk}
                       className="text-[#6b1f1f] border-b border-[#6b1f1f] hover:text-[#6b1f1f]/80 transition-colors"
                     >
-                      Ask Martin
+                      {hub ? "Ask me directly" : "Ask Martin"}
                     </button>
                     .
                   </p>
@@ -221,15 +255,21 @@ export default function PickMyBrain({ variant = "site" }: { variant?: "site" | "
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.4 }}
-              className="border-t border-[#1a1816]/10 pt-10"
+              className={hub ? "" : "border-t border-[#1a1816]/10 pt-10"}
             >
-              <p className="text-3xl md:text-4xl font-light leading-tight tracking-tight">YOU GOT ME.</p>
-              <p className="mt-5 text-lg leading-relaxed text-[#1a1816]/70">
-                I haven't written about that yet. Challenge accepted.
-              </p>
+              {hub ? (
+                <p className="font-serif text-2xl leading-snug md:text-3xl">I haven't answered that properly yet. Why not ask me directly?</p>
+              ) : (
+                <>
+                  <p className="text-3xl md:text-4xl font-light leading-tight tracking-tight">YOU GOT ME.</p>
+                  <p className="mt-5 text-lg leading-relaxed text-[#1a1816]/70">
+                    I haven't written about that yet. Challenge accepted.
+                  </p>
+                </>
+              )}
               {ask.status === "closed" && (
                 <button type="button" onClick={openAsk} className={`mt-8 ${ACTION_CLASS}`}>
-                  Ask Martin →
+                  {hub ? "Ask me directly →" : "Ask Martin →"}
                 </button>
               )}
             </motion.div>
@@ -243,7 +283,7 @@ export default function PickMyBrain({ variant = "site" }: { variant?: "site" | "
               ask={ask}
               searchId={searchId}
               pagePath={pathname}
-              intro="Send it my way. It may become one of the next questions I answer."
+              intro={PRIVATE_NOTE}
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
@@ -257,31 +297,17 @@ export default function PickMyBrain({ variant = "site" }: { variant?: "site" | "
           )}
         </AnimatePresence>
       </div>
-    </>
   );
 
-  if (variant === "hub") {
+  if (hub) {
     return (
-      <section id="pick-my-brain" aria-labelledby="pick-my-brain-heading" className="scroll-mt-16 grid w-full grid-cols-1 bg-[#f5f1ed] text-[#1a1816] lg:grid-cols-12">
-        <div className="relative overflow-hidden bg-[#6b1f1f] px-6 py-16 text-[#f5f1ed] md:px-12 md:py-24 lg:col-span-5 lg:px-16 lg:py-28">
-          {/* Drafting construction: two arcs struck from one corner, with their axes. */}
-          <svg aria-hidden="true" viewBox="0 0 400 400" fill="none" stroke="currentColor" className="pointer-events-none absolute -bottom-px -right-px h-64 w-64 opacity-25 md:h-96 md:w-96">
-            <path d="M400 20A380 380 0 0 0 20 400M400 140A260 260 0 0 0 140 400M400 0V400M0 400H400M400 400L131 131" vectorEffect="non-scaling-stroke" />
-            <path d="M120 131h22M131 120v22" vectorEffect="non-scaling-stroke" />
-          </svg>
-          <div className="relative">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#f5f1ed]/75">03 — Search the writing</p>
-            <h2 id="pick-my-brain-heading" className="mt-8 text-5xl font-medium leading-[0.95] tracking-tight md:text-7xl">
-              PICK MY
-              <br />
-              BRAIN.
-            </h2>
-            <p className="mt-8 max-w-md font-serif text-xl leading-relaxed text-[#f5f1ed]/90 md:text-2xl">{intro}</p>
-          </div>
+      <section id="pick-my-brain" aria-labelledby="pick-my-brain-heading" className="mt-10 scroll-mt-20 text-[#1a1816] md:mt-12 lg:mt-[clamp(1.25rem,3.4svh,2.25rem)]">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+          <h2 id="pick-my-brain-heading" className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#6b1f1f]">Pick My Brain</h2>
+          <p className="text-[13px] text-[#1a1816]/70 md:text-sm">Something specific on your mind?</p>
         </div>
-        <div className="flex flex-col justify-center bg-[#ffffff] px-6 py-16 md:px-12 md:py-24 lg:col-span-7 lg:px-16 lg:py-28">
-          <div className="w-full max-w-2xl">{experience}</div>
-        </div>
+        <div className="mt-1.5 lg:mt-2">{form}</div>
+        {outcome}
       </section>
     );
   }
@@ -299,7 +325,8 @@ export default function PickMyBrain({ variant = "site" }: { variant?: "site" | "
           </h2>
           <p className="mt-6 text-lg md:text-xl leading-relaxed text-[#1a1816]/70">{intro}</p>
 
-          {experience}
+          {form}
+          {outcome}
         </div>
       </div>
     </section>

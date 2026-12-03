@@ -1,75 +1,86 @@
-import { ANSWERS } from "@/app/lib/knowledge/answers";
-import { TERRITORIES } from "@/app/lib/knowledge/atlas";
-import { THINKING_ARTICLES } from "@/app/lib/knowledge/thinking";
-import AtlasIndex from "./AtlasIndex";
-import AtlasPlan from "./AtlasPlan";
-import { FOCUS, GUTTER, KICKER, MEASURE, PAPER } from "./surface";
-
-export const EXPERIENCES = [
-  { href: "#questions", label: "Questions & Answers" },
-  { href: "#thinking", label: "Thinking" },
-  { href: "#pick-my-brain", label: "Pick My Brain" },
-  { href: "#ask", label: "Ask a Question" },
-];
+import Link from "next/link";
+import PickMyBrain from "@/app/components/PickMyBrain";
+import { OpeningDrafting, PortalDrafting } from "./Drafting";
+import { PAPER } from "./surface";
 
 const STATEMENT = ["Questions worth asking.", "Perspectives worth exploring.", "Knowledge worth building on."];
 
-const heading = (
-  <h1 id="knowledge-heading" className="relative pb-8 pt-9 text-[clamp(2.6rem,7.8vw,4.5rem)] font-medium uppercase leading-[0.94] tracking-[-0.025em] lg:pb-4 lg:pt-10 lg:text-[clamp(3.25rem,5.4vw,5.25rem)]">
-    <span className="block text-balance motion-safe:animate-[fadeInUp_900ms_ease-out_both]">Before you build,</span>{" "}
-    <span className="mt-2 block text-balance text-[#6b1f1f] motion-safe:animate-[fadeInUp_900ms_ease-out_180ms_both] md:mt-3 lg:pl-[12%]">consider this.</span>
-  </h1>
-);
+// The two titles differ on purpose: structured knowledge stands upright, exploration leans.
+const QUESTIONS_TITLE = "text-[2.375rem] leading-[1.04] tracking-[-0.015em] lg:text-[clamp(2.5rem,min(3.4vw,5.6svh),3rem)]";
+const THINKING_TITLE = "text-[3.5rem] italic leading-[1.04] tracking-[-0.02em] md:text-[3.25rem] lg:text-[clamp(3.625rem,min(5vw,8.5svh),4.5rem)]";
 
-const statement = (
-  <p className="py-6 font-serif text-lg leading-[1.55] min-[375px]:text-xl md:py-9 md:text-2xl lg:border-b lg:border-[#1a1816]/15 lg:pb-7 lg:pl-8 lg:pt-11 lg:text-[1.2rem] xl:pl-10 xl:text-2xl">
-    {STATEMENT.map((line) => (
-      <span key={line} className="block">{line} </span>
-    ))}
-  </p>
-);
+/** The two places to read. Each has its own page. */
+const PORTALS = [
+  {
+    href: "/answers", id: "portal-answers", number: "01", verb: "Explore", title: ["Questions &", "Answers"], titleClass: QUESTIONS_TITLE,
+    line: "Real business questions. Considered answers.", action: "Explore the questions", surface: "bg-[#6b1f1f]", motif: "compass", delay: "[--kh-delay:340ms]",
+  },
+  {
+    href: "/thinking", id: "portal-thinking", number: "02", verb: "Discover", title: ["Thinking."], titleClass: THINKING_TITLE,
+    line: "Different perspectives. New possibilities.", action: "Explore the ideas", surface: "bg-[#1a1816]", motif: "diagonals", delay: "[--kh-delay:420ms]",
+  },
+] as const;
 
-/** The opening of the hub: one drawing sheet that holds the headline and the Knowledge Atlas, and leads down into the collection. */
+/**
+ * The Knowledge Hub: the entrance, not a long page. A headline on an ivory drawing sheet, two portals to read in, and a line for those who
+ * already know what they are after. It fills the window so that the footer follows the composition, and grows only when a search brings something back.
+ */
 export default function Entrance() {
   return (
-    <section aria-labelledby="knowledge-heading" className="relative overflow-hidden bg-[#f5f1ed]" style={PAPER}>
-      {/* Sheet header: what this is, and what is in it. */}
-      <div className={`border-b border-[#1a1816]/15 ${GUTTER}`}>
-        <div className={`flex flex-col gap-x-10 gap-y-1 py-3 lg:flex-row lg:items-center lg:justify-between ${MEASURE}`}>
-          <p className={`py-1.5 text-[#6b1f1f] ${KICKER}`}>The Knowledge Hub</p>
-          <nav aria-label="In the Knowledge Hub">
-            <ol className="grid grid-cols-2 gap-x-6 sm:flex sm:flex-wrap sm:gap-x-8">
-              {EXPERIENCES.map((item, index) => (
-                <li key={item.href}>
-                  <a href={item.href} className={`flex items-baseline gap-2 py-1.5 text-[13px] text-[#1a1816]/75 transition-[color] hover:text-[#6b1f1f] ${FOCUS}`}>
-                    <span aria-hidden="true" className="text-[10px] tabular-nums text-[#6b1f1f]">0{index + 1}</span>
-                    {item.label}
-                  </a>
-                </li>
-              ))}
-            </ol>
-          </nav>
-        </div>
-      </div>
-
-      <div className={GUTTER}>
-        <div className={MEASURE}>
-          <AtlasPlan heading={heading} statement={statement} />
-          <div className="border-t border-[#1a1816]/15 pb-10 pt-8 lg:hidden">
-            <AtlasIndex />
-          </div>
-        </div>
-      </div>
-
-      {/* The drawing's title block, and the way on into the collection. */}
-      <div className={`border-t border-[#1a1816] ${GUTTER}`}>
-        <div className={`flex flex-col gap-x-10 gap-y-3 py-5 sm:flex-row sm:items-center sm:justify-between ${MEASURE}`}>
-          <p className="text-xs text-[#1a1816]/70">
-            Knowledge Atlas, provisional edition · {TERRITORIES.length} territories · {ANSWERS.length} questions · {THINKING_ARTICLES.length} perspectives
+    <section aria-labelledby="knowledge-heading" className="relative isolate flex min-h-[calc(100svh-4rem)] flex-col justify-center overflow-hidden bg-[#f5f1ed] px-6 py-12 max-[359px]:px-4 md:px-12 md:py-16 lg:py-[clamp(1.25rem,3.6svh,3.5rem)]" style={PAPER}>
+      <OpeningDrafting />
+      <div className="mx-auto w-full max-w-[72rem]">
+        <header className="text-center">
+          <p className="kh-rise pl-[0.34em] text-[11px] font-semibold uppercase tracking-[0.34em] text-[#6b1f1f]">The Knowledge Hub</p>
+          <h1 id="knowledge-heading" className="mt-6 font-serif text-[clamp(2.2rem,11.4vw,3.6rem)] leading-[1.02] tracking-[-0.025em] md:text-[clamp(3.6rem,min(6.7vw,10.8svh),6rem)] lg:mt-[clamp(1rem,2.8svh,1.75rem)]">
+            <span className="kh-rise block text-balance [--kh-delay:80ms]">Before you build,</span>{" "}
+            <span className="kh-rise block text-balance text-[1.05em] italic text-[#6b1f1f] [--kh-delay:160ms]">consider this.</span>
+          </h1>
+          <p className="kh-rise mt-8 flex flex-col items-center gap-1.5 font-serif text-lg leading-snug text-[#1a1816]/80 [--kh-delay:260ms] lg:mt-[clamp(1.25rem,3.4svh,2.25rem)] lg:flex-row lg:justify-center lg:gap-0 lg:text-[1.1rem]">
+            {STATEMENT.map((line) => (
+              <span key={line} className="block lg:border-l lg:border-[#6f655d]/40 lg:px-8 lg:first:border-l-0">{line} </span>
+            ))}
           </p>
-          <a href="#questions" className={`self-start border-b-2 border-[#6b1f1f] pb-1 text-[#6b1f1f] sm:self-auto ${KICKER} ${FOCUS}`}>
-            Walk the whole collection <span aria-hidden="true">↓</span>
-          </a>
+        </header>
+
+        <nav aria-label="In the Knowledge Hub" className="mt-10 md:mt-12 lg:mt-[clamp(1.75rem,5svh,3.25rem)]">
+          <ul className="grid auto-rows-fr grid-cols-1 gap-3 md:grid-cols-2 lg:gap-4">
+            {PORTALS.map((portal) => (
+              <li key={portal.href} className={`kh-rise flex ${portal.delay}`}>
+                <Link
+                  href={portal.href}
+                  aria-labelledby={`${portal.id}-title`}
+                  aria-describedby={`${portal.id}-line`}
+                  className={`group relative isolate flex min-h-[17rem] w-full flex-col overflow-hidden px-6 py-7 text-[#f5f1ed] focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[#6b1f1f] max-[359px]:px-5 md:px-8 md:py-8 lg:min-h-[clamp(14.75rem,31svh,17.5rem)] lg:px-10 lg:py-[clamp(1.5rem,3.4svh,2rem)] ${portal.surface}`}
+                >
+                  <PortalDrafting motif={portal.motif} />
+                  <span aria-hidden="true" className="text-[11px] font-semibold uppercase tracking-[0.3em] text-[#f5f1ed]/80">
+                    {portal.number} / {portal.verb}
+                  </span>
+                  <span className="mt-auto block pt-6 lg:pt-4">
+                    <h2 id={`${portal.id}-title`} className={`font-serif ${portal.titleClass}`}>
+                      {portal.title.map((part) => (
+                        <span key={part} className="block">{part} </span>
+                      ))}
+                    </h2>
+                    <span id={`${portal.id}-line`} className="mt-3 block text-[0.95rem] leading-relaxed text-[#f5f1ed]/80">{portal.line}</span>
+                  </span>
+                  <span className="mt-6 flex items-end justify-between gap-4 lg:mt-[clamp(1rem,2.8svh,1.5rem)]">
+                    <span aria-hidden="true" className="border-b border-transparent pb-1 text-[11px] font-semibold uppercase tracking-[0.18em] transition-[border-color] duration-300 group-hover:border-[#f5f1ed]/60 group-focus-visible:border-[#f5f1ed]/60 motion-reduce:transition-none min-[390px]:tracking-[0.26em]">
+                      {portal.action}
+                    </span>
+                    <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1" className="mb-1 h-6 w-6 shrink-0 transition-transform duration-300 ease-out group-hover:-translate-y-1 group-hover:translate-x-1 group-focus-visible:-translate-y-1 group-focus-visible:translate-x-1 motion-reduce:transition-none">
+                      <path d="M3 17L17 3M7 3h10v10" />
+                    </svg>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className="kh-rise [--kh-delay:480ms]">
+          <PickMyBrain variant="hub" />
         </div>
       </div>
     </section>
