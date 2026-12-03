@@ -9,7 +9,7 @@ An incremental evolution of the existing website, not a rebuild. It aims to impr
 | | |
 |---|---|
 | Current release | Phase 01, navigation shell, on `feat/nav-shell-visual-identity` |
-| State | Built and verified locally. **Awaiting owner visual approval.** Not merged, not deployed |
+| State | Pushed, CI passed, preview built. **Awaiting owner visual approval.** Not merged, not deployed |
 | Next authorized assignment | **None beyond Phase 01.** Do not start Phase 02 without a new brief |
 
 ## Roadmap
@@ -84,6 +84,10 @@ A premium, architectural visual language: contemporary editorial design with an 
 - [Navigation.test.tsx](../app/components/Navigation.test.tsx) covers destinations, order, current page and section labels. Menu behaviour has no automated test in the repository.
 - Not verified: Safari, Firefox, physical touch devices, screen readers, and the `/resources` index (needs a database).
 
+### CI and preview
+
+Code commit `139119a`: GitHub `verify` passed. Vercel preview built for [mba-site](https://mba-site-db242oz3i-martindubreuil13-bytes-projects.vercel.app) (Vercel sign-in required) and `mba-landing`. The hosted preview has not been inspected by an agent. Later commits on the branch that change only documentation do not change the application.
+
 Screenshots:
 
 - [Desktop homepage](website-architecture-v2/phase-01/desktop-home.png)
@@ -102,7 +106,7 @@ Screenshots:
 
 | Phase | Branch | Merge commit | Deployment | Accepted |
 |---|---|---|---|---|
-| 01 | `feat/nav-shell-visual-identity` | not merged | not deployed | pending |
+| 01 | `feat/nav-shell-visual-identity` (code `139119a`) | not merged | not deployed | pending |
 
 ## Outstanding technical issues
 
