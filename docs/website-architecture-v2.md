@@ -9,9 +9,9 @@ An incremental evolution of the existing website, not a rebuild. It aims to impr
 | | |
 |---|---|
 | Last accepted release | Phase 02, live. **Personally tested on desktop and mobile and accepted by the owner, 2026-12-03.** |
-| Current release | Phase 02, navigation clustering — **formally closed** |
-| State | **Released, personally validated on desktop and mobile, accepted by the owner and formally closed on 2026-12-03.** [Handover and execution record](website-architecture-v2/phase-02-release-handover.md) |
-| Next authorized assignment | **None. Assignment concluded.** Do not start Phase 03 without a new brief |
+| Current release | Phase 03A, Knowledge Hub foundation, on `feat/knowledge-hub-foundation` |
+| State | **Built, awaiting owner preview review.** Not merged, not deployed. Phase 02 is closed ([handover and execution record](website-architecture-v2/phase-02-release-handover.md)) |
+| Next authorized assignment | **None beyond Phase 03A.** Do not merge, promote or start Phase 03B without explicit authorization |
 
 ## Roadmap
 
@@ -20,7 +20,8 @@ An incremental evolution of the existing website, not a rebuild. It aims to impr
 | 00 | Baseline and targeted audit | Accepted 2026-12-03 |
 | 01 | Navigation visual identity | Live; accepted by the owner |
 | 02 | Navigation interaction and information clustering | Live; personally accepted by the owner; formally closed 2026-12-03 |
-| 03 | Knowledge Hub | Not authorized |
+| 03A | Knowledge Hub foundation | Built; awaiting preview review |
+| 03B onwards | Knowledge Hub, later steps | Not authorized |
 | 04 | Library | Not authorized |
 | 05 | Academy | Not authorized |
 | 06 | Business Architecture and commercial journey | Not authorized |
@@ -135,6 +136,53 @@ Configured in one place, [navigation-structure.ts](../app/components/navigation-
 Code commit `94648f6`: GitHub `verify` passed ([run 47083362181](https://github.com/martindubreuil13-byte/mba-landing/actions/runs/47083362181)). [mba-site preview](https://mba-site-5apgavpd1-martindubreuil13-bytes-projects.vercel.app) built (Vercel sign-in required; not inspected by an agent). Later commits that change only documentation do not change the application.
 
 Screenshots: [homepage, Architecture open](website-architecture-v2/phase-02/desktop-home-architecture.png), [internal page, Knowledge open](website-architecture-v2/phase-02/desktop-internal-knowledge.png), [1024px, Library open](website-architecture-v2/phase-02/desktop-1024-library.png), [tablet menu](website-architecture-v2/phase-02/tablet-menu.png), [mobile closed](website-architecture-v2/phase-02/mobile-closed.png), [mobile menu expanded](website-architecture-v2/phase-02/mobile-menu-expanded.png), [mobile without JavaScript](website-architecture-v2/phase-02/mobile-no-javascript.png).
+
+## Phase 03A: Knowledge Hub foundation
+
+Owner brief, 2026-12-03. Starting point: `main` `90c0649bd52918c76038863eacb84360be78a5aa`; production `671d848cd72ddef2f0322bbd0c4187384f9c8295`.
+
+### Route and content decisions
+
+- The hub is a **new route, `/knowledge`**. No existing URL changed; `/answers`, `/thinking` and every article keep their addresses and remain the full indexes. Added to the sitemap, `llms.txt`, the release route manifest and, as the first entry, the Knowledge menu.
+- **One list per content type.** The Answers and Thinking lists moved out of their index pages into [answers.ts](../app/lib/knowledge/answers.ts) and [thinking.ts](../app/lib/knowledge/thinking.ts). **Publishing a new Answer or Thinking piece now means adding it there** (plus, as before, the sitemap, search index and related-content index). Both lists must stay newest first. The rendered `/answers` and `/thinking` content was identical before and after the move.
+- Nothing on the hub is hand-curated: the lead question is the newest; the lead essay is the one marked `featured`, with the four newest others; the "first question" and "first argument" are the oldest entries.
+
+### Page
+
+| Section | Content |
+|---|---|
+| Entrance | Approved headline, supporting statement and search invitation; contents list; first question and first essay |
+| 01 Questions & Answers | Newest question with its existing description, then a ledger of seven earlier ones and a link to `/answers` |
+| 02 Thinking | Dark editorial spread: one feature, four supporting pieces, link to `/thinking` |
+| 03 Pick My Brain | The existing component in a hub layout. The footer's copy is not shown on this page |
+| 04 Ask a Question | The existing private "Ask Martin" submission, offered without a search first |
+
+- The entrance search field has no search of its own: it hands the question to Pick My Brain and moves there, so there is one search, one set of results and one logging path.
+- The "Ask Martin" form moved to [AskMartin.tsx](../app/components/pick-my-brain/AskMartin.tsx), shared by both places. It posts to the unchanged `/api/pick-my-brain/ask`: stored for the admin, emailed to Martin, not published. No backend, database, admin, email or privacy change. Field errors are now linked to their fields for screen readers, on both forms.
+- Visual language: ivory, ink, oxblood and white; existing sans for display, the existing serif stack for editorial text; hairline grids, drafting geometry and a paper grain drawn by the browser from inline SVG. No new dependency, font or image.
+- Before React takes over, or without JavaScript, all content and links work; the two submit buttons are disabled and say why.
+
+### Awaiting owner decision
+
+- New wording: "The Knowledge Hub", "The first question", "The first argument", "03 — Search the writing", "It searches what is already published on this site: answers, essays, cases, services and free resources.", "Some questions are better asked directly.", and "Send yours privately. It comes to me, not onto this page. It may become one of the next questions I answer; sending it doesn't guarantee a personal reply."
+- Offering Ask a Question without a search first may increase the number of questions received.
+- Whether the "Knowledge Hub" menu entry, its label and its position are right, and whether the menu's "Pick My Brain" and a future "Ask a Question" entry should point to the hub. Today "Pick My Brain" still goes to `/answers#pick-my-brain`.
+- Typeface: the serif is whatever the system provides (Georgia in most browsers). A chosen editorial face would be a separate decision.
+
+### Verification (local, 2026-12-03)
+
+- Release guard passed (223 route files). Tests (database tests off): 1,631 passed, 110 skipped. `tsc` clean. Lint: 0 errors, 41 warnings, the same count as before. Production build passed.
+- 65 browser checks in headless Chrome, at 1440 and 390px, against a local build pointed at a **local stand-in for the database** with no email key: search from the entrance, results, no-match, both question forms (validation, sending, failure), one Pick My Brain per page, anchors, menu, back navigation, the site-wide block on `/answers`, keyboard order and JavaScript disabled. All passed. Layout checked for sideways overflow from 320 to 1920px. The browser script is not committed.
+- [knowledge.test.tsx](../app/knowledge/knowledge.test.tsx) covers the approved words, section order, real links, a single Pick My Brain and disabled buttons before scripts run.
+
+### Limitations
+
+- Previews have no database, so on a hosted preview **search and question sending report "Something went wrong"**. Neither has been exercised against a real database or email service for this change.
+- Search needs JavaScript (unchanged). Safari, Firefox, physical devices and screen readers were not tested.
+- The admin's content analytics will file `/knowledge` under "Other": its labelling was not changed.
+- Not built, by instruction: categories, tags, sorting, ranking, popularity, private replies, publication approval, lead qualification and market intelligence.
+
+Screenshots: [desktop entrance](website-architecture-v2/phase-03a/desktop-entrance.jpg), [desktop full page](website-architecture-v2/phase-03a/desktop-full.jpg), [search results](website-architecture-v2/phase-03a/desktop-search-results.jpg) (local stand-in), [tablet](website-architecture-v2/phase-03a/tablet-full.jpg), [mobile entrance](website-architecture-v2/phase-03a/mobile-entrance.jpg), [mobile full page](website-architecture-v2/phase-03a/mobile-full.jpg).
 
 ## Production baseline
 
