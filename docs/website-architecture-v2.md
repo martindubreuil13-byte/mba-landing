@@ -10,7 +10,7 @@ An incremental evolution of the existing website, not a rebuild. It aims to impr
 |---|---|
 | Last accepted release | Phase 01, live. **Personally tested and accepted by the owner.** |
 | Current release | Phase 02, navigation clustering, on `feat/navigation-clustering` |
-| State | Pushed, CI passed, preview built. **Awaiting owner visual approval.** Not merged, not deployed |
+| State | **Visual preview approved by the owner, 2026-12-03.** Awaiting controlled production release by Codex: [handover](website-architecture-v2/phase-02-release-handover.md). Not merged, not deployed |
 | Next authorized assignment | **None beyond Phase 02.** Do not start Phase 03 without a new brief |
 
 ## Roadmap
@@ -19,7 +19,7 @@ An incremental evolution of the existing website, not a rebuild. It aims to impr
 |---|---|---|
 | 00 | Baseline and targeted audit | Accepted 2026-12-03 |
 | 01 | Navigation visual identity | Live; accepted by the owner |
-| 02 | Navigation interaction and information clustering | Awaiting visual approval |
+| 02 | Navigation interaction and information clustering | Visual preview approved; release pending |
 | 03 | Knowledge Hub | Not authorized |
 | 04 | Library | Not authorized |
 | 05 | Academy | Not authorized |
@@ -49,7 +49,7 @@ A premium, architectural visual language: contemporary editorial design with an 
 - Colours: ivory `#f5f1ed`, oxblood `#6b1f1f`, ink `#1a1816`. The code has no named tokens for these; use these exact values, never near-duplicates.
 - Minimal horizontal navigation led by fine-line Lucide icons (20px, stroke 1.25) with discreet, readable uppercase labels.
 - Generous space, strong alignment, restrained hover and active states, visible focus states.
-- The text "MBA" logo is retained. A permanently visible Let's Talk button.
+- The text "MBA" logo is retained for now (see the [Phase 07 backlog](#phase-07-visual-harmonization-backlog)). A permanently visible Let's Talk button.
 - No unnecessary gradients, shadows, decoration or animation.
 
 ## Phase 00 findings (baseline `34be4b2`, 2026-12-03)
@@ -149,7 +149,7 @@ Screenshots: [homepage, Architecture open](website-architecture-v2/phase-02/desk
 | Phase | Branch | Merge commit | Deployment | Accepted |
 |---|---|---|---|---|
 | 01 | `feat/nav-shell-visual-identity` (approved head `70cfec6`, code `139119a`) | `0d455c7c73e81856caf7b4cddc8faef1ec3e01e5` — PR #14 | `dpl_HnjHnEfhzmX2K5VKCJeKeak2oejQ` — Ready / Current | Accepted by the owner |
-| 02 | `feat/navigation-clustering` (code `94648f6`) | not merged | not deployed | pending |
+| 02 | `feat/navigation-clustering` (approved head `3d85db7`, code `94648f6`) | not merged | not deployed | visual preview approved; release pending |
 
 ## Phase 01 production release — 2026-12-03
 
@@ -174,13 +174,24 @@ Later personally tested and accepted by the owner. At release time the owner rev
 - No form submissions, bookings, payments or email sends were performed. This was targeted browser/HTTP verification, not a repeat of the full local investigation. Safari, Firefox, physical touch devices and screen readers were not tested in this release session.
 - Release blockers: none observed. Existing technical issues below remain deferred.
 
-### Phase 07 owner design considerations — recorded only
+## Phase 07 visual harmonization backlog
+
+Recorded only: none of this is authorization to implement now.
+
+From the Phase 01 release:
 
 - Explore subtle architectural texture.
 - Refine icon prominence and visual character.
 - Improve visual separation between navigation and page content.
 
-These are considerations for Phase 07, not authorization to implement refinements now.
+From the Phase 02 approval (owner, 2026-12-03; not a blocker for Phase 02):
+
+- Develop a compact, transparent, navigation-specific version of the official MBA logo.
+  - Preserve the original brand identity.
+  - Ensure readability at approximately 40px high.
+  - Consider desktop, mobile and favicon variations.
+
+Why: the official asset, [mba-logo.png](../public/brand/mba-logo.png) (1254px square, opaque maroon background, with tagline), was tried unaltered in the 64px bar and does not work there: at a 48px-high logo the tagline capitals are about 2px high, and on a 375px phone the section name is cut off. The owner decided to keep the text "MBA" logo for now and **not to crop, modify or adapt the original asset**.
 
 ## Outstanding technical issues
 
