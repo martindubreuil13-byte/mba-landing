@@ -27,7 +27,8 @@ export default function Footer() {
 
   return (
     <>
-    <PickMyBrain />
+    {/* The Knowledge Hub presents Pick My Brain itself, in the body of the page. */}
+    {pathname !== "/knowledge" && <PickMyBrain />}
     <footer className="w-full bg-[#f5f1ed] text-[#1a1816]">
       <div className="px-6 md:px-12 lg:px-16 py-6 md:py-5">
         <div className="max-w-6xl mx-auto">

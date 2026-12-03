@@ -160,6 +160,7 @@
     "app/confirm/page.tsx",
     "app/layout.tsx",
     "app/lets-talk/layout.tsx",
+    "app/knowledge/page.tsx",
     "app/lets-talk/page.tsx",
     "app/llms.txt/route.ts",
     "app/martin/layout.tsx",

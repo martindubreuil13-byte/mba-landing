@@ -33,11 +33,15 @@ describe("structure", () => {
   it("is exactly the approved menu", () => {
     expect(NAV_CATEGORIES.map((c) => [c.label, c.links.map((l) => [l.label, l.href])])).toEqual([
       ["ARCHITECTURE", [["Business Architecture", "/answers/what-is-business-architecture"], ["My Approach", "/work#why-heading"], ["Work With Me", "/work"], ["Case Studies", "/cases"]]],
-      ["KNOWLEDGE", [["Questions & Answers", "/answers"], ["Thinking", "/thinking"], ["Pick My Brain", "/answers#pick-my-brain"]]],
+      ["KNOWLEDGE", [["Knowledge Hub", "/knowledge"]]],
       ["LIBRARY", [["Books & Publications", "/publications"], ["Free Resources & Tools", "/resources"]]],
       ["ABOUT", [["My Story", "/martin"]]],
     ]);
     expect(NAV_CTA).toEqual({ href: "/lets-talk", label: "LET'S TALK" });
+  });
+
+  it("still answers the old Pick My Brain address, now outside the menu", () => {
+    expect(read("components/PickMyBrain.tsx")).toMatch(/id="pick-my-brain"[\s\S]{0,120}scroll-mt-/);
   });
 
   it("keeps Business Re-Architecture out of the primary navigation and in the footer", () => {
@@ -49,7 +53,6 @@ describe("structure", () => {
     const [pathname, anchor] = href.split("#");
     expect(fs.existsSync(path.join(APP, pathname.slice(1), "page.tsx")), pathname).toBe(true);
     if (anchor === "why-heading") expect(read("work/page.tsx")).toMatch(/id="why-heading" className="scroll-mt-/);
-    else if (anchor === "pick-my-brain") expect(read("components/PickMyBrain.tsx")).toMatch(/id="pick-my-brain"[\s\S]{0,120}scroll-mt-/);
     else expect(anchor).toBeUndefined();
   });
 });
@@ -64,8 +67,10 @@ describe("desktop navigation", () => {
 
   it("gives a submenu button to categories with several destinations, and a direct link to a category with one", () => {
     const html = nav(render("/"), "Primary navigation");
-    expect([...html.matchAll(/<button[^>]*aria-expanded="false" aria-controls="navigation-panel-([a-z]+)"/g)].map((m) => m[1])).toEqual(["architecture", "knowledge", "library"]);
+    expect([...html.matchAll(/<button[^>]*aria-expanded="false" aria-controls="navigation-panel-([a-z]+)"/g)].map((m) => m[1])).toEqual(["architecture", "library"]);
+    expect(links(html).find((l) => l.href === "/knowledge")!.text).toBe("KNOWLEDGE");
     expect(links(html).find((l) => l.href === "/martin")!.text).toBe("ABOUT");
+    expect(html).not.toContain("navigation-panel-knowledge");
   });
 
   it.each([
@@ -74,8 +79,10 @@ describe("desktop navigation", () => {
     ["/cases/kill-it", "architecture"],
     ["/business-rearchitecture", undefined],
     ["/answers/what-is-business-architecture", "architecture"],
+    ["/knowledge", "knowledge"],
     ["/answers", "knowledge"],
     ["/answers/how-do-i-find-a-business-idea", "knowledge"],
+    ["/thinking", "knowledge"],
     ["/thinking/the-being-economy", "knowledge"],
     ["/publications/some-book", "library"],
     ["/resources/napkin-principle", "library"],
@@ -93,7 +100,16 @@ describe("desktop navigation", () => {
     expect(html).toMatch(/aria-controls="navigation-panel-architecture" aria-current="true"/);
     expect(html.match(/<button[^>]*aria-current/g)).toHaveLength(1);
     expect(links(html).filter((l) => l.current).map((l) => [l.href, l.current])).toEqual([["/work", "page"]]);
-    expect(links(nav(render("/answers"), "Primary navigation")).filter((l) => l.current).map((l) => l.href)).toEqual(["/answers"]);
+  });
+
+  it.each([
+    ["/knowledge", "page"],
+    ["/answers", "true"],
+    ["/answers/how-do-i-find-a-business-idea", "true"],
+    ["/thinking", "true"],
+    ["/thinking/the-being-economy", "true"],
+  ])("marks the direct Knowledge link on %s", (pathname, current) => {
+    expect(links(nav(render(pathname), "Primary navigation")).filter((l) => l.current).map((l) => [l.href, l.current])).toEqual([["/knowledge", current]]);
   });
 });
 
@@ -133,9 +149,16 @@ describe("server-rendered page, before or without JavaScript", () => {
     expect(mobile).not.toContain("<button");
   });
 
+  it("offers Knowledge there as a direct link under its own name, with no list beneath it", () => {
+    const fallback = /<details[\s\S]*?<\/details>/.exec(render("/thinking"))![0];
+    expect(links(fallback).filter((l) => l.href === "/knowledge")).toEqual([{ href: "/knowledge", text: "KNOWLEDGE", current: "true" }]);
+    expect(fallback).not.toContain("Knowledge Hub");
+    expect(fallback).not.toMatch(/<p[^>]*>KNOWLEDGE<\/p>/);
+  });
+
   it("opens the desktop submenus with CSS on hover and keyboard focus", () => {
     const panels = [...render("/").matchAll(/<div id="navigation-panel-[a-z]+" data-nav-panel="true" class="([^"]*)"/g)];
-    expect(panels).toHaveLength(3);
+    expect(panels).toHaveLength(2);
     for (const [, classes] of panels) {
       expect(classes).toContain("group-hover/item:visible");
       expect(classes).toContain("group-focus-within/item:visible");

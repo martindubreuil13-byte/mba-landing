@@ -15,13 +15,13 @@ describe("related-content index", () => {
       expect(dynamicRoute || fs.existsSync(page), `${entry.path} has no page.tsx`).toBe(true);
     }
   });
-  it("lists every Thinking article exactly as app/thinking/page.tsx does (and nothing else)", () => {
-    const source = hrefs(read("thinking/page.tsx"), "/thinking").sort();
+  it("lists every Thinking article exactly as app/lib/knowledge/thinking.ts does (and nothing else)", () => {
+    const source = hrefs(read("lib/knowledge/thinking.ts"), "/thinking").sort();
     const index = RELATED_INDEX.filter((e) => e.kind === "thinking").map((e) => e.path).sort();
     expect(index).toEqual(source);
   });
-  it("lists every Answer exactly as app/answers/page.tsx does (and nothing else)", () => {
-    const source = hrefs(read("answers/page.tsx"), "/answers").sort();
+  it("lists every Answer exactly as app/lib/knowledge/answers.ts does (and nothing else)", () => {
+    const source = hrefs(read("lib/knowledge/answers.ts"), "/answers").sort();
     const index = RELATED_INDEX.filter((e) => e.kind === "answers").map((e) => e.path).sort();
     expect(index).toEqual(source);
   });

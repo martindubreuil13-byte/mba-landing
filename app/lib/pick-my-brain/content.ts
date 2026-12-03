@@ -306,6 +306,67 @@ export const STATIC_DISCOVERY_RECORDS: DiscoveryRecord[] = [
 
   // THINKING
   {
+    href: "/thinking/business-ai-agent-readiness-security",
+    type: "Thinking",
+    title: "Is Your Business Ready for AI Agents? The Security Dilemma Nobody Expected",
+    description: "How security systems can block the AI agents researching your business, and what agent readiness means for Business Architecture.",
+    intents: [
+      "Is my business ready for AI agents?",
+      "Are security systems blocking AI agents from accessing my business?",
+      "How do I balance AI agent access with business security?",
+    ],
+    topics: ["AI agents", "agent readiness", "security", "access", "discovery", "business architecture"],
+  },
+  {
+    href: "/thinking/your-next-customer-might-not-be-human",
+    type: "Thinking",
+    title: "Your Next Customer Might Not Be Human",
+    description: "Why Business-to-Agent commerce could change retail, e-commerce and the way we architect businesses.",
+    intents: [
+      "What is Business-to-Agent commerce?",
+      "What happens when AI agents become customers?",
+      "How could AI agent customers change retail and e-commerce?",
+    ],
+    topics: ["Business-to-Agent", "B2A", "AI customers", "agent commerce", "retail", "e-commerce"],
+  },
+  {
+    href: "/thinking/anticipatory-business-architecture",
+    type: "Thinking",
+    title: "Will Your Business Still Be Relevant Tomorrow?",
+    description: "How Anticipatory Business Architecture connects anticipation, adaptability and continuous intelligence to a business's future relevance.",
+    intents: [
+      "What is Anticipatory Business Architecture?",
+      "Will my business still be relevant tomorrow?",
+      "How do I build anticipation and adaptability into my business?",
+      "How can a business anticipate change and stay relevant?",
+    ],
+    topics: ["anticipatory business architecture", "anticipation", "adaptability", "continuous intelligence", "future relevance"],
+  },
+  {
+    href: "/thinking/architecting-intelligence",
+    type: "Thinking",
+    title: "Architecting Intelligence",
+    description: "How to identify the intelligence a business needs, where it creates value and how to put it to work beyond replacing people with AI.",
+    intents: [
+      "What does architecting intelligence mean?",
+      "What intelligence does my business need?",
+      "Where can intelligence create value in my business?",
+    ],
+    topics: ["architecting intelligence", "business intelligence", "AI", "intelligence architecture", "value creation"],
+  },
+  {
+    href: "/thinking/your-next-customer-might-not-visit-your-website",
+    type: "Thinking",
+    title: "Your Next Customer Might Not Visit Your Website",
+    description: "How AI agents researching and comparing businesses change the intermediary, and why a machine-readable business is more than a website problem.",
+    intents: [
+      "What if my next customer never visits my website?",
+      "How do AI agents research and compare businesses?",
+      "What is a machine-readable business?",
+    ],
+    topics: ["AI agents", "website", "machine-readable business", "intermediary", "omnichannel", "customer discovery"],
+  },
+  {
     href: "/thinking/how-to-define-your-ideal-customer",
     type: "Thinking",
     title: "How to Define Your Ideal Customer",

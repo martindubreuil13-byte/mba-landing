@@ -13,6 +13,8 @@ export type NavCategory = {
   /** Pages at or under these paths highlight the category. A page linked by its exact path belongs to the category that links it. */
   sections: string[];
   links: NavLink[];
+  /** The category's name is itself the link in every form of the menu, including the one served before or without JavaScript. */
+  direct?: boolean;
 };
 
 export const NAV_CATEGORIES: NavCategory[] = [
@@ -33,12 +35,10 @@ export const NAV_CATEGORIES: NavCategory[] = [
     id: "knowledge",
     label: "KNOWLEDGE",
     Icon: Brain,
-    sections: ["/answers", "/thinking"],
-    links: [
-      { href: "/answers", label: "Questions & Answers" },
-      { href: "/thinking", label: "Thinking" },
-      { href: "/answers#pick-my-brain", label: "Pick My Brain" },
-    ],
+    sections: ["/knowledge", "/answers", "/thinking"],
+    // One link on purpose: the Knowledge Hub is the way to Questions & Answers, Thinking and Pick My Brain.
+    links: [{ href: "/knowledge", label: "Knowledge Hub" }],
+    direct: true,
   },
   {
     id: "library",

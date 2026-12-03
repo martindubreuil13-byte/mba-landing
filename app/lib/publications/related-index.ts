@@ -1,8 +1,8 @@
 /**
  * Publications: the pages a publication may link to ("Related reading").
  *
- * Thinking articles and Answers are not database records: they are source arrays inside app/thinking/page.tsx and
- * app/answers/page.tsx. This index is the one place that lists them for the publications feature, and
+ * Thinking articles and Answers are not database records: they are source arrays in app/lib/knowledge/thinking.ts and
+ * app/lib/knowledge/answers.ts. This index is the one place that lists them for the publications feature, and
  * related-index.test.ts keeps it honest: every entry must be a real route, and every article/answer on those two
  * index pages must appear here (so adding an article without listing it here fails a test, not a reader).
  *

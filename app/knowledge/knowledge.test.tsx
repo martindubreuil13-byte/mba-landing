@@ -1,0 +1,133 @@
+import fs from "node:fs";
+import path from "node:path";
+import React from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { describe, expect, it, vi } from "vitest";
+import Footer from "@/app/components/Footer";
+import { ANSWERS } from "@/app/lib/knowledge/answers";
+import { THINKING_ARTICLES } from "@/app/lib/knowledge/thinking";
+import { STATIC_DISCOVERY_RECORDS } from "@/app/lib/pick-my-brain/content";
+import AnswersPage from "@/app/answers/page";
+import ThinkingPage from "@/app/thinking/page";
+import KnowledgePage, { metadata } from "./page";
+
+/** The Knowledge Hub as served, before any script runs. Searching and sending need a real browser and are not covered here. */
+const route = vi.hoisted(() => ({ pathname: "/knowledge" }));
+vi.mock("next/navigation", () => ({ usePathname: () => route.pathname }));
+
+const APP = path.resolve(__dirname, "..");
+const render = () => {
+  route.pathname = "/knowledge";
+  return renderToStaticMarkup(<KnowledgePage />);
+};
+const main = () => /<main[\s\S]*<\/main>/.exec(render())![0];
+const text = (html: string) => html.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&#x27;/g, "'").replace(/\s+/g, " ");
+
+describe("Knowledge Hub", () => {
+  it("opens with the approved words", () => {
+    const words = text(main());
+    for (const line of [
+      "The Knowledge Hub", "Before you build, consider this.", "Questions worth asking.", "Perspectives worth exploring.", "Knowledge worth building on.",
+      "01 / Explore", "Questions & Answers", "Real business questions. Considered answers.", "Explore the questions",
+      "02 / Discover", "Thinking.", "Different perspectives. New possibilities.", "Explore the ideas",
+      "Pick My Brain", "Something specific on your mind?", "What are you trying to figure out?",
+    ]) {
+      expect(words).toContain(line);
+    }
+  });
+
+  it("is a gateway: two pages to read, one search, and no archive of its own", () => {
+    const html = main();
+    expect([...html.matchAll(/<a [^>]*href="([^"]+)"/g)].map((match) => match[1]).filter((href) => href !== "/privacy" && href !== "/lets-talk")).toEqual(["/answers", "/thinking"]);
+    expect([...html.matchAll(/<section[^>]* id="([^"]+)"/g)].map((match) => match[1])).toEqual(["pick-my-brain"]);
+    expect(html.match(/role="search"/g)).toHaveLength(1);
+    for (const { title } of [...ANSWERS, ...THINKING_ARTICLES]) expect(text(html)).not.toContain(title);
+  });
+
+  it("keeps its drawing lines silent: decoration that is never read out or clicked", () => {
+    const drawings = [...main().matchAll(/<svg [^>]*>/g)].map((match) => match[0]);
+    expect(drawings.length).toBeGreaterThanOrEqual(4);
+    for (const drawing of drawings) expect(drawing).toContain('aria-hidden="true"');
+    for (const drawing of drawings.filter((tag) => tag.includes("kh-draw"))) expect(drawing).toContain("pointer-events-none");
+  });
+
+  it.each([
+    ["Questions & Answers", AnswersPage, ANSWERS, "question-index", "Questions worth answering properly."],
+    ["Thinking", ThinkingPage, THINKING_ARTICLES, "thinking-index", "Entrepreneurial business architecture. Thinking"],
+  ] as const)("gives %s its own page: the latest piece, then every piece, then a private way to answer back", (_name, Page, list, id, heading) => {
+    const html = renderToStaticMarkup(<Page />);
+    expect(html.match(/<h1/g)).toHaveLength(1);
+    expect(text(/<h1[\s\S]*?<\/h1>/.exec(html)![0])).toBe(heading);
+    expect(/<article[\s\S]*?<\/article>/.exec(html)![0]).toContain(`href="${list[0].href}"`);
+    const index = new RegExp(`<ol id="${id}"[\\s\\S]*?</ol>`).exec(html)![0];
+    expect([...index.matchAll(/href="([^"]+)"/g)].map((match) => match[1])).toEqual(list.map((entry) => entry.href));
+    expect(html).toMatch(/<a href="#ask"/);
+    expect(html.match(/<dialog /g)).toHaveLength(1);
+    for (const [, href] of html.matchAll(/href="(\/[^"#]*)"/g)) expect(fs.existsSync(path.join(APP, href.slice(1), "page.tsx")), href).toBe(true);
+  });
+
+  it("keeps the private question in a closed dialog, not on the page", () => {
+    const html = main();
+    expect(html.match(/<dialog /g)).toHaveLength(1);
+    expect(/<dialog[^>]*>/.exec(html)![0]).not.toMatch(/\sopen(=|\s|>)/);
+    expect(html.replace(/<dialog[\s\S]*<\/dialog>/, "")).not.toMatch(/<textarea/);
+  });
+
+  it("tells a sender the approved thing: private, and nothing published without permission", () => {
+    const note = "Your question is sent privately. I may contact you about answering it publicly, but nothing will be published without your permission.";
+    for (const html of [render(), renderToStaticMarkup(<AnswersPage />), renderToStaticMarkup(<ThinkingPage />)]) {
+      expect(text(/<dialog[\s\S]*<\/dialog>/.exec(html)![0])).toContain(note);
+    }
+    // The Pick My Brain block on other pages opens its form only after a search; it uses the same sentence.
+    expect(fs.readFileSync(path.join(APP, "components/PickMyBrain.tsx"), "utf8")).toContain("intro={PRIVATE_NOTE}");
+  });
+
+  it.each([
+    ["answers", ANSWERS],
+    ["thinking", THINKING_ARTICLES],
+  ] as const)("lists every published piece under /%s, with its sitemap entry and search record", (section, list) => {
+    const published = fs.readdirSync(path.join(APP, section), { withFileTypes: true })
+      .filter((entry) => entry.isDirectory() && fs.existsSync(path.join(APP, section, entry.name, "page.tsx")))
+      .map((entry) => `/${section}/${entry.name}`);
+    expect(list.map((entry) => entry.href).sort()).toEqual(published.sort());
+    const sitemap = fs.readFileSync(path.join(APP, "sitemap-data.ts"), "utf8");
+    for (const href of published) expect(sitemap, href).toContain(`"${href}"`);
+    const unsearchable = published.filter((href) => !STATIC_DISCOVERY_RECORDS.some((record) => record.href === href));
+    expect(unsearchable).toEqual([]);
+  });
+
+  it("relies on both shared lists being newest first", () => {
+    for (const list of [ANSWERS, THINKING_ARTICLES]) {
+      const numbers = list.map((entry) => Number(entry.number));
+      expect(numbers).toEqual([...numbers].sort((a, b) => b - a));
+      expect(new Set(numbers).size).toBe(numbers.length);
+    }
+  });
+
+  it("keeps every question at a permanent address that names no category", () => {
+    for (const { href } of ANSWERS) expect(href).toMatch(/^\/answers\/[a-z0-9-]+$/);
+  });
+
+  it("has one Pick My Brain: its own, not a second one from the footer", () => {
+    const page = render();
+    const footer = renderToStaticMarkup(<Footer />);
+    expect(page.match(/id="pick-my-brain"/g)).toHaveLength(1);
+    expect(footer).not.toContain('id="pick-my-brain"');
+    route.pathname = "/answers";
+    expect(renderToStaticMarkup(<Footer />)).toContain('id="pick-my-brain"');
+  });
+
+  it("never offers a button that cannot work yet, and keeps ids unique", () => {
+    const html = main();
+    expect(html).toMatch(/<button type="submit" disabled=""[^>]*>Send it/);
+    expect(html).toMatch(/<button type="submit" aria-label="Search" disabled=""/);
+    expect(renderToStaticMarkup(<AnswersPage />)).toMatch(/<button type="button" data-expander="true" disabled=""/);
+    const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((match) => match[1]);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it("is a canonical, discoverable page", () => {
+    expect(metadata.alternates?.canonical).toBe("/knowledge");
+    for (const file of ["sitemap-data.ts", "llms.txt/route.ts"]) expect(fs.readFileSync(path.join(APP, file), "utf8")).toContain("/knowledge");
+  });
+});
