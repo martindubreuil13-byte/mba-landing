@@ -9,9 +9,9 @@ An incremental evolution of the existing website, not a rebuild. It aims to impr
 | | |
 |---|---|
 | Last accepted release | Phase 02, live. **Personally tested on desktop and mobile and accepted by the owner, 2026-12-03.** |
-| Current release | Phase 03A, [Knowledge Hub](#phase-03a-knowledge-hub), on `feat/knowledge-hub-foundation` |
-| State | **Art direction approved and frozen by the owner, 2026-12-03. Release candidate prepared; not merged, not deployed** ([release handover](website-architecture-v2/phase-03a-release-handover.md)). Phase 02 is closed ([handover and execution record](website-architecture-v2/phase-02-release-handover.md)) |
-| Next authorized assignment | **None beyond handing Phase 03A to release.** Do not merge, deploy, or begin the Library phase or Phase 03B without explicit authorization |
+| Current release | Phase 03A, [Knowledge Hub](#phase-03a-knowledge-hub), live at `db3c3ca` |
+| State | **Promoted with explicit owner approval on 2026-12-03; production verified. Awaiting owner personal validation and final acceptance.** Phase 02 remains the last accepted release. |
+| Next authorized assignment | Await owner final acceptance of Phase 03A. No Phase 03B or Phase 04 work is authorized. No further production promotion required. |
 
 ## Roadmap
 
@@ -20,7 +20,7 @@ An incremental evolution of the existing website, not a rebuild. It aims to impr
 | 00 | Baseline and targeted audit | Accepted 2026-12-03 |
 | 01 | Navigation visual identity | Live; accepted by the owner |
 | 02 | Navigation interaction and information clustering | Live; personally accepted by the owner; formally closed 2026-12-03 |
-| 03A | Knowledge Hub | Design approved; release candidate prepared; not merged or deployed |
+| 03A | Knowledge Hub | Live; verified; awaiting owner personal acceptance |
 | 03B onwards | Knowledge Hub, later steps, including [adaptive knowledge organization](#knowledge-organization-principle) | Not authorized |
 | 04 | Library | Not authorized |
 | 05 | Academy | Not authorized |
@@ -330,8 +330,8 @@ Why: the official asset, [mba-logo.png](../public/brand/mba-logo.png) (1254px sq
 
 Recorded, not yet fixed.
 
-- `/thinking` scrolls sideways by 12px at 320px in production (present before Phase 01). Resolved by the unreleased Phase 03A page.
-- The five-essay search gap is corrected in the unreleased Phase 03A candidate (PR #18).
+- `/thinking` scrolls sideways by 12px at 320px in production (present before Phase 01). Resolved by the released Phase 03A page.
+- The five-essay search gap is corrected in the released Phase 03A (PR #18).
 - `/business-rearchitecture` and the `/work/business-re-architecture` program have similar names.
 - `app/globals.css` still carries an unused dark theme on `body`, which shows through translucent surfaces.
 - `app/components/ui/Navbar.tsx` is not imported anywhere.
@@ -348,3 +348,36 @@ Recorded, not yet fixed.
 - Local checks after the correction: 1,665 tests passed, 110 skipped; type checking passed; lint passed with 37 existing warnings. Build and release-guard results are recorded in the PR. Database integration tests remain skipped. Earlier browser regression used a stand-in database; a complete physical-device, cross-browser or screen-reader audit has not been repeated. Safari admin visibility is directly verified.
 - Confirmed production and rollback baseline: `671d848cd72ddef2f0322bbd0c4187384f9c8295`, deployment `dpl_8f4QrSF2kymCEh1b3aATdDuhr1Ne`, <https://mba-site-jqcx561e0-martindubreuil13-bytes-projects.vercel.app>. `autoAssignCustomDomains=false` was confirmed during release preparation. PR #18 remains subject to separate owner merge and promotion approvals; no Phase 03A production release is recorded yet.
 - Deferred: remove redundant Pick My Brain sections while preserving legacy links; improve question dialog typography/readability; admin question and perspective management; publication, attribution and marketing consent; future editorial intelligence and lead management. No Phase 03B or Library work.
+
+
+### Phase 03A production release — 2026-12-03
+
+The owner separately approved merging PR #18 at expected head `31618cc04cdca9244b733267712aab87d9bdaefc`, then explicitly approved promoting the verified deployment below. Codex performed both actions through the established controls.
+
+| Item | Recorded result |
+|---|---|
+| Live URL | <https://modernbusinessarchitect.com/knowledge> |
+| Merge and deployed commit | `db3c3ca512c6db637caa936af51df1b5a8ebd2b4` (PR #18) |
+| Production project | `mba-site` / `prj_XDFxc5oBVQXeqC29VsGSmPNKms1P`, team `team_xkjfMQVPT7NitvHLzx4zA8vh` |
+| Promoted deployment | `dpl_FmyLxqjakvmcXAV6oGXLPnuM3Qiw`, <https://mba-site-70w53su07-martindubreuil13-bytes-projects.vercel.app> |
+| Domain confirmation | Vercel Ready / Current, canonical domain mapped to this deployment and exact commit |
+| Rollback deployment | `dpl_8f4QrSF2kymCEh1b3aATdDuhr1Ne`, commit `671d848cd72ddef2f0322bbd0c4187384f9c8295`, <https://mba-site-jqcx561e0-martindubreuil13-bytes-projects.vercel.app>; retained and Ready |
+| Domain assignment safeguard | `autoAssignCustomDomains=false` before promotion; explicitly restored to false immediately afterward and visually confirmed unchecked |
+| Validation before release | 1,665 tests passed / 110 skipped; types, lint (37 existing warnings), build and release guard passed; both Vercel checks green; merged-commit CI passed, run `47131257579` |
+
+Production verification:
+
+- All 14 targeted requests returned HTTP 200 without server-error content: Knowledge Hub, Questions & Answers, Thinking, Work, Let's Talk, Business Re-Architecture, Publications, both consulting resource pages, public booking, representative Thinking and Answer articles, sitemap and llms.txt. Both discovery files include `/knowledge`.
+- Live primary navigation retains direct Knowledge and Let's Talk links. Architecture opens with its expected commercial destinations; Business Re-Architecture remains accessible in the footer. Thinking renders all 14 entries; Questions & Answers responds with the released index.
+- Live Pick My Brain retrieves Architecting Intelligence. Its contextual question dialog opens with the query prefilled and name/email fields, and closes without sending. All five previously missing essays were individually retrieved through this exact deployment during staging. Existing production question storage and signed-in admin access were verified with the single explicitly authorized labelled test; seven original records unchanged. No second question submission was made.
+- Public Complementary Session calendar shows available dates and time counts. No booking, payment, extra mail, schema change or provider configuration change was made.
+- Post-promotion deployment error/fatal log scan returned no records in the latest ten-minute window. This is a targeted smoke test, not a claim of exhaustive monitoring.
+
+Outstanding limitations, retained without changes:
+
+- Question email provider acceptance is confirmed; independent inbox delivery is unverified. The owner explicitly accepted this as a non-blocker because storage and admin access work.
+- Existing Google and Zoom webhook endpoints return `503 Webhook not configured`. Calendar availability, Google connection, Zoom authentication and recovery worker were verified; Resend webhook rejects unsigned requests and existing recorded webhook events are processed, with no failed or stuck events observed. This frontend release changes none of the backend/admin code or provider configuration.
+- Authenticated operational checks used the existing live Safari admin session; staged admin authentication rejection was verified separately. Full physical-device, screen-reader, cross-browser and JavaScript-disabled audits were not repeated. Earlier implementation browser checks used a stand-in database; database integration tests remain skipped.
+- Deferred product/design work remains as previously recorded. No Phase 03B or Phase 04 work was started.
+
+**Acceptance is pending.** The owner will personally validate production. Do not mark Phase 03A accepted or closed until that explicit acceptance arrives. This documentation-only record does not require another production promotion.
