@@ -8,10 +8,10 @@ An incremental evolution of the existing website, not a rebuild. It aims to impr
 
 | | |
 |---|---|
-| Last accepted release | Phase 01, live. **Personally tested and accepted by the owner.** |
-| Current release | Phase 02, navigation clustering, on `feat/navigation-clustering` |
-| State | **Released and smoke-tested in production, 2026-12-03. Awaiting the owner's personal production validation and acceptance.** [Handover and execution record](website-architecture-v2/phase-02-release-handover.md) |
-| Next authorized assignment | **None beyond Phase 02.** Do not start Phase 03 without a new brief |
+| Last accepted release | Phase 02, live. **Personally tested on desktop and mobile and accepted by the owner, 2026-12-03.** |
+| Current release | Phase 02, navigation clustering — **formally closed** |
+| State | **Released, personally validated on desktop and mobile, accepted by the owner and formally closed on 2026-12-03.** [Handover and execution record](website-architecture-v2/phase-02-release-handover.md) |
+| Next authorized assignment | **None. Assignment concluded.** Do not start Phase 03 without a new brief |
 
 ## Roadmap
 
@@ -19,7 +19,7 @@ An incremental evolution of the existing website, not a rebuild. It aims to impr
 |---|---|---|
 | 00 | Baseline and targeted audit | Accepted 2026-12-03 |
 | 01 | Navigation visual identity | Live; accepted by the owner |
-| 02 | Navigation interaction and information clustering | Live; owner production acceptance pending |
+| 02 | Navigation interaction and information clustering | Live; personally accepted by the owner; formally closed 2026-12-03 |
 | 03 | Knowledge Hub | Not authorized |
 | 04 | Library | Not authorized |
 | 05 | Academy | Not authorized |
@@ -138,7 +138,7 @@ Screenshots: [homepage, Architecture open](website-architecture-v2/phase-02/desk
 
 ## Production baseline
 
-- Current live release: Phase 02, merge `671d848cd72ddef2f0322bbd0c4187384f9c8295` ([PR #16](https://github.com/martindubreuil13-byte/mba-landing/pull/16)), deployment `dpl_8f4QrSF2kymCEh1b3aATdDuhr1Ne`, [deployment URL](https://mba-site-jqcx561e0-martindubreuil13-bytes-projects.vercel.app). Vercel **Ready / Current** on `modernbusinessarchitect.com`; owner production acceptance is pending.
+- Current live release: Phase 02, merge `671d848cd72ddef2f0322bbd0c4187384f9c8295` ([PR #16](https://github.com/martindubreuil13-byte/mba-landing/pull/16)), deployment `dpl_8f4QrSF2kymCEh1b3aATdDuhr1Ne`, [deployment URL](https://mba-site-jqcx561e0-martindubreuil13-bytes-projects.vercel.app). Vercel **Ready / Current** on `modernbusinessarchitect.com`; the owner personally validated desktop and mobile and accepted production on 2026-12-03.
 - Phase 02 safeguards: `autoAssignCustomDomains=false` confirmed before merge, on the Ready staged build and after promotion/restoration. Phase 01 stayed live until the separately approved promotion. No other saved configuration or flags were changed.
 
 - Previous accepted release and Phase 02 rollback target: Phase 01, merge `0d455c7c73e81856caf7b4cddc8faef1ec3e01e5` ([PR #14](https://github.com/martindubreuil13-byte/mba-landing/pull/14)), deployment `dpl_HnjHnEfhzmX2K5VKCJeKeak2oejQ`, [deployment URL](https://mba-site-cz5zwsdmz-martindubreuil13-bytes-projects.vercel.app). Personally tested and accepted by the owner.
@@ -152,7 +152,7 @@ Screenshots: [homepage, Architecture open](website-architecture-v2/phase-02/desk
 | Phase | Branch | Merge commit | Deployment | Accepted |
 |---|---|---|---|---|
 | 01 | `feat/nav-shell-visual-identity` (approved head `70cfec6`, code `139119a`) | `0d455c7c73e81856caf7b4cddc8faef1ec3e01e5` — PR #14 | `dpl_HnjHnEfhzmX2K5VKCJeKeak2oejQ` — Ready / Current | Accepted by the owner |
-| 02 | `feat/navigation-clustering` (approved head `3d85db7`, code `94648f6`) | `671d848cd72ddef2f0322bbd0c4187384f9c8295` — PR #16 | `dpl_8f4QrSF2kymCEh1b3aATdDuhr1Ne` — Ready / Current | Owner production validation and acceptance pending |
+| 02 | `feat/navigation-clustering` (approved head `3d85db7`, code `94648f6`) | `671d848cd72ddef2f0322bbd0c4187384f9c8295` — PR #16 | `dpl_8f4QrSF2kymCEh1b3aATdDuhr1Ne` — Ready / Current | Personally tested on desktop/mobile and accepted by the owner, 2026-12-03; closed |
 
 ## Phase 01 production release — 2026-12-03
 
@@ -209,7 +209,11 @@ Later personally tested and accepted by the owner. At release time the owner rev
 - Safari, Firefox, physical touch devices and screen readers were not tested.
 - The known `/thinking` 320px overflow and existing V2 backlog remain deferred.
 
-The release is **not accepted on the owner's behalf**. Stop for personal production validation and acceptance. Do not begin Phase 03.
+### Owner acceptance and formal closure — 2026-12-03
+
+The owner stated: "I have personally tested the production website on desktop and mobile. Everything looks good and works." The owner approved merging documentation PR #17 and explicitly directed that Phase 02 be formally closed. Production acceptance is therefore recorded from the owner, not inferred by an agent. The previously accepted verification limitations remain documented above.
+
+**Phase 02 is formally closed. The assignment is concluded. No further production promotion is required or authorized. Phase 03 is not authorized.**
 
 ## Phase 07 visual harmonization backlog
 
