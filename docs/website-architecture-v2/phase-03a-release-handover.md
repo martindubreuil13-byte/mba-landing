@@ -4,7 +4,7 @@ For Codex. Prepared by Claude Code on 2026-12-03. Read [AGENTS.md](../../AGENTS.
 
 ## Assignment
 
-Take Website Architecture V2.0, Phase 03A (Knowledge Hub and direct Knowledge navigation) through the controlled production release. **No application or design changes: the owner has frozen the design. Do not begin the Library phase.**
+Take Website Architecture V2.0, Phase 03A (Knowledge Hub and direct Knowledge navigation) through the controlled production release. **The owner has frozen the design. The only later application correction authorized is the static search coverage described below. Do not begin the Library phase.**
 
 This document authorizes nothing by itself. The owner's instruction when it was written was "Do not merge into main or deploy to production." Under AGENTS.md rule 3, get Martin's explicit approval in your own session for the merge, for the promotion and for any rollback.
 
@@ -15,11 +15,11 @@ This document authorizes nothing by itself. The owner's instruction when it was 
 | Repository | `martindubreuil13-byte/mba-landing` |
 | Branch | `feat/knowledge-hub-foundation` |
 | Application code | `45798084b5e7ca27dbe40b69eeb0423a6aea209d` |
-| Branch head | Later than the application commit by documentation and screenshots only. Confirm: `git diff --stat 4579808 origin/feat/knowledge-hub-foundation -- . ':!docs'` prints nothing |
+| Original candidate | `f3c21723ce5df0185d41dfe75250df55a504d8e7`; subsequently extended only by the owner-approved static search correction, tests and release documentation |
 | Base | `origin/main` `90c0649bd52918c76038863eacb84360be78a5aa`, contained in the branch, which was 0 behind |
-| Pull request | None open. Open one from the branch into `main` |
+| Pull request | [#18](https://github.com/martindubreuil13-byte/mba-landing/pull/18), awaiting separate merge approval |
 
-If `main` has moved or the diff above is not empty, stop and tell Martin.
+If `main` has moved unexpectedly or changes exceed the approved scope, stop and tell Martin.
 
 ## Scope
 
@@ -50,7 +50,13 @@ No changes to API routes, admin, migrations, database, dependencies, lockfile, e
 
 ## Known limitations
 
-See the [V2.0 record](../website-architecture-v2.md#known-limitations). The one to tell Martin about before release: **Pick My Brain cannot return five Thinking essays, including the latest**, because they have no search record. It is already true in production and is not a blocker created by this release. Fixing it is separate work needing its own approval.
+The owner approved correcting the inherited five-essay gap in the existing static index. PR #18 now includes those five records, complete Thinking coverage and natural-language retrieval tests; no search engine, backend or design changes. See the [verification record](../website-architecture-v2.md#phase-03a-approved-functional-verification--2026-12-03).
+
+One explicitly authorized, labelled production test succeeded, was stored and was visible in the existing Safari admin interface. Record `9cb6f401-161d-4412-b36d-76883f3bd6c0` (`qzvx20261203`); seven original questions unchanged. Provider acceptance is confirmed (`email_sent=true`); inbox delivery remains independently unconfirmed. Retain the working submission feature and the labelled test record. No further submission is authorized.
+
+Correction checks: 1,665 passed, 110 skipped; clean type check; lint 0 errors / 37 existing warnings. Build, release guard and final-head CI results belong in PR #18. Earlier browser checks used a stand-in database; previews still lack a database. Full cross-browser, physical-device and screen-reader verification remains outstanding. No release or owner production acceptance is implied.
+
+Deferred, without implementation: redundant Pick My Brain sections (preserve legacy links), dialog typography/readability, admin question/perspective management, publication/attribution/marketing consent, editorial intelligence and lead management.
 
 ## Production state: verify before anything else
 

@@ -82,15 +82,6 @@ describe("Knowledge Hub", () => {
     expect(fs.readFileSync(path.join(APP, "components/PickMyBrain.tsx"), "utf8")).toContain("intro={PRIVATE_NOTE}");
   });
 
-  // Already missing from Pick My Brain's search before the Knowledge Hub. Remove entries as records are written; never add one.
-  const NOT_YET_SEARCHABLE = [
-    "/thinking/anticipatory-business-architecture",
-    "/thinking/architecting-intelligence",
-    "/thinking/business-ai-agent-readiness-security",
-    "/thinking/your-next-customer-might-not-be-human",
-    "/thinking/your-next-customer-might-not-visit-your-website",
-  ];
-
   it.each([
     ["answers", ANSWERS],
     ["thinking", THINKING_ARTICLES],
@@ -102,7 +93,7 @@ describe("Knowledge Hub", () => {
     const sitemap = fs.readFileSync(path.join(APP, "sitemap-data.ts"), "utf8");
     for (const href of published) expect(sitemap, href).toContain(`"${href}"`);
     const unsearchable = published.filter((href) => !STATIC_DISCOVERY_RECORDS.some((record) => record.href === href));
-    expect(unsearchable.sort()).toEqual(NOT_YET_SEARCHABLE.filter((href) => href.startsWith(`/${section}/`)));
+    expect(unsearchable).toEqual([]);
   });
 
   it("relies on both shared lists being newest first", () => {

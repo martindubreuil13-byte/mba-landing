@@ -178,7 +178,7 @@ No existing URL changed. `/knowledge` is in the sitemap, `llms.txt`, the release
 
 ### Publishing
 
-One list per content type, newest first: [answers.ts](../app/lib/knowledge/answers.ts) and [thinking.ts](../app/lib/knowledge/thinking.ts). A new piece added at the top leads its page and heads its archive with no layout change. It must also be added to the sitemap, the related-content index and the Pick My Brain records; tests fail if a page is missing from its list, the sitemap or (apart from the known gap below) search. The featured Question takes its description from its Pick My Brain record.
+One list per content type, newest first: [answers.ts](../app/lib/knowledge/answers.ts) and [thinking.ts](../app/lib/knowledge/thinking.ts). A new piece added at the top leads its page and heads its archive with no layout change. It must also be added to the sitemap, the related-content index and the Pick My Brain records; tests fail if a page is missing from its list, the sitemap or search. The featured Question takes its description from its Pick My Brain record.
 
 ### What the index pages show
 
@@ -210,8 +210,8 @@ More views: [mobile full page](website-architecture-v2/phase-03a/art-direction/h
 
 ### Known limitations
 
-- **Five Thinking essays have no Pick My Brain record, so search cannot return them**, including the latest: `business-ai-agent-readiness-security`, `your-next-customer-might-not-be-human`, `anticipatory-business-architecture`, `architecting-intelligence`, `your-next-customer-might-not-visit-your-website`. Already so on `main`; not changed here.
-- Previews have no database: search and question sending report "Something went wrong" there. Neither has been exercised against the real database or email service for this change. The API is unchanged and its schema already accepts a question with no search.
+- The inherited five-essay search gap is corrected in PR #18 with owner approval: static records only, with coverage and retrieval tests. Search ranking and architecture are unchanged.
+- Previews have no database: search and question sending report "Something went wrong" there. One owner-authorized production submission has now confirmed storage and existing admin access; see the verification record below. The API is unchanged and its schema already accepts a question with no search.
 - Safari, Firefox, physical touch devices and screen readers were not tested. The serif is whatever the system provides.
 - The visual reference the owner attached to the final brief did not reach the agent; the design was built from the written specification and then approved as built.
 - Search needs JavaScript. The confirmation after sending is unchanged: "It's on the list of questions worth answering."
@@ -331,10 +331,20 @@ Why: the official asset, [mba-logo.png](../public/brand/mba-logo.png) (1254px sq
 Recorded, not yet fixed.
 
 - `/thinking` scrolls sideways by 12px at 320px in production (present before Phase 01). Resolved by the unreleased Phase 03A page.
-- Five Thinking essays are missing from Pick My Brain's search records (listed under [Phase 03A known limitations](#known-limitations)).
+- The five-essay search gap is corrected in the unreleased Phase 03A candidate (PR #18).
 - `/business-rearchitecture` and the `/work/business-re-architecture` program have similar names.
 - `app/globals.css` still carries an unused dark theme on `body`, which shows through translucent surfaces.
 - `app/components/ui/Navbar.tsx` is not imported anywhere.
 - `app/answers/layout.tsx` emits duplicate `WebPage` structured data on every Answer.
 - Individual Answers use the default social sharing image.
 - Two Vercel projects (`mba-site`, the production one, and `mba-landing`) build every push. Previews require Vercel sign-in and cannot show database-backed pages.
+
+
+### Phase 03A approved functional verification — 2026-12-03
+
+- The owner authorized adding the five missing Thinking essays to the existing static index, with tests and documentation. All 14 Thinking essays now have exactly one matching search record and title retrieval coverage; five natural-language queries retrieve the added essays in the top three. Unrelated queries retain the existing no-match behavior. No backend, ranking, visual or infrastructure changes.
+- One live submission, clearly prefixed `[RELEASE TEST — NOT A VISITOR QUESTION]` and marked `qzvx20261203`, succeeded on `/answers`. Stored record: `9cb6f401-161d-4412-b36d-76883f3bd6c0`, created `2026-12-03T14:32:30.001538Z`. Codex verified it in the signed-in Safari admin interface at `/admin/pick-my-brain`. All seven original records remained byte-for-byte unchanged by a before/after aggregate fingerprint; eight questions are now present. Retain the labelled test record.
+- `email_sent=true` confirms the existing notification provider accepted the send. Inbox delivery was not independently confirmed in connected mailboxes. Storage and admin access work, so the existing submission feature remains enabled. No second test submission or fallback message.
+- Local checks after the correction: 1,665 tests passed, 110 skipped; type checking passed; lint passed with 37 existing warnings. Build and release-guard results are recorded in the PR. Database integration tests remain skipped. Earlier browser regression used a stand-in database; a complete physical-device, cross-browser or screen-reader audit has not been repeated. Safari admin visibility is directly verified.
+- Confirmed production and rollback baseline: `671d848cd72ddef2f0322bbd0c4187384f9c8295`, deployment `dpl_8f4QrSF2kymCEh1b3aATdDuhr1Ne`, <https://mba-site-jqcx561e0-martindubreuil13-bytes-projects.vercel.app>. `autoAssignCustomDomains=false` was confirmed during release preparation. PR #18 remains subject to separate owner merge and promotion approvals; no Phase 03A production release is recorded yet.
+- Deferred: remove redundant Pick My Brain sections while preserving legacy links; improve question dialog typography/readability; admin question and perspective management; publication, attribution and marketing consent; future editorial intelligence and lead management. No Phase 03B or Library work.
