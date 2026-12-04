@@ -49,9 +49,9 @@ export default function ResourcesIndexList({ resources }: { resources: ResourceL
                     </p>
                   )}
                 </div>
-                <h2 className="text-2xl md:text-3xl font-light leading-tight text-[#1a1816] group-hover:text-[#6b1f1f] transition-colors">
+                <h3 className="text-2xl md:text-3xl font-light leading-tight text-[#1a1816] group-hover:text-[#6b1f1f] transition-colors">
                   {resource.title}
-                </h2>
+                </h3>
                 <p className="text-base md:text-lg leading-relaxed text-[#1a1816]/75">
                   {resource.short_description}
                 </p>
