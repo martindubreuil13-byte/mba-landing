@@ -87,3 +87,12 @@ The live application: Phase 04.01, commit `80c11b2565b33cb6f6aca3db9657ebed8a32a
 - In the `mba-site` checkout, two untracked Phase 03A screenshot folders make `release:check` refuse there. Use a clean clone.
 
 The Library audit backlog recorded in the [Phase 04.01 handover](phase-04-01-release-handover.md#outstanding-limitations) is unchanged.
+
+
+## Release execution — 2026-12-04
+
+Historical preparation details above are superseded by the [production release record](../website-architecture-v2.md#phase-0402-production-release--2026-12-04). PR #22 merged at `33f6664d7e307617390e2f8c67bc49b085b3b443` after explicit owner authorization and green checks. The exact verified deployment `dpl_Ge55ovM4dXx1sf2oym9bv5R4nDEy` was separately authorized and promoted; confirmed Ready / Current on modernbusinessarchitect.com. `autoAssignCustomDomains=false` was restored and confirmed. Rollback `80c11b2` / `dpl_49uHej2rLn8Yemn4h238rap33cuS` remains Ready and available.
+
+Real-data staging confirmed all counts, filters, return to All, preserved cards/covers/acquisition controls, desktop/mobile layout, keyboard behavior and actual Safari no-JavaScript anchor access. Production smoke checks passed all filters/counts, six covers, eight resource URLs and representative commercial/editorial pages. No observed catalogue console errors or sampled deployment error/fatal logs. Forms, real bookings, email delivery and gated downloads were not exercised; physical-device/screen-reader coverage and empty More Resources remain limitations.
+
+**Owner acceptance and formal closure — 2026-12-04.** The owner explicitly stated: "Phase 04.02 production release accepted." Phase 04.02 is formally closed. Documentation-only PR #23 is authorized for merge after required checks; synchronize local main afterward. Preserve production `33f6664`, rollback `80c11b2`, all existing branches and `autoAssignCustomDomains=false`. No additional promotion, application changes or Phase 04.03 implementation. Outstanding limitations remain documented. End the session.
