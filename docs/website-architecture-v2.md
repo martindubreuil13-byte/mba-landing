@@ -9,10 +9,10 @@ An incremental evolution of the existing website, not a rebuild. It aims to impr
 | | |
 |---|---|
 | Last accepted release | Phase 03A, live at `db3c3ca`. **Production personally tested and accepted by the owner, 2026-12-03.** |
-| Current release | Phase 03A, [Knowledge Hub](#phase-03a-knowledge-hub), live at `db3c3ca` |
-| In progress | Phase 04.01, [resource classification](#phase-04-library): approved by the owner; release candidate on `feat/library-resource-classification`. Not merged or deployed |
+| Current release | Phase 04.01, resource collections, live at `80c11b2`; awaiting owner final production acceptance |
+| In progress | Phase 04.01 production verification completed; acceptance and formal closure pending |
 | State | Phase 03A formally closed following explicit owner production acceptance, 2026-12-03. Phase 04 Library audit accepted. |
-| Next authorized assignment | Phase 04.01 release handover to Codex. Merge and promotion each need separate owner approval. **Stop before Phase 04.02.** Phase 03B is not authorized. |
+| Next authorized assignment | Await owner final production acceptance of Phase 04.01. **Stop before Phase 04.02.** No further development or promotion authorized. |
 
 ## Roadmap
 
@@ -24,7 +24,7 @@ An incremental evolution of the existing website, not a rebuild. It aims to impr
 | 03A | Knowledge Hub | Live; personally tested and accepted by the owner; formally closed 2026-12-03 |
 | 03B onwards | Knowledge Hub, later steps, including [adaptive knowledge organization](#knowledge-organization-principle) | Not authorized |
 | 04 | [Library](#phase-04-library): audit | Accepted |
-| 04.01 | Library: resource classification | Approved by the owner; not merged or deployed |
+| 04.01 | Library: resource classification | Live; verified; awaiting owner final acceptance |
 | 04.02 onwards | Library, later steps, including filters | Not authorized |
 | 05 | Academy | Not authorized |
 | 06 | Business Architecture and commercial journey | Not authorized |
@@ -420,3 +420,30 @@ Outstanding limitations, retained without changes:
 - Deferred product/design work remains as previously recorded. No Phase 03B or Phase 04 work was started.
 
 **Owner acceptance and formal closure — 2026-12-03.** The owner explicitly stated: "Phase 03A production release tested and accepted by the owner." This records personal owner acceptance, not an agent inference. Phase 03A is formally closed. Production remains `db3c3ca` / `dpl_FmyLxqjakvmcXAV6oGXLPnuM3Qiw`; the recorded rollback and deployment safeguards remain in place. The owner authorized merging documentation PR #19 after documentation-only review and green checks, synchronizing local main, and ending the development session. No further production promotion or branch deletion. Phase 03B and Phase 04 remain pending architectural approval; no additional development is authorized. Outstanding limitations above remain recorded.
+
+
+### Phase 04.01 production release — 2026-12-04
+
+The owner explicitly approved merging PR #20 at `b4c580592a8c36ca5acee6449ba70900503d2934`, then separately approved promotion of the verified production-target build. No application or design changes were made during release operation.
+
+| Item | Result |
+|---|---|
+| Live | <https://modernbusinessarchitect.com/resources>, Vercel Ready / Current |
+| Merge and production commit | `80c11b2565b33cb6f6aca3db9657ebed8a32a0ef` |
+| Deployment | `dpl_49uHej2rLn8Yemn4h238rap33cuS`, <https://mba-site-kzf3pt7vo-martindubreuil13-bytes-projects.vercel.app> |
+| Project | `mba-site` / `prj_XDFxc5oBVQXeqC29VsGSmPNKms1P`, team `team_xkjfMQVPT7NitvHLzx4zA8vh` |
+| Rollback retained | `db3c3ca512c6db637caa936af51df1b5a8ebd2b4` / `dpl_FmyLxqjakvmcXAV6oGXLPnuM3Qiw`, <https://mba-site-70w53su07-martindubreuil13-bytes-projects.vercel.app>; confirmed Ready after promotion |
+| Domain assignment safeguard | `autoAssignCustomDomains=false` before merge and promotion; explicitly restored after promotion and visually confirmed unchecked |
+| Checks | PR verify and both Vercel checks passed; merged-commit CI passed, run `47333427897`; release guard passed (223 protected route files, three admin tabs) |
+
+Verification against real published resource data:
+
+- Eight unique assets: Interactive Tools contains Reality Check then Napkin Principle. Guides contains Architect Your Consulting Practice, The Second Act, Build The Bridge First, You Want to Start a Business. Now Find One., then YOU HAVE A BUSINESS IDEA - NOW WHAT?. Worksheets & Templates contains The Customer Architecture Map. This matches database types and featured/newest ordering inside each collection; empty More Resources is hidden.
+- Before promotion, all eight staged pages opened with expected content and controls. All card text, cover URLs and CTA destinations exactly matched the previous production page. All six covers loaded after scrolling. Existing acquisition fields/buttons remain present; the Bridge unlock dialog opens and closes normally.
+- After promotion, the live collection order and all eight links were reconfirmed; all six covers loaded. Visual checks at 1440px desktop and 390px mobile showed the approved layout and no horizontal overflow. Temporary viewport overrides were reset.
+- All 14 live smoke requests returned HTTP 200 without server-error content: `/resources`, all eight asset URLs, Knowledge Hub, Publications, Work, Let's Talk and Complementary Session booking. Staged booking availability showed actual available dates/times; no booking was made.
+- Post-promotion error/fatal runtime-log query returned no records in its ten-minute window. This is a targeted smoke check, not exhaustive monitoring.
+
+Limitations retained: forms were not submitted; email delivery and gated downloads were not exercised; More Resources has no real published member and relies on test coverage; no full physical-device, Safari/Firefox or screen-reader audit. Existing Library audit backlog and previously documented operational limitations remain unchanged. No database, API, admin, acquisition, consent, email or infrastructure changes; no Phase 04.02 implementation.
+
+**Await owner final production acceptance.** Phase 04.01 is not formally closed. This documentation-only record requires its normal review/merge approval and does not require another production promotion. The owner will personally accept production before closure.

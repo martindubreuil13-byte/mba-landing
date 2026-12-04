@@ -82,3 +82,10 @@ The live application at the Phase 03A release: commit `db3c3ca512c6db637caa936af
 - In the `mba-site` checkout, two untracked Phase 03A screenshot folders (`phase-03a/corrective/`, `phase-03a/iteration-03/`) are deliberately uncommitted and make `release:check` refuse there. Use a clean clone.
 
 Found by the Library audit, outside this scope and unchanged: both interactive tools are missing from the sitemap; `llms.txt` lists no resources, publications or tools; Pick My Brain omits publications and the Napkin Principle; one publication still reads "Forthcoming" past its date; renaming a resource slug has no redirect and can detach slug-keyed behaviour; resource uploads are not validated for type or size on the server.
+
+
+## Release execution — 2026-12-04
+
+PR #20 merged with explicit owner approval as `80c11b2565b33cb6f6aca3db9657ebed8a32a0ef`. After real-data staging verification and separate owner promotion approval, Codex promoted `dpl_49uHej2rLn8Yemn4h238rap33cuS`; production is Ready / Current on `modernbusinessarchitect.com`. Automatic domain assignment was restored to false and confirmed. Previous production `db3c3ca` / `dpl_FmyLxqjakvmcXAV6oGXLPnuM3Qiw` remains Ready for rollback.
+
+All eight assets, correct collections/order, loaded covers, desktop/mobile layout, existing acquisition controls and representative regressions were verified. No forms or bookings submitted. Detailed evidence and limitations are in the [architecture release record](../website-architecture-v2.md#phase-0401-production-release--2026-12-04). Owner final production acceptance and formal closure are still pending. No Phase 04.02 work.
