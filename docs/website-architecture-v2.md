@@ -8,11 +8,11 @@ An incremental evolution of the existing website, not a rebuild. It aims to impr
 
 | | |
 |---|---|
-| Last accepted release | Phase 04.01, accepted at `80c11b2`. **Production acceptance explicitly confirmed by the owner, 2026-12-04.** |
-| Current release | Phase 04.02, collection selector, live at `33f6664`; final owner acceptance pending |
-| In progress | Phase 04.02, [collection selector](#phase-0402-collection-selector): promoted after separate owner authorization; production verification complete, final owner acceptance pending |
+| Last accepted release | Phase 04.02, live at `33f6664`. **Production acceptance explicitly confirmed by the owner, 2026-12-04.** |
+| Current release | Phase 04.02, collection selector, live at `33f6664`; owner accepted; formally closed 2026-12-04 |
+| In progress | Phase 04.02, [collection selector](#phase-0402-collection-selector): promoted after separate owner authorization; production verification complete, owner accepted; formally closed 2026-12-04 |
 | State | Phase 03A formally closed following explicit owner production acceptance, 2026-12-03. Phase 04 Library audit accepted. |
-| Next authorized assignment | Await final owner production acceptance of Phase 04.02; documentation-only closure PR prepared. **Phase 04.03 is not authorized.** |
+| Next authorized assignment | Phase 04.02 formally closed; end the session. **Phase 04.03 is not authorized.** |
 
 ## Roadmap
 
@@ -25,7 +25,7 @@ An incremental evolution of the existing website, not a rebuild. It aims to impr
 | 03B onwards | Knowledge Hub, later steps, including [adaptive knowledge organization](#knowledge-organization-principle) | Not authorized |
 | 04 | [Library](#phase-04-library): audit | Accepted |
 | 04.01 | Library: resource classification | Live; owner acceptance confirmed; formally closed 2026-12-04 |
-| 04.02 | Library: collection selector | Live at `33f6664`; final owner acceptance pending |
+| 04.02 | Library: collection selector | Live at `33f6664`; owner accepted; formally closed 2026-12-04 |
 | 04.03 onwards | Library: visual refinement and later steps | Not authorized |
 | 05 | Academy | Not authorized |
 | 06 | Business Architecture and commercial journey | Not authorized |
@@ -280,7 +280,7 @@ Verification (local, 2026-12-04): isolated production-mode preview with a read-o
 
 Screenshots: [desktop, All](website-architecture-v2/phase-04-02/desktop-1440-all.jpg), [desktop, Guides](website-architecture-v2/phase-04-02/desktop-1440-guides.jpg), [desktop first view](website-architecture-v2/phase-04-02/desktop-1440-first-view.jpg), [keyboard focus](website-architecture-v2/phase-04-02/desktop-1440-keyboard-focus.jpg), [mobile first view](website-architecture-v2/phase-04-02/mobile-390-first-view.jpg), [mobile selector](website-architecture-v2/phase-04-02/mobile-390-selector.jpg), [mobile, Guides](website-architecture-v2/phase-04-02/mobile-390-guides.jpg).
 
-Release candidate: application commit `04780e6`; GitHub `verify` passed ([run 47340615690](https://github.com/martindubreuil13-byte/mba-landing/actions/runs/47340615690)), the release check passed on that commit in a fresh clone, and both Vercel previews built. Merged through PR #22 and promoted with separate owner authorization; final acceptance pending. Rollback target: the live Phase 04.01 deployment, `80c11b2` / `dpl_49uHej2rLn8Yemn4h238rap33cuS`. Details: [release handover](website-architecture-v2/phase-04-02-release-handover.md).
+Release candidate: application commit `04780e6`; GitHub `verify` passed ([run 47340615690](https://github.com/martindubreuil13-byte/mba-landing/actions/runs/47340615690)), the release check passed on that commit in a fresh clone, and both Vercel previews built. Merged through PR #22 and promoted with separate owner authorization; owner accepted; formally closed 2026-12-04. Rollback target: the live Phase 04.01 deployment, `80c11b2` / `dpl_49uHej2rLn8Yemn4h238rap33cuS`. Details: [release handover](website-architecture-v2/phase-04-02-release-handover.md).
 
 ### Direction for Phase 04.03 (recorded only, not authorized)
 
@@ -298,7 +298,7 @@ Owner considerations for 04.03, added at the 04.02 approval. Future design consi
 Two different commits; do not confuse them. Recorded after the Phase 04.02 promotion; confirm in Vercel before any later release.
 
 - **Repository baseline:** `main` at `33f6664d7e307617390e2f8c67bc49b085b3b443` (PR #22); documentation-only closure branch based on this commit.
-- **Live application commit:** Phase 04.02, `33f6664d7e307617390e2f8c67bc49b085b3b443` ([PR #22](https://github.com/martindubreuil13-byte/mba-landing/pull/22)), deployment `dpl_Ge55ovM4dXx1sf2oym9bv5R4nDEy`, [deployment URL](https://mba-site-4brwoxwpc-martindubreuil13-bytes-projects.vercel.app). Ready / Current; final owner acceptance pending.
+- **Live application commit:** Phase 04.02, `33f6664d7e307617390e2f8c67bc49b085b3b443` ([PR #22](https://github.com/martindubreuil13-byte/mba-landing/pull/22)), deployment `dpl_Ge55ovM4dXx1sf2oym9bv5R4nDEy`, [deployment URL](https://mba-site-4brwoxwpc-martindubreuil13-bytes-projects.vercel.app). Ready / Current; owner accepted; formally closed 2026-12-04.
 - **Rollback:** Phase 04.01, `80c11b2565b33cb6f6aca3db9657ebed8a32a0ef` / `dpl_49uHej2rLn8Yemn4h238rap33cuS`, [deployment URL](https://mba-site-kzf3pt7vo-martindubreuil13-bytes-projects.vercel.app), confirmed Ready and retained. No schema change.
 - Earlier: Phase 02, merge `671d848cd72ddef2f0322bbd0c4187384f9c8295` ([PR #16](https://github.com/martindubreuil13-byte/mba-landing/pull/16)), deployment `dpl_8f4QrSF2kymCEh1b3aATdDuhr1Ne`, [deployment URL](https://mba-site-jqcx561e0-martindubreuil13-bytes-projects.vercel.app).
 - Phase 02 safeguards: `autoAssignCustomDomains=false` confirmed before merge, on the Ready staged build and after promotion/restoration. Phase 01 stayed live until the separately approved promotion. No other saved configuration or flags were changed.
@@ -483,7 +483,7 @@ Limitations retained: forms were not submitted; email delivery and gated downloa
 
 ## Phase 04.02 production release — 2026-12-04
 
-**Live, awaiting final owner acceptance.** The owner separately authorized merging PR #22 at `13bca00`, then promoting only the verified deployment below. No further development, redesign, branch deletion or Phase 04.03 work.
+**Live, owner accepted and formally closed on 2026-12-04.** The owner separately authorized merging PR #22 at `13bca00`, then promoting only the verified deployment below. No further development, redesign, branch deletion or Phase 04.03 work.
 
 | Item | Recorded result |
 |---|---|
@@ -501,4 +501,4 @@ After promotion, live counts and every filter were rechecked: 2 / 5 / 1 / 8, wit
 
 Limitations retained: no form submissions, real bookings, email-delivery or gated-download tests; no physical-device or screen-reader audit. More Resources is empty and relies on existing automated coverage. Selection resets to All after reload/back; existing detail prefetch may read the database. Approved serif and spacing remain unchanged. Existing Library audit backlog and operational limitations remain unchanged. No backend, database, admin, environment, infrastructure or acquisition changes.
 
-Final production acceptance and formal closure remain the owner's next decision. The documentation-only closure PR must not trigger another production promotion. Preserve this production deployment, rollback and safeguards.
+**Owner acceptance and formal closure — 2026-12-04.** The owner explicitly stated: "Phase 04.02 production release accepted." Phase 04.02 is formally closed. The owner authorized recording acceptance, merging documentation-only PR #23 after required checks, and synchronizing local main. Preserve production `33f6664` / `dpl_Ge55ovM4dXx1sf2oym9bv5R4nDEy`, rollback `80c11b2` / `dpl_49uHej2rLn8Yemn4h238rap33cuS`, all branches and `autoAssignCustomDomains=false`. Outstanding limitations above remain recorded. No further production promotion, application changes or Phase 04.03 work. End the development session.
