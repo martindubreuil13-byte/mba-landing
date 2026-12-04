@@ -8,11 +8,11 @@ An incremental evolution of the existing website, not a rebuild. It aims to impr
 
 | | |
 |---|---|
-| Last accepted release | Phase 03A, live at `db3c3ca`. **Production personally tested and accepted by the owner, 2026-12-03.** |
-| Current release | Phase 04.01, resource collections, live at `80c11b2`; awaiting owner final production acceptance |
-| In progress | Phase 04.01 production verification completed; acceptance and formal closure pending |
+| Last accepted release | Phase 04.01, live at `80c11b2`. **Production acceptance explicitly confirmed by the owner, 2026-12-04.** |
+| Current release | Phase 04.01, resource collections, live at `80c11b2`; accepted by the owner |
+| In progress | None. Phase 04.01 is formally closed. |
 | State | Phase 03A formally closed following explicit owner production acceptance, 2026-12-03. Phase 04 Library audit accepted. |
-| Next authorized assignment | Await owner final production acceptance of Phase 04.01. **Stop before Phase 04.02.** No further development or promotion authorized. |
+| Next authorized assignment | None. Stop after documentation merge and local main synchronization. No further deployment, branch deletion or Phase 04.02 implementation. |
 
 ## Roadmap
 
@@ -24,7 +24,7 @@ An incremental evolution of the existing website, not a rebuild. It aims to impr
 | 03A | Knowledge Hub | Live; personally tested and accepted by the owner; formally closed 2026-12-03 |
 | 03B onwards | Knowledge Hub, later steps, including [adaptive knowledge organization](#knowledge-organization-principle) | Not authorized |
 | 04 | [Library](#phase-04-library): audit | Accepted |
-| 04.01 | Library: resource classification | Live; verified; awaiting owner final acceptance |
+| 04.01 | Library: resource classification | Live; owner acceptance confirmed; formally closed 2026-12-04 |
 | 04.02 onwards | Library, later steps, including filters | Not authorized |
 | 05 | Academy | Not authorized |
 | 06 | Business Architecture and commercial journey | Not authorized |
@@ -446,4 +446,4 @@ Verification against real published resource data:
 
 Limitations retained: forms were not submitted; email delivery and gated downloads were not exercised; More Resources has no real published member and relies on test coverage; no full physical-device, Safari/Firefox or screen-reader audit. Existing Library audit backlog and previously documented operational limitations remain unchanged. No database, API, admin, acquisition, consent, email or infrastructure changes; no Phase 04.02 implementation.
 
-**Await owner final production acceptance.** Phase 04.01 is not formally closed. This documentation-only record requires its normal review/merge approval and does not require another production promotion. The owner will personally accept production before closure.
+**Owner acceptance and formal closure — 2026-12-04.** The owner explicitly stated: "Phase 04.01 production acceptance confirmed." This records owner acceptance, not an agent inference. Phase 04.01 is formally closed. The owner authorized recording acceptance, merging documentation PR #21 after required checks, and synchronizing local main. Production remains `80c11b2565b33cb6f6aca3db9657ebed8a32a0ef` / `dpl_49uHej2rLn8Yemn4h238rap33cuS`; the previous production rollback target and `autoAssignCustomDomains=false` remain preserved. No further deployment, branch deletion or Phase 04.02 implementation. Outstanding limitations remain documented.
