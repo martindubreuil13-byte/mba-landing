@@ -8,11 +8,11 @@ An incremental evolution of the existing website, not a rebuild. It aims to impr
 
 | | |
 |---|---|
-| Last accepted release | Phase 04.01, live at `80c11b2`. **Production acceptance explicitly confirmed by the owner, 2026-12-04.** |
-| Current release | Phase 04.01, resource collections, live at `80c11b2`; accepted by the owner |
-| In progress | Phase 04.02, [collection selector](#phase-0402-collection-selector): approved by the owner; release candidate on `feat/library-collection-selector`. Not merged or deployed |
+| Last accepted release | Phase 04.01, accepted at `80c11b2`. **Production acceptance explicitly confirmed by the owner, 2026-12-04.** |
+| Current release | Phase 04.02, collection selector, live at `33f6664`; final owner acceptance pending |
+| In progress | Phase 04.02, [collection selector](#phase-0402-collection-selector): promoted after separate owner authorization; production verification complete, final owner acceptance pending |
 | State | Phase 03A formally closed following explicit owner production acceptance, 2026-12-03. Phase 04 Library audit accepted. |
-| Next authorized assignment | Phase 04.02 release handover to Codex. Merge and promotion each need separate owner approval. **Phase 04.03 is not authorized.** |
+| Next authorized assignment | Await final owner production acceptance of Phase 04.02; documentation-only closure PR prepared. **Phase 04.03 is not authorized.** |
 
 ## Roadmap
 
@@ -25,7 +25,7 @@ An incremental evolution of the existing website, not a rebuild. It aims to impr
 | 03B onwards | Knowledge Hub, later steps, including [adaptive knowledge organization](#knowledge-organization-principle) | Not authorized |
 | 04 | [Library](#phase-04-library): audit | Accepted |
 | 04.01 | Library: resource classification | Live; owner acceptance confirmed; formally closed 2026-12-04 |
-| 04.02 | Library: collection selector | Approved by the owner; not merged or deployed |
+| 04.02 | Library: collection selector | Live at `33f6664`; final owner acceptance pending |
 | 04.03 onwards | Library: visual refinement and later steps | Not authorized |
 | 05 | Academy | Not authorized |
 | 06 | Business Architecture and commercial journey | Not authorized |
@@ -280,7 +280,7 @@ Verification (local, 2026-12-04): isolated production-mode preview with a read-o
 
 Screenshots: [desktop, All](website-architecture-v2/phase-04-02/desktop-1440-all.jpg), [desktop, Guides](website-architecture-v2/phase-04-02/desktop-1440-guides.jpg), [desktop first view](website-architecture-v2/phase-04-02/desktop-1440-first-view.jpg), [keyboard focus](website-architecture-v2/phase-04-02/desktop-1440-keyboard-focus.jpg), [mobile first view](website-architecture-v2/phase-04-02/mobile-390-first-view.jpg), [mobile selector](website-architecture-v2/phase-04-02/mobile-390-selector.jpg), [mobile, Guides](website-architecture-v2/phase-04-02/mobile-390-guides.jpg).
 
-Release candidate: application commit `04780e6`; GitHub `verify` passed ([run 47340615690](https://github.com/martindubreuil13-byte/mba-landing/actions/runs/47340615690)), the release check passed on that commit in a fresh clone, and both Vercel previews built. Not merged or deployed. Rollback target: the live Phase 04.01 deployment, `80c11b2` / `dpl_49uHej2rLn8Yemn4h238rap33cuS`. Details: [release handover](website-architecture-v2/phase-04-02-release-handover.md).
+Release candidate: application commit `04780e6`; GitHub `verify` passed ([run 47340615690](https://github.com/martindubreuil13-byte/mba-landing/actions/runs/47340615690)), the release check passed on that commit in a fresh clone, and both Vercel previews built. Merged through PR #22 and promoted with separate owner authorization; final acceptance pending. Rollback target: the live Phase 04.01 deployment, `80c11b2` / `dpl_49uHej2rLn8Yemn4h238rap33cuS`. Details: [release handover](website-architecture-v2/phase-04-02-release-handover.md).
 
 ### Direction for Phase 04.03 (recorded only, not authorized)
 
@@ -295,11 +295,11 @@ Owner considerations for 04.03, added at the 04.02 approval. Future design consi
 
 ## Production baseline
 
-Two different commits; do not confuse them. Recorded from the Phase 04.01 release and closure; confirm in Vercel before any release.
+Two different commits; do not confuse them. Recorded after the Phase 04.02 promotion; confirm in Vercel before any later release.
 
-- **Repository baseline:** `main` at `4fa14a3183549d5425cdb8db4c6c8376d6726cc3`.
-- **Live application commit:** Phase 04.01, `80c11b2565b33cb6f6aca3db9657ebed8a32a0ef` ([PR #20](https://github.com/martindubreuil13-byte/mba-landing/pull/20)), deployment `dpl_49uHej2rLn8Yemn4h238rap33cuS`, [deployment URL](https://mba-site-kzf3pt7vo-martindubreuil13-bytes-projects.vercel.app). Accepted by the owner on 2026-12-04. See the [release record](#phase-0401-production-release--2026-12-04).
-- Rollback deployment retained from that release: Phase 03A, `db3c3ca512c6db637caa936af51df1b5a8ebd2b4` / `dpl_FmyLxqjakvmcXAV6oGXLPnuM3Qiw`, [deployment URL](https://mba-site-70w53su07-martindubreuil13-bytes-projects.vercel.app).
+- **Repository baseline:** `main` at `33f6664d7e307617390e2f8c67bc49b085b3b443` (PR #22); documentation-only closure branch based on this commit.
+- **Live application commit:** Phase 04.02, `33f6664d7e307617390e2f8c67bc49b085b3b443` ([PR #22](https://github.com/martindubreuil13-byte/mba-landing/pull/22)), deployment `dpl_Ge55ovM4dXx1sf2oym9bv5R4nDEy`, [deployment URL](https://mba-site-4brwoxwpc-martindubreuil13-bytes-projects.vercel.app). Ready / Current; final owner acceptance pending.
+- **Rollback:** Phase 04.01, `80c11b2565b33cb6f6aca3db9657ebed8a32a0ef` / `dpl_49uHej2rLn8Yemn4h238rap33cuS`, [deployment URL](https://mba-site-kzf3pt7vo-martindubreuil13-bytes-projects.vercel.app), confirmed Ready and retained. No schema change.
 - Earlier: Phase 02, merge `671d848cd72ddef2f0322bbd0c4187384f9c8295` ([PR #16](https://github.com/martindubreuil13-byte/mba-landing/pull/16)), deployment `dpl_8f4QrSF2kymCEh1b3aATdDuhr1Ne`, [deployment URL](https://mba-site-jqcx561e0-martindubreuil13-bytes-projects.vercel.app).
 - Phase 02 safeguards: `autoAssignCustomDomains=false` confirmed before merge, on the Ready staged build and after promotion/restoration. Phase 01 stayed live until the separately approved promotion. No other saved configuration or flags were changed.
 
@@ -479,3 +479,26 @@ Verification against real published resource data:
 Limitations retained: forms were not submitted; email delivery and gated downloads were not exercised; More Resources has no real published member and relies on test coverage; no full physical-device, Safari/Firefox or screen-reader audit. Existing Library audit backlog and previously documented operational limitations remain unchanged. No database, API, admin, acquisition, consent, email or infrastructure changes; no Phase 04.02 implementation.
 
 **Owner acceptance and formal closure — 2026-12-04.** The owner explicitly stated: "Phase 04.01 production acceptance confirmed." This records owner acceptance, not an agent inference. Phase 04.01 is formally closed. The owner authorized recording acceptance, merging documentation PR #21 after required checks, and synchronizing local main. Production remains `80c11b2565b33cb6f6aca3db9657ebed8a32a0ef` / `dpl_49uHej2rLn8Yemn4h238rap33cuS`; the previous production rollback target and `autoAssignCustomDomains=false` remain preserved. No further deployment, branch deletion or Phase 04.02 implementation. Outstanding limitations remain documented.
+
+
+## Phase 04.02 production release — 2026-12-04
+
+**Live, awaiting final owner acceptance.** The owner separately authorized merging PR #22 at `13bca00`, then promoting only the verified deployment below. No further development, redesign, branch deletion or Phase 04.03 work.
+
+| Item | Recorded result |
+|---|---|
+| Main / merge | `33f6664d7e307617390e2f8c67bc49b085b3b443`, PR #22 |
+| Production | `dpl_Ge55ovM4dXx1sf2oym9bv5R4nDEy`, [deployment](https://mba-site-4brwoxwpc-martindubreuil13-bytes-projects.vercel.app) |
+| Domain | <https://modernbusinessarchitect.com/resources>; Vercel Ready / Current with exact commit confirmed |
+| Project / team | `mba-site` / `martindubreuil13-bytes-projects` |
+| Rollback | `80c11b2565b33cb6f6aca3db9657ebed8a32a0ef`, `dpl_49uHej2rLn8Yemn4h238rap33cuS`, [retained Ready deployment](https://mba-site-kzf3pt7vo-martindubreuil13-bytes-projects.vercel.app) |
+| Safeguard | `autoAssignCustomDomains=false` before merge and promotion; explicitly restored after promotion and confirmed off in Production settings |
+| Required evidence | Existing 1,674 tests passed / 110 skipped, clean types, lint 0 errors / 37 warnings, build and release guard passed; merged-commit CI [47345420335](https://github.com/martindubreuil13-byte/mba-landing/actions/runs/47345420335) passed; both Vercel checks passed |
+
+Staging used real production resource data on this exact deployment: All 8, Interactive Tools 2, Guides 5, Worksheets & Templates 1; every filter and return to All passed at desktop 1440px and mobile 390px, with keyboard Enter/Space and no horizontal overflow. All eight destination pages and acquisition controls were present. Cards, descriptions, covers and URLs matched the prior production catalogue. All six covers loaded. Actual Safari JavaScript-disabled verification showed all eight resources and working collection anchor links; JavaScript was restored afterward. Knowledge, Publications, Work, Let's Talk and public booking availability passed targeted staged checks.
+
+After promotion, live counts and every filter were rechecked: 2 / 5 / 1 / 8, with All restoring the complete catalogue. All six cover images loaded. All eight resource URLs returned HTTP 200 without an application-error response. Knowledge, Publications, Work, Let's Talk and Business Re-Architecture also returned HTTP 200. The live catalogue browser console had no errors; deployment error/fatal logs returned no entries in the sampled ten-minute window.
+
+Limitations retained: no form submissions, real bookings, email-delivery or gated-download tests; no physical-device or screen-reader audit. More Resources is empty and relies on existing automated coverage. Selection resets to All after reload/back; existing detail prefetch may read the database. Approved serif and spacing remain unchanged. Existing Library audit backlog and operational limitations remain unchanged. No backend, database, admin, environment, infrastructure or acquisition changes.
+
+Final production acceptance and formal closure remain the owner's next decision. The documentation-only closure PR must not trigger another production promotion. Preserve this production deployment, rollback and safeguards.
