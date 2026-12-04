@@ -280,6 +280,8 @@ Verification (local, 2026-12-04): isolated production-mode preview with a read-o
 
 Screenshots: [desktop, All](website-architecture-v2/phase-04-02/desktop-1440-all.jpg), [desktop, Guides](website-architecture-v2/phase-04-02/desktop-1440-guides.jpg), [desktop first view](website-architecture-v2/phase-04-02/desktop-1440-first-view.jpg), [keyboard focus](website-architecture-v2/phase-04-02/desktop-1440-keyboard-focus.jpg), [mobile first view](website-architecture-v2/phase-04-02/mobile-390-first-view.jpg), [mobile selector](website-architecture-v2/phase-04-02/mobile-390-selector.jpg), [mobile, Guides](website-architecture-v2/phase-04-02/mobile-390-guides.jpg).
 
+Release candidate: application commit `04780e6`; GitHub `verify` passed ([run 47340615690](https://github.com/martindubreuil13-byte/mba-landing/actions/runs/47340615690)), the release check passed on that commit in a fresh clone, and both Vercel previews built. Not merged or deployed. Rollback target: the live Phase 04.01 deployment, `80c11b2` / `dpl_49uHej2rLn8Yemn4h238rap33cuS`. Details: [release handover](website-architecture-v2/phase-04-02-release-handover.md).
+
 ### Direction for Phase 04.03 (recorded only, not authorized)
 
 A boutique publishing house: distinctive interactive tool cards, a visual bookshelf for guides, practical document presentations for worksheets. The Library must keep its visual character and not become a text-only directory.
