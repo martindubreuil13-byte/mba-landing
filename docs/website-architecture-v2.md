@@ -10,9 +10,9 @@ An incremental evolution of the existing website, not a rebuild. It aims to impr
 |---|---|
 | Last accepted release | Phase 04.01, live at `80c11b2`. **Production acceptance explicitly confirmed by the owner, 2026-12-04.** |
 | Current release | Phase 04.01, resource collections, live at `80c11b2`; accepted by the owner |
-| In progress | None. Phase 04.01 is formally closed. |
+| In progress | Phase 04.02, [collection selector](#phase-0402-collection-selector): approved by the owner; release candidate on `feat/library-collection-selector`. Not merged or deployed |
 | State | Phase 03A formally closed following explicit owner production acceptance, 2026-12-03. Phase 04 Library audit accepted. |
-| Next authorized assignment | None. Stop after documentation merge and local main synchronization. No further deployment, branch deletion or Phase 04.02 implementation. |
+| Next authorized assignment | Phase 04.02 release handover to Codex. Merge and promotion each need separate owner approval. **Phase 04.03 is not authorized.** |
 
 ## Roadmap
 
@@ -25,7 +25,8 @@ An incremental evolution of the existing website, not a rebuild. It aims to impr
 | 03B onwards | Knowledge Hub, later steps, including [adaptive knowledge organization](#knowledge-organization-principle) | Not authorized |
 | 04 | [Library](#phase-04-library): audit | Accepted |
 | 04.01 | Library: resource classification | Live; owner acceptance confirmed; formally closed 2026-12-04 |
-| 04.02 onwards | Library, later steps, including filters | Not authorized |
+| 04.02 | Library: collection selector | Approved by the owner; not merged or deployed |
+| 04.03 onwards | Library: visual refinement and later steps | Not authorized |
 | 05 | Academy | Not authorized |
 | 06 | Business Architecture and commercial journey | Not authorized |
 | 07 | Visual harmonization and homepage alignment | Not authorized |
@@ -262,13 +263,42 @@ Outstanding: not yet seen with real data or on a hosted deployment (previews hav
 
 Rollback target for this release: the live Phase 03A deployment, `db3c3ca` / `dpl_FmyLxqjakvmcXAV6oGXLPnuM3Qiw`.
 
+### Phase 04.02: collection selector
+
+Branch `feat/library-collection-selector`, from `4fa14a3`. `/resources` only.
+
+**Owner approval:** "Phase 04.02 implementation and visual presentation approved." The documented deviations and limitations are accepted. No further design changes.
+
+- A selector below the page introduction: **All**, then each collection that holds something, with counts taken from what the page holds ([LibraryCollections.tsx](../app/components/resources/LibraryCollections.tsx)). All is selected by default.
+- Filtering happens in the browser. All cards stay in the HTML; the others are only hidden. Without JavaScript everything is shown and each option is a link that jumps to its collection.
+- Selection is not stored in the address: reloading, or coming Back from a resource, returns to All.
+- Cards, covers, descriptions, CTAs, order and URLs are unchanged. The space below the introduction and above the first collection was reduced so the selector sits with both. The selector uses the site's serif.
+- The interactive tool count is the number of tool cards listed in [page.tsx](../app/resources/page.tsx); a new on-site tool is still added in code.
+- Cards that come into view after a selection trigger Next.js's existing background prefetch of their detail pages, as scrolling to them does. The library itself is not reloaded or queried again.
+
+Verification (local, 2026-12-04): isolated production-mode preview with a read-only stand-in built from the public page. In headless Chrome at 1440, 768, 390 and 320px: counts 8 / 2 / 5 / 1, each selection shows only its collection with covers and CTAs, All restores the original order, no sideways scroll, no console errors; Tab, Enter and Space work with a visible focus ring; the page works with scripts disabled. Not tested: Safari, Firefox, physical devices, screen readers, form submission and downloads.
+
+Screenshots: [desktop, All](website-architecture-v2/phase-04-02/desktop-1440-all.jpg), [desktop, Guides](website-architecture-v2/phase-04-02/desktop-1440-guides.jpg), [desktop first view](website-architecture-v2/phase-04-02/desktop-1440-first-view.jpg), [keyboard focus](website-architecture-v2/phase-04-02/desktop-1440-keyboard-focus.jpg), [mobile first view](website-architecture-v2/phase-04-02/mobile-390-first-view.jpg), [mobile selector](website-architecture-v2/phase-04-02/mobile-390-selector.jpg), [mobile, Guides](website-architecture-v2/phase-04-02/mobile-390-guides.jpg).
+
+### Direction for Phase 04.03 (recorded only, not authorized)
+
+A boutique publishing house: distinctive interactive tool cards, a visual bookshelf for guides, practical document presentations for worksheets. The Library must keep its visual character and not become a text-only directory.
+
+Owner considerations for 04.03, added at the 04.02 approval. Future design considerations, **not authorization to implement them**:
+
+- Reduce excessive introductory whitespace.
+- Make actual resources visible earlier in the customer journey.
+- Preserve and elevate existing cover artwork.
+- Develop a more elegant, compact visual catalogue.
+
 ## Production baseline
 
-Two different commits; do not confuse them. Recorded from the Phase 03A release and closure; confirm in Vercel before any release.
+Two different commits; do not confuse them. Recorded from the Phase 04.01 release and closure; confirm in Vercel before any release.
 
-- **Repository baseline:** `main` at `2bf2523` (merge of PR #19, documentation only).
-- **Live application commit:** Phase 03A, `db3c3ca512c6db637caa936af51df1b5a8ebd2b4` ([PR #18](https://github.com/martindubreuil13-byte/mba-landing/pull/18)), deployment `dpl_FmyLxqjakvmcXAV6oGXLPnuM3Qiw`, [deployment URL](https://mba-site-70w53su07-martindubreuil13-bytes-projects.vercel.app). Personally tested and accepted by the owner on 2026-12-03. See the [release record](#phase-03a-production-release--2026-12-03).
-- Rollback target recorded for the Phase 03A release, and the previous accepted release: Phase 02, merge `671d848cd72ddef2f0322bbd0c4187384f9c8295` ([PR #16](https://github.com/martindubreuil13-byte/mba-landing/pull/16)), deployment `dpl_8f4QrSF2kymCEh1b3aATdDuhr1Ne`, [deployment URL](https://mba-site-jqcx561e0-martindubreuil13-bytes-projects.vercel.app).
+- **Repository baseline:** `main` at `4fa14a3183549d5425cdb8db4c6c8376d6726cc3`.
+- **Live application commit:** Phase 04.01, `80c11b2565b33cb6f6aca3db9657ebed8a32a0ef` ([PR #20](https://github.com/martindubreuil13-byte/mba-landing/pull/20)), deployment `dpl_49uHej2rLn8Yemn4h238rap33cuS`, [deployment URL](https://mba-site-kzf3pt7vo-martindubreuil13-bytes-projects.vercel.app). Accepted by the owner on 2026-12-04. See the [release record](#phase-0401-production-release--2026-12-04).
+- Rollback deployment retained from that release: Phase 03A, `db3c3ca512c6db637caa936af51df1b5a8ebd2b4` / `dpl_FmyLxqjakvmcXAV6oGXLPnuM3Qiw`, [deployment URL](https://mba-site-70w53su07-martindubreuil13-bytes-projects.vercel.app).
+- Earlier: Phase 02, merge `671d848cd72ddef2f0322bbd0c4187384f9c8295` ([PR #16](https://github.com/martindubreuil13-byte/mba-landing/pull/16)), deployment `dpl_8f4QrSF2kymCEh1b3aATdDuhr1Ne`, [deployment URL](https://mba-site-jqcx561e0-martindubreuil13-bytes-projects.vercel.app).
 - Phase 02 safeguards: `autoAssignCustomDomains=false` confirmed before merge, on the Ready staged build and after promotion/restoration. Phase 01 stayed live until the separately approved promotion. No other saved configuration or flags were changed.
 
 - Previous accepted release and Phase 02 rollback target: Phase 01, merge `0d455c7c73e81856caf7b4cddc8faef1ec3e01e5` ([PR #14](https://github.com/martindubreuil13-byte/mba-landing/pull/14)), deployment `dpl_HnjHnEfhzmX2K5VKCJeKeak2oejQ`, [deployment URL](https://mba-site-cz5zwsdmz-martindubreuil13-bytes-projects.vercel.app). Personally tested and accepted by the owner.
