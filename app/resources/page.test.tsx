@@ -1,10 +1,11 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
+import { ALL, CollectionsView } from "@/app/components/resources/LibraryCollections";
 import { classifyResources } from "@/app/lib/resources/collections";
 import { RESOURCE_TYPES } from "@/app/lib/resources/types";
 import ResourcesPage from "./page";
 
-/** How /resources groups what it shows. Data is a stand-in: no database is read. */
+/** How /resources groups and filters what it shows. Data is a stand-in: no database is read. */
 const published = vi.hoisted(() => ({ rows: [] as Record<string, unknown>[] }));
 vi.mock("@/app/lib/resources/queries", () => ({ listPublishedResources: async () => published.rows }));
 vi.mock("@/app/lib/resources/storage", () => ({ getResourceCoverUrl: (r: { slug: string }) => `/cover/${r.slug}` }));
@@ -51,5 +52,59 @@ describe("/resources", () => {
     expect(page.headings).toEqual(["Interactive Tools"]);
     expect(page.html).toContain("The first resource is on its way.");
     expect((await render([row("g", "Guide")])).html).not.toContain("on its way");
+  });
+});
+
+const selectorOf = (html: string) =>
+  [...(/<nav aria-label="Resource collections"[\s\S]*?<\/nav>/.exec(html)![0]).matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)].map((m) => ({
+    href: /href="([^"]*)"/.exec(m[1])![1],
+    label: m[2].replace(/<!-- -->|<[^>]+>/g, "").replace(/&amp;/g, "&"),
+    pressed: /aria-pressed="([^"]*)"/.exec(m[1])?.[1],
+  }));
+
+describe("collection selector", () => {
+  it("counts what is published, in page order, and omits empty collections", async () => {
+    const page = await render([row("a", "Guide"), row("b", "Field Guide"), row("c", "Template")]);
+    expect(selectorOf(page.html).map((o) => o.label)).toEqual(["All (5)", "Interactive Tools (2)", "Guides (2)", "Worksheets & Templates (1)"]);
+    const more = await render([row("a", "Guide"), row("r", "Report"), row("t", "Tool")]);
+    expect(selectorOf(more.html).map((o) => o.label)).toEqual(["All (5)", "Interactive Tools (2)", "Guides (1)", "More Resources (2)"]);
+    expect(selectorOf((await render([])).html).map((o) => o.label)).toEqual(["All (2)", "Interactive Tools (2)"]);
+  });
+
+  it("works as links to each collection before scripts run, with everything visible", async () => {
+    const { html } = await render([row("a", "Guide"), row("s", "Worksheet")]);
+    for (const option of selectorOf(html)) {
+      expect(html).toContain(`id="${option.href.slice(1)}"`);
+      expect(option.pressed).toBeUndefined();
+    }
+    expect(html).not.toMatch(/<section[^>]*hidden=""/);
+  });
+
+  const view = (selected: string) =>
+    renderToStaticMarkup(
+      <CollectionsView
+        selected={selected}
+        enhanced
+        onSelect={() => {}}
+        note={<p>waiting note</p>}
+        collections={[
+          { id: "interactive-tools", title: "Interactive Tools", count: 2, content: <a href="/tool">tool</a> },
+          { id: "guides", title: "Guides", count: 1, content: <a href="/guide">guide</a> },
+        ]}
+      />,
+    );
+  const visible = (html: string) => [...html.matchAll(/<section aria-labelledby="([^"]*)-heading"([^>]*)>/g)].filter((m) => !m[2].includes('hidden=""')).map((m) => m[1]);
+
+  it.each([
+    [ALL, ["interactive-tools", "guides"], "All (3)"],
+    ["guides", ["guides"], "Guides (1)"],
+    ["interactive-tools", ["interactive-tools"], "Interactive Tools (2)"],
+  ])("selecting %s shows only its collections and keeps every link in the page", (selected, shown, pressed) => {
+    const html = view(selected);
+    expect(visible(html)).toEqual(shown);
+    expect(selectorOf(html).filter((o) => o.pressed === "true").map((o) => o.label)).toEqual([pressed]);
+    expect(html).toContain('href="/tool"');
+    expect(html).toContain('href="/guide"');
+    expect(html.includes("waiting note")).toBe(selected === ALL);
   });
 });

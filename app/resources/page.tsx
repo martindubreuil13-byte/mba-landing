@@ -4,7 +4,7 @@ import ResourcesIndexList, {
 } from "@/app/components/resources/ResourcesIndexList";
 import FeaturedAssessmentCard from "@/app/components/resources/FeaturedAssessmentCard";
 import FeaturedNapkinCard from "@/app/components/resources/FeaturedNapkinCard";
-import ResourceCollection from "@/app/components/resources/ResourceCollection";
+import LibraryCollections, { type LibraryCollection } from "@/app/components/resources/LibraryCollections";
 import { classifyResources } from "@/app/lib/resources/collections";
 import { listPublishedResources } from "@/app/lib/resources/queries";
 import { getResourceCoverUrl } from "@/app/lib/resources/storage";
@@ -25,6 +25,21 @@ export default async function ResourcesPage() {
 
   const { guides, worksheets, other } = classifyResources(items);
 
+  // Every count comes from what the collection holds, so an empty one drops out of the page and the selector.
+  const tools = [<FeaturedAssessmentCard key="reality-check" />, <FeaturedNapkinCard key="napkin-principle" />];
+  const downloads = (id: string, title: string, resources: ResourceListItem[]): LibraryCollection => ({
+    id,
+    title,
+    count: resources.length,
+    content: <ResourcesIndexList resources={resources} />,
+  });
+  const collections = [
+    { id: "interactive-tools", title: "Interactive Tools", count: tools.length, className: "pb-8 md:pb-12", content: tools },
+    downloads("guides", "Guides", guides),
+    downloads("worksheets-and-templates", "Worksheets & Templates", worksheets),
+    downloads("more-resources", "More Resources", other),
+  ].filter((collection) => collection.count > 0);
+
   return (
     <>
       <Navigation />
@@ -32,7 +47,7 @@ export default async function ResourcesPage() {
       <main data-progressive-reveal className="w-full bg-white text-[#1a1816]">
 
         {/* OPENING */}
-        <section className="w-full px-6 md:px-12 lg:px-16 py-40 md:py-56">
+        <section className="w-full px-6 md:px-12 lg:px-16 pt-40 pb-16 md:pt-56 md:pb-20">
           <div className="max-w-6xl">
             <div className="max-w-3xl">
               <p className="text-xs tracking-widest uppercase text-[#6b1f1f] font-semibold mb-8">
@@ -49,31 +64,11 @@ export default async function ResourcesPage() {
         </section>
 
         {/* RESOURCES */}
-        <section className="w-full px-6 md:px-12 lg:px-16 py-32 md:py-44 border-t border-[#1a1816]/8">
-          <div className="max-w-6xl">
-            <ResourceCollection id="interactive-tools" title="Interactive Tools" className="pb-8 md:pb-12">
-              <FeaturedAssessmentCard />
-              <FeaturedNapkinCard />
-            </ResourceCollection>
-            {guides.length > 0 && (
-              <ResourceCollection id="guides" title="Guides">
-                <ResourcesIndexList resources={guides} />
-              </ResourceCollection>
-            )}
-            {worksheets.length > 0 && (
-              <ResourceCollection id="worksheets-and-templates" title="Worksheets &amp; Templates">
-                <ResourcesIndexList resources={worksheets} />
-              </ResourceCollection>
-            )}
-            {other.length > 0 && (
-              <ResourceCollection id="more-resources" title="More Resources">
-                <ResourcesIndexList resources={other} />
-              </ResourceCollection>
-            )}
-            {/* With nothing to download, the list shows its "on its way" note. */}
-            {items.length === 0 && <ResourcesIndexList resources={items} />}
-          </div>
-        </section>
+        <LibraryCollections
+          collections={collections}
+          // With nothing to download, the list shows its "on its way" note.
+          note={items.length === 0 ? <ResourcesIndexList resources={items} /> : null}
+        />
 
         <div className="h-24 md:h-32" />
       </main>
