@@ -4,6 +4,8 @@ import ResourcesIndexList, {
 } from "@/app/components/resources/ResourcesIndexList";
 import FeaturedAssessmentCard from "@/app/components/resources/FeaturedAssessmentCard";
 import FeaturedNapkinCard from "@/app/components/resources/FeaturedNapkinCard";
+import ResourceCollection from "@/app/components/resources/ResourceCollection";
+import { classifyResources } from "@/app/lib/resources/collections";
 import { listPublishedResources } from "@/app/lib/resources/queries";
 import { getResourceCoverUrl } from "@/app/lib/resources/storage";
 
@@ -20,6 +22,8 @@ export default async function ResourcesPage() {
     audience: r.audience,
     coverUrl: getResourceCoverUrl(r),
   }));
+
+  const { guides, worksheets, other } = classifyResources(items);
 
   return (
     <>
@@ -47,9 +51,27 @@ export default async function ResourcesPage() {
         {/* RESOURCES */}
         <section className="w-full px-6 md:px-12 lg:px-16 py-32 md:py-44 border-t border-[#1a1816]/8">
           <div className="max-w-6xl">
-            <FeaturedAssessmentCard />
-            <FeaturedNapkinCard />
-            <ResourcesIndexList resources={items} />
+            <ResourceCollection id="interactive-tools" title="Interactive Tools" className="pb-8 md:pb-12">
+              <FeaturedAssessmentCard />
+              <FeaturedNapkinCard />
+            </ResourceCollection>
+            {guides.length > 0 && (
+              <ResourceCollection id="guides" title="Guides">
+                <ResourcesIndexList resources={guides} />
+              </ResourceCollection>
+            )}
+            {worksheets.length > 0 && (
+              <ResourceCollection id="worksheets-and-templates" title="Worksheets &amp; Templates">
+                <ResourcesIndexList resources={worksheets} />
+              </ResourceCollection>
+            )}
+            {other.length > 0 && (
+              <ResourceCollection id="more-resources" title="More Resources">
+                <ResourcesIndexList resources={other} />
+              </ResourceCollection>
+            )}
+            {/* With nothing to download, the list shows its "on its way" note. */}
+            {items.length === 0 && <ResourcesIndexList resources={items} />}
           </div>
         </section>
 

@@ -26,9 +26,9 @@ export default function FeaturedNapkinCard() {
           <p className="text-xs tracking-widest uppercase text-[#6b1f1f] font-semibold mb-6">
             Interactive business viability exercise · Approximately 5–10 minutes
           </p>
-          <h2 className="text-3xl md:text-4xl font-light leading-tight mb-5 text-[#1a1816] group-hover:text-[#1a1816]/80 transition-colors">
+          <h3 className="text-3xl md:text-4xl font-light leading-tight mb-5 text-[#1a1816] group-hover:text-[#1a1816]/80 transition-colors">
             The Napkin Principle
-          </h2>
+          </h3>
           <p className="text-lg leading-relaxed text-[#1a1816]/70 max-w-2xl mb-8">
             Calculate how many profitable transactions your business needs—and whether that number appears possible
             in the real world.

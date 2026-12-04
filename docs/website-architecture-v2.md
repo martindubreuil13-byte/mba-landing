@@ -10,8 +10,9 @@ An incremental evolution of the existing website, not a rebuild. It aims to impr
 |---|---|
 | Last accepted release | Phase 03A, live at `db3c3ca`. **Production personally tested and accepted by the owner, 2026-12-03.** |
 | Current release | Phase 03A, [Knowledge Hub](#phase-03a-knowledge-hub), live at `db3c3ca` |
-| State | **Phase 03A formally closed following explicit owner production acceptance, 2026-12-03.** |
-| Next authorized assignment | None. Development session ended. Phase 03B and Phase 04 remain pending architectural approval. No further promotion, branch deletion or development authorized. |
+| In progress | Phase 04.01, [resource classification](#phase-04-library): approved by the owner; release candidate on `feat/library-resource-classification`. Not merged or deployed |
+| State | Phase 03A formally closed following explicit owner production acceptance, 2026-12-03. Phase 04 Library audit accepted. |
+| Next authorized assignment | Phase 04.01 release handover to Codex. Merge and promotion each need separate owner approval. **Stop before Phase 04.02.** Phase 03B is not authorized. |
 
 ## Roadmap
 
@@ -22,7 +23,9 @@ An incremental evolution of the existing website, not a rebuild. It aims to impr
 | 02 | Navigation interaction and information clustering | Live; personally accepted by the owner; formally closed 2026-12-03 |
 | 03A | Knowledge Hub | Live; personally tested and accepted by the owner; formally closed 2026-12-03 |
 | 03B onwards | Knowledge Hub, later steps, including [adaptive knowledge organization](#knowledge-organization-principle) | Not authorized |
-| 04 | Library | Not authorized |
+| 04 | [Library](#phase-04-library): audit | Accepted |
+| 04.01 | Library: resource classification | Approved by the owner; not merged or deployed |
+| 04.02 onwards | Library, later steps, including filters | Not authorized |
 | 05 | Academy | Not authorized |
 | 06 | Business Architecture and commercial journey | Not authorized |
 | 07 | Visual harmonization and homepage alignment | Not authorized |
@@ -227,9 +230,41 @@ More views: [mobile full page](website-architecture-v2/phase-03a/art-direction/h
 | 03 and a corrective pass, simplified openings | never approved, never committed |
 | Final art direction | approved; above |
 
+## Phase 04: Library
+
+The read-only audit of the existing Library (baseline `2bf2523`) is accepted. The owner approved **Option A: one resource collection, with filters to be introduced in a subsequent micro-task.**
+
+### Phase 04.01: resource classification
+
+Branch `feat/library-resource-classification`, from `2bf2523`. `/resources` only.
+
+| Collection, in page order | Contents | Decided by |
+|---|---|---|
+| Interactive Tools | Business Idea Reality Check, The Napkin Principle | the two existing hand-built cards |
+| Guides | resources typed `Guide` or `Field Guide` | the type chosen in admin |
+| Worksheets & Templates | resources typed `Worksheet`, `Template` or `Checklist` | the type chosen in admin |
+| More Resources, only when populated | `Report`, `Other`, downloadable `Tool` and any unknown value | fallback, so nothing published disappears |
+
+Order and mapping as adjusted by the owner after the first preview. **Visual and functional implementation approved by the owner:** "Phase 04.01 visual and functional implementation approved." No further design changes.
+
+- A newly published resource joins its collection automatically ([collections.ts](../app/lib/resources/collections.ts)). Featured-then-newest order is kept inside each collection. Empty collections are not shown.
+- On-site interactive tools stay distinct from downloadable resources typed `Tool`, which are listed under More Resources.
+- Cards are visually unchanged. Their titles moved from `h2` to `h3` beneath the new `h2` section headings.
+- Unchanged: database, APIs, admin, acquisition, downloads, consent, email, URLs, Books & Publications, navigation, footer, Pick My Brain. No filters, no redesign.
+
+Verification (local, before commit; commit and CI results are in the [release handover](website-architecture-v2/phase-04-01-release-handover.md)): new tests in [page.test.tsx](../app/resources/page.test.tsx); an isolated production-mode preview using a read-only stand-in built from the six resources shown publicly (no production database, no credentials, writes refused). All eight resources are linked once from `/resources` and their pages return 200 locally; the same eight returned 200 on the live site. At 1440, 768, 390 and 320px: no sideways scroll, no console errors. Form submission and downloads were not exercised: the code behind them is untouched.
+
+Screenshots: [desktop](website-architecture-v2/phase-04-01/desktop-1440-collections.jpg), [desktop opening](website-architecture-v2/phase-04-01/desktop-1440-opening.jpg), [tablet](website-architecture-v2/phase-04-01/tablet-768-collections.jpg), [mobile](website-architecture-v2/phase-04-01/mobile-390-collections.jpg).
+
+Rollback target for this release: the live Phase 03A deployment, `db3c3ca` / `dpl_FmyLxqjakvmcXAV6oGXLPnuM3Qiw`.
+
 ## Production baseline
 
-- Current live release: Phase 02, merge `671d848cd72ddef2f0322bbd0c4187384f9c8295` ([PR #16](https://github.com/martindubreuil13-byte/mba-landing/pull/16)), deployment `dpl_8f4QrSF2kymCEh1b3aATdDuhr1Ne`, [deployment URL](https://mba-site-jqcx561e0-martindubreuil13-bytes-projects.vercel.app). Vercel **Ready / Current** on `modernbusinessarchitect.com`; the owner personally validated desktop and mobile and accepted production on 2026-12-03.
+Two different commits; do not confuse them. Recorded from the Phase 03A release and closure; confirm in Vercel before any release.
+
+- **Repository baseline:** `main` at `2bf2523` (merge of PR #19, documentation only).
+- **Live application commit:** Phase 03A, `db3c3ca512c6db637caa936af51df1b5a8ebd2b4` ([PR #18](https://github.com/martindubreuil13-byte/mba-landing/pull/18)), deployment `dpl_FmyLxqjakvmcXAV6oGXLPnuM3Qiw`, [deployment URL](https://mba-site-70w53su07-martindubreuil13-bytes-projects.vercel.app). Personally tested and accepted by the owner on 2026-12-03. See the [release record](#phase-03a-production-release--2026-12-03).
+- Rollback target recorded for the Phase 03A release, and the previous accepted release: Phase 02, merge `671d848cd72ddef2f0322bbd0c4187384f9c8295` ([PR #16](https://github.com/martindubreuil13-byte/mba-landing/pull/16)), deployment `dpl_8f4QrSF2kymCEh1b3aATdDuhr1Ne`, [deployment URL](https://mba-site-jqcx561e0-martindubreuil13-bytes-projects.vercel.app).
 - Phase 02 safeguards: `autoAssignCustomDomains=false` confirmed before merge, on the Ready staged build and after promotion/restoration. Phase 01 stayed live until the separately approved promotion. No other saved configuration or flags were changed.
 
 - Previous accepted release and Phase 02 rollback target: Phase 01, merge `0d455c7c73e81856caf7b4cddc8faef1ec3e01e5` ([PR #14](https://github.com/martindubreuil13-byte/mba-landing/pull/14)), deployment `dpl_HnjHnEfhzmX2K5VKCJeKeak2oejQ`, [deployment URL](https://mba-site-cz5zwsdmz-martindubreuil13-bytes-projects.vercel.app). Personally tested and accepted by the owner.

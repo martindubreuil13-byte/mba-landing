@@ -17,9 +17,9 @@ export default function FeaturedAssessmentCard() {
           <p className="text-xs tracking-widest uppercase text-[#e8b4b4] font-semibold mb-6">
             Interactive · 13 questions · 4–6 minutes · Free
           </p>
-          <h2 className="text-3xl md:text-4xl font-light leading-tight mb-5 group-hover:text-white/85 transition-colors">
+          <h3 className="text-3xl md:text-4xl font-light leading-tight mb-5 group-hover:text-white/85 transition-colors">
             The Business Idea Reality Check
-          </h2>
+          </h3>
           <p className="text-lg leading-relaxed text-white/70 max-w-2xl mb-8">
             Is there actually a business behind your idea? Behaviour beats opinion. Payment beats
             praise. Evidence beats assumptions.
