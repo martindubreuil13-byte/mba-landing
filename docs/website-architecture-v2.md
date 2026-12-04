@@ -252,9 +252,13 @@ Order and mapping as adjusted by the owner after the first preview. **Visual and
 - Cards are visually unchanged. Their titles moved from `h2` to `h3` beneath the new `h2` section headings.
 - Unchanged: database, APIs, admin, acquisition, downloads, consent, email, URLs, Books & Publications, navigation, footer, Pick My Brain. No filters, no redesign.
 
-Verification (local, before commit; commit and CI results are in the [release handover](website-architecture-v2/phase-04-01-release-handover.md)): new tests in [page.test.tsx](../app/resources/page.test.tsx); an isolated production-mode preview using a read-only stand-in built from the six resources shown publicly (no production database, no credentials, writes refused). All eight resources are linked once from `/resources` and their pages return 200 locally; the same eight returned 200 on the live site. At 1440, 768, 390 and 320px: no sideways scroll, no console errors. Form submission and downloads were not exercised: the code behind them is untouched.
+Verification (local, before commit): new tests in [page.test.tsx](../app/resources/page.test.tsx); an isolated production-mode preview using a read-only stand-in built from the six resources shown publicly (no production database, no credentials, writes refused). All eight resources are linked once from `/resources` and their pages return 200 locally; the same eight returned 200 on the live site. At 1440, 768, 390 and 320px: no sideways scroll, no console errors. Form submission and downloads were not exercised: the code behind them is untouched.
 
 Screenshots: [desktop](website-architecture-v2/phase-04-01/desktop-1440-collections.jpg), [desktop opening](website-architecture-v2/phase-04-01/desktop-1440-opening.jpg), [tablet](website-architecture-v2/phase-04-01/tablet-768-collections.jpg), [mobile](website-architecture-v2/phase-04-01/mobile-390-collections.jpg).
+
+Release candidate: application commit `21ba9d6`; GitHub `verify` passed ([run 47319217478](https://github.com/martindubreuil13-byte/mba-landing/actions/runs/47319217478)), the release check passed on that commit in a fresh clone, and both Vercel previews built. Not merged or deployed.
+
+Outstanding: not yet seen with real data or on a hosted deployment (previews have no database); form submission, downloads, other browsers, physical devices and screen readers not tested. Full list in the [release handover](website-architecture-v2/phase-04-01-release-handover.md#outstanding-limitations).
 
 Rollback target for this release: the live Phase 03A deployment, `db3c3ca` / `dpl_FmyLxqjakvmcXAV6oGXLPnuM3Qiw`.
 
