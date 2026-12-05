@@ -8,11 +8,11 @@ An incremental evolution of the existing website, not a rebuild. It aims to impr
 
 | | |
 |---|---|
-| Last accepted release | 04.02-E01, The Monday Experiment, live at `a6c0c12`; owner personally tested desktop/mobile and accepted on December 5, 2026. **CLOSED — LIVE — OWNER ACCEPTED** |
-| Current release | 04.02-E01, The Monday Experiment, live at `a6c0c12`: **CLOSED — LIVE — OWNER ACCEPTED** |
-| In progress | [Phase 04.03, Library resource presentation](#phase-0403-library-resource-presentation): **visual design approved by the owner on 2026-12-05**; release candidate on `feat/library-resource-presentation` for Codex. Not merged or deployed |
+| Last accepted release | Phase 04.03, Library resource presentation, live at `c51d1e0`; owner personally reviewed and approved desktop/mobile on December 5, 2026. **ACCEPTED — CLOSED** |
+| Current release | Phase 04.03, Library resource presentation, live at `c51d1e0`: **ACCEPTED — CLOSED** |
+| In progress | [Phase 04.03, Library resource presentation](#phase-0403-library-resource-presentation): **ACCEPTED — CLOSED**; owner personally reviewed and approved the live Library on desktop and mobile on December 5, 2026 |
 | State | Phase 03A formally closed following explicit owner production acceptance, 2026-12-03. Phase 04 Library audit accepted. |
-| Next authorized assignment | Phase 04.03 release preparation: commit, push, checks and [handover to Codex](website-architecture-v2/phase-04-03-release-handover.md). Merge and production deployment need further authorization. **Phase 04.04 is not authorized.** |
+| Next authorized assignment | Phase 04.03 formally closed; end the session. See [release record](#phase-0403-production-release--2026-12-05). **Phase 04.04 is not authorized.** |
 
 ## Roadmap
 
@@ -27,7 +27,7 @@ An incremental evolution of the existing website, not a rebuild. It aims to impr
 | 04.01 | Library: resource classification | Live; owner acceptance confirmed; formally closed 2026-12-04 |
 | 04.02 | Library: collection selector | Live at `33f6664`; owner accepted; formally closed 2026-12-04 |
 | 04.02-E01 | Library: independent addition, [The Monday Experiment](#independent-addition-0402-e01-the-monday-experiment) | **CLOSED — LIVE — OWNER ACCEPTED** |
-| 04.03 | Library: [resource presentation](#phase-0403-library-resource-presentation) | Visual design approved; release candidate, not live |
+| 04.03 | Library: [resource presentation](#phase-0403-library-resource-presentation) | **ACCEPTED — CLOSED** |
 | 04.04 onwards | Library: discoverability and later steps | Not authorized |
 | 05 | Academy | Not authorized |
 | 06 | Business Architecture and commercial journey | Not authorized |
@@ -329,9 +329,9 @@ Screenshots in [phase-04-03/](website-architecture-v2/phase-04-03/) ("before" is
 
 Two different commits; do not confuse them. Recorded after the Phase 04.02 promotion; confirm in Vercel before any later release.
 
-- **Repository baseline:** `main` at `a6c0c1206d75dce108054ea7dbd53334e9011a15`, PR #24. Release documentation is on a separate documentation-only branch.
-- **Live application:** 04.02-E01, `a6c0c1206d75dce108054ea7dbd53334e9011a15`, deployment `dpl_FEh873feWxU2gKj81dpaGP469YTK`, [deployment URL](https://mba-site-6p9ushbue-martindubreuil13-bytes-projects.vercel.app). Ready / Current; **CLOSED — LIVE — OWNER ACCEPTED**.
-- **Rollback:** Phase 04.02, `33f6664d7e307617390e2f8c67bc49b085b3b443` / `dpl_Ge55ovM4dXx1sf2oym9bv5R4nDEy`, [deployment URL](https://mba-site-4brwoxwpc-martindubreuil13-bytes-projects.vercel.app), retained Ready. No schema change; rollback makes `/life` return 404 again.
+- **Repository baseline:** `main` at `c51d1e0c75879fde3f0011f07bccb0fea9b9bfe3`, PR #26. Production release documentation is on a separate documentation-only branch.
+- **Live application:** Phase 04.03, `c51d1e0c75879fde3f0011f07bccb0fea9b9bfe3`, deployment `dpl_H5GVkS11aHQTzg2JWb5eLMBSZv2V`, [deployment URL](https://mba-site-hmfxdur4m-martindubreuil13-bytes-projects.vercel.app). Ready / Current; **ACCEPTED — CLOSED**.
+- **Rollback:** 04.02-E01, `a6c0c1206d75dce108054ea7dbd53334e9011a15` / `dpl_FEh873feWxU2gKj81dpaGP469YTK`, [retained Ready deployment](https://mba-site-6p9ushbue-martindubreuil13-bytes-projects.vercel.app). No schema/data/environment change; rollback restores only the earlier presentation.
 - Earlier: Phase 02, merge `671d848cd72ddef2f0322bbd0c4187384f9c8295` ([PR #16](https://github.com/martindubreuil13-byte/mba-landing/pull/16)), deployment `dpl_8f4QrSF2kymCEh1b3aATdDuhr1Ne`, [deployment URL](https://mba-site-jqcx561e0-martindubreuil13-bytes-projects.vercel.app).
 - Phase 02 safeguards: `autoAssignCustomDomains=false` confirmed before merge, on the Ready staged build and after promotion/restoration. Phase 01 stayed live until the separately approved promotion. No other saved configuration or flags were changed.
 
@@ -568,3 +568,33 @@ Verification:
 Remaining limitations: original owner-browser animation trigger is unknown; real Safari inspection was unavailable in this computer session (no accessible Safari window), despite prior WebKit regression evidence. Physical-device, Firefox, screen-reader/color-vision validation and authenticated admin-tab checks remain unverified. No form submission, real booking, email or gated-download test. The prior intermittent unrelated scheduling consent test did not block the successful CI runs and was not changed. No production database configuration or data changes apart from the separately authorized existing search analytics entry; ordinary site analytics may record visits.
 
 **Owner acceptance and formal closure — December 5, 2026.** The owner confirmed: "The Monday Experiment has been personally tested on desktop and mobile and is approved." Status: **CLOSED — LIVE — OWNER ACCEPTED**. This is explicit owner acceptance, distinct from the agent verification limitations retained above. The owner authorized updating these three release documents, merging documentation-only PR #25 after required checks, and synchronizing local main. Preserve live `a6c0c12`, rollback `33f6664`, `autoAssignCustomDomains=false` and every branch. No application changes, additional production promotion or Phase 04.03 implementation. End the session.
+
+
+## Phase 04.03 production release — 2026-12-05
+
+**ACCEPTED — CLOSED.** The owner authorized this controlled release, including merge and promotion subject to gates. The creative design stayed frozen. Phase 04.04 was not started.
+
+| Item | Result |
+|---|---|
+| Candidate | `feat/library-resource-presentation`, approved head `9deb0e56e09fc5d109fbde19364880bfcf0dc62e`; application `0fd661f30f55f0496fe30ecd518e53f0c80ee651` |
+| Prior baseline | Main `cfaa920`; 04.02-E01 closure and owner acceptance independently confirmed; prior production `a6c0c12` |
+| PR / merge | [PR #26](https://github.com/martindubreuil13-byte/mba-landing/pull/26), `c51d1e0c75879fde3f0011f07bccb0fea9b9bfe3` |
+| Production | `dpl_H5GVkS11aHQTzg2JWb5eLMBSZv2V`, [deployment](https://mba-site-hmfxdur4m-martindubreuil13-bytes-projects.vercel.app), project `mba-site` / `martindubreuil13-bytes-projects` |
+| Live | <https://modernbusinessarchitect.com/resources>, confirmed Ready / Current with exact merge commit |
+| Rollback | `a6c0c1206d75dce108054ea7dbd53334e9011a15` / `dpl_FEh873feWxU2gKj81dpaGP469YTK`, [retained Ready deployment](https://mba-site-6p9ushbue-martindubreuil13-bytes-projects.vercel.app) |
+| Safeguard | `autoAssignCustomDomains=false` before merge and on staged build; explicitly restored after promotion and visually confirmed off |
+| CI | Head push [47528143105](https://github.com/martindubreuil13-byte/mba-landing/actions/runs/47528143105), PR [47529208639](https://github.com/martindubreuil13-byte/mba-landing/actions/runs/47529208639), merged commit [47529530851](https://github.com/martindubreuil13-byte/mba-landing/actions/runs/47529530851): passed; both candidate Vercel checks passed |
+
+Independent verification:
+
+- Exact references and documentation-only difference after the application commit confirmed. Only eight Library frontend presentation files plus documentation/screenshots changed. Existing full validation reused: 1,688 tests passed /110 skipped, clean types, lint 0 errors /37 warnings, successful build. Independently reran ten Library tests and release guard (224 protected route files, three admin tabs): passed. Clean separate Codex checkout used; unrelated branches and original checkout's untracked Phase 03A screenshot folders were not touched.
+- Production-target staged build tested with actual published data, without connecting a preview to production. Counts All 9, Interactive Tools 3, Guides 5, Worksheets & Templates 1. Each filter and return to All passed at desktop 1440px and mobile 390px; 768px tablet reviewed. Keyboard Enter/Space activation and visible focus outline confirmed. No horizontal overflow at all three widths; temporary viewport override reset.
+- Compact masthead/selector, three distinct tool illustrations, five-guide shelf and worksheet drafting layout reviewed against the approved screenshots. All nine destination URLs, titles/order and six original cover URLs matched the pre-release catalogue exactly. All six images loaded and use `object-fit: contain`; complete artwork shown without stretching/cropping. Existing audience text, descriptions and CTAs preserved in their approved new positions. No cover optimization.
+- All nine staged destinations opened with expected content. The six resource acquisition forms/unlock controls remain present; the online Bridge guide and conventional resource detail presentation are unchanged. No form submission, booking, email or download test. Tool entry controls remain present.
+- `/life` source/model unchanged; staged and live slider endpoint and reset smoke checks passed (default 1,774 red /542 yellow /136 green; 10/10 gives 1,774 /0 /678). Books & Publications source unchanged; staged and live main text and publication destinations exactly matched the recorded previous production page.
+- After promotion, Ready / Current and custom-domain commit confirmed. Live counts/filters, desktop/mobile layout and six loaded contain-fitted covers reconfirmed. Eighteen read-only live smoke requests returned HTTP 200 without server-error content: Library, Monday Experiment, Publications and Architecting Intelligence, home, Knowledge, Work, Let's Talk, inquiry challenge, booking and all eight existing resource URLs.
+- `/api/qualify/challenge` returned HTTP 200 in production. The documented local inquiry-disabled 404 was not reproduced on the production build. Staged Library/Let's Talk and live Library console checks showed no errors; sampled ten-minute deployment error/fatal logs returned no records.
+
+Limitations retained: no real Safari/Firefox, physical-device or screen-reader audit; no forms, real bookings, email, gated downloads or database integration tests. Authenticated admin tabs were not reverified in this presentation-only release; release guard preserves all three. Napkin card-viewed analytics code is retained, but event delivery was not inspected or used to create an analytics-specific test. More Resources is empty in production; extra-resource layout evidence comes from Claude's stand-in checks. Large covers (about 2.3 MB and 1.5 MB) remain the documented deferred performance opportunity. Phone guide depth and other accepted presentation characteristics remain in the handover. No backend, database, admin, navigation, acquisition, consent, email or download changes. No production data modifications or unnecessary emails/forms/bookings.
+
+**Owner acceptance and formal closure — December 5, 2026.** The owner personally reviewed the live Library on desktop and mobile and explicitly approved both. Phase 04.03 is **ACCEPTED — CLOSED**. This is owner acceptance, distinct from the agent testing limitations retained above. Owner authorized completing/merging documentation-only PR #27 after required checks and synchronizing local main. Production remains `c51d1e0` / `dpl_H5GVkS11aHQTzg2JWb5eLMBSZv2V`; preserve rollback `a6c0c12` / `dpl_FEh873feWxU2gKj81dpaGP469YTK`, `autoAssignCustomDomains=false`, all branches and untracked folders. Retain all testing limitations and deferred cover-performance improvements. No application changes, additional promotion or Phase 04.04 work. End the session.
