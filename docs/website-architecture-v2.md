@@ -8,11 +8,11 @@ An incremental evolution of the existing website, not a rebuild. It aims to impr
 
 | | |
 |---|---|
-| Last accepted release | 04.02-E01, The Monday Experiment, live at `a6c0c12`; owner personally tested desktop/mobile and accepted on December 5, 2026. **CLOSED — LIVE — OWNER ACCEPTED** |
-| Current release | Phase 04.03, Library resource presentation, live at `c51d1e0`: **DEPLOYED — PENDING OWNER ACCEPTANCE** |
-| In progress | [Phase 04.03, Library resource presentation](#phase-0403-library-resource-presentation): **DEPLOYED — PENDING OWNER ACCEPTANCE**; owner desktop/mobile review pending |
+| Last accepted release | Phase 04.03, Library resource presentation, live at `c51d1e0`; owner personally reviewed and approved desktop/mobile on December 5, 2026. **ACCEPTED — CLOSED** |
+| Current release | Phase 04.03, Library resource presentation, live at `c51d1e0`: **ACCEPTED — CLOSED** |
+| In progress | [Phase 04.03, Library resource presentation](#phase-0403-library-resource-presentation): **ACCEPTED — CLOSED**; owner personally reviewed and approved the live Library on desktop and mobile on December 5, 2026 |
 | State | Phase 03A formally closed following explicit owner production acceptance, 2026-12-03. Phase 04 Library audit accepted. |
-| Next authorized assignment | Await owner production acceptance of Phase 04.03; [release record](#phase-0403-production-release--2026-12-05). **Phase 04.04 is not authorized.** |
+| Next authorized assignment | Phase 04.03 formally closed; end the session. See [release record](#phase-0403-production-release--2026-12-05). **Phase 04.04 is not authorized.** |
 
 ## Roadmap
 
@@ -27,7 +27,7 @@ An incremental evolution of the existing website, not a rebuild. It aims to impr
 | 04.01 | Library: resource classification | Live; owner acceptance confirmed; formally closed 2026-12-04 |
 | 04.02 | Library: collection selector | Live at `33f6664`; owner accepted; formally closed 2026-12-04 |
 | 04.02-E01 | Library: independent addition, [The Monday Experiment](#independent-addition-0402-e01-the-monday-experiment) | **CLOSED — LIVE — OWNER ACCEPTED** |
-| 04.03 | Library: [resource presentation](#phase-0403-library-resource-presentation) | **DEPLOYED — PENDING OWNER ACCEPTANCE** |
+| 04.03 | Library: [resource presentation](#phase-0403-library-resource-presentation) | **ACCEPTED — CLOSED** |
 | 04.04 onwards | Library: discoverability and later steps | Not authorized |
 | 05 | Academy | Not authorized |
 | 06 | Business Architecture and commercial journey | Not authorized |
@@ -330,7 +330,7 @@ Screenshots in [phase-04-03/](website-architecture-v2/phase-04-03/) ("before" is
 Two different commits; do not confuse them. Recorded after the Phase 04.02 promotion; confirm in Vercel before any later release.
 
 - **Repository baseline:** `main` at `c51d1e0c75879fde3f0011f07bccb0fea9b9bfe3`, PR #26. Production release documentation is on a separate documentation-only branch.
-- **Live application:** Phase 04.03, `c51d1e0c75879fde3f0011f07bccb0fea9b9bfe3`, deployment `dpl_H5GVkS11aHQTzg2JWb5eLMBSZv2V`, [deployment URL](https://mba-site-hmfxdur4m-martindubreuil13-bytes-projects.vercel.app). Ready / Current; **DEPLOYED — PENDING OWNER ACCEPTANCE**.
+- **Live application:** Phase 04.03, `c51d1e0c75879fde3f0011f07bccb0fea9b9bfe3`, deployment `dpl_H5GVkS11aHQTzg2JWb5eLMBSZv2V`, [deployment URL](https://mba-site-hmfxdur4m-martindubreuil13-bytes-projects.vercel.app). Ready / Current; **ACCEPTED — CLOSED**.
 - **Rollback:** 04.02-E01, `a6c0c1206d75dce108054ea7dbd53334e9011a15` / `dpl_FEh873feWxU2gKj81dpaGP469YTK`, [retained Ready deployment](https://mba-site-6p9ushbue-martindubreuil13-bytes-projects.vercel.app). No schema/data/environment change; rollback restores only the earlier presentation.
 - Earlier: Phase 02, merge `671d848cd72ddef2f0322bbd0c4187384f9c8295` ([PR #16](https://github.com/martindubreuil13-byte/mba-landing/pull/16)), deployment `dpl_8f4QrSF2kymCEh1b3aATdDuhr1Ne`, [deployment URL](https://mba-site-jqcx561e0-martindubreuil13-bytes-projects.vercel.app).
 - Phase 02 safeguards: `autoAssignCustomDomains=false` confirmed before merge, on the Ready staged build and after promotion/restoration. Phase 01 stayed live until the separately approved promotion. No other saved configuration or flags were changed.
@@ -572,7 +572,7 @@ Remaining limitations: original owner-browser animation trigger is unknown; real
 
 ## Phase 04.03 production release — 2026-12-05
 
-**DEPLOYED — PENDING OWNER ACCEPTANCE.** The owner authorized this controlled release, including merge and promotion subject to gates. The creative design stayed frozen. Phase 04.04 was not started.
+**ACCEPTED — CLOSED.** The owner authorized this controlled release, including merge and promotion subject to gates. The creative design stayed frozen. Phase 04.04 was not started.
 
 | Item | Result |
 |---|---|
@@ -597,4 +597,4 @@ Independent verification:
 
 Limitations retained: no real Safari/Firefox, physical-device or screen-reader audit; no forms, real bookings, email, gated downloads or database integration tests. Authenticated admin tabs were not reverified in this presentation-only release; release guard preserves all three. Napkin card-viewed analytics code is retained, but event delivery was not inspected or used to create an analytics-specific test. More Resources is empty in production; extra-resource layout evidence comes from Claude's stand-in checks. Large covers (about 2.3 MB and 1.5 MB) remain the documented deferred performance opportunity. Phone guide depth and other accepted presentation characteristics remain in the handover. No backend, database, admin, navigation, acquisition, consent, email or download changes. No production data modifications or unnecessary emails/forms/bookings.
 
-Owner personal desktop/mobile production acceptance remains pending. Do not formally close Phase 04.03 until explicit acceptance. This documentation-only follow-up must not cause another promotion. Preserve rollback, safeguards, all branches and the untracked screenshot folders. Do not begin Phase 04.04.
+**Owner acceptance and formal closure — December 5, 2026.** The owner personally reviewed the live Library on desktop and mobile and explicitly approved both. Phase 04.03 is **ACCEPTED — CLOSED**. This is owner acceptance, distinct from the agent testing limitations retained above. Owner authorized completing/merging documentation-only PR #27 after required checks and synchronizing local main. Production remains `c51d1e0` / `dpl_H5GVkS11aHQTzg2JWb5eLMBSZv2V`; preserve rollback `a6c0c12` / `dpl_FEh873feWxU2gKj81dpaGP469YTK`, `autoAssignCustomDomains=false`, all branches and untracked folders. Retain all testing limitations and deferred cover-performance improvements. No application changes, additional promotion or Phase 04.04 work. End the session.
