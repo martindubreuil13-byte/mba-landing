@@ -8,11 +8,11 @@ An incremental evolution of the existing website, not a rebuild. It aims to impr
 
 | | |
 |---|---|
-| Last accepted release | Phase 04.02, live at `33f6664`. **Production acceptance explicitly confirmed by the owner, 2026-12-04.** |
-| Current release | 04.02-E01, The Monday Experiment, live at `a6c0c12`: **DEPLOYED — PENDING OWNER ACCEPTANCE** |
-| In progress | Independent addition [04.02-E01, The Monday Experiment](#independent-addition-0402-e01-the-monday-experiment): deployed after owner-authorized merge and promotion; final owner desktop/physical-mobile acceptance pending |
+| Last accepted release | 04.02-E01, The Monday Experiment, live at `a6c0c12`; owner personally tested desktop/mobile and accepted on December 5, 2026. **CLOSED — LIVE — OWNER ACCEPTED** |
+| Current release | 04.02-E01, The Monday Experiment, live at `a6c0c12`: **CLOSED — LIVE — OWNER ACCEPTED** |
+| In progress | Independent addition [04.02-E01, The Monday Experiment](#independent-addition-0402-e01-the-monday-experiment): deployed after owner-authorized merge and promotion; owner personally tested desktop and mobile and accepted on 2026-12-05; formally closed |
 | State | Phase 03A formally closed following explicit owner production acceptance, 2026-12-03. Phase 04 Library audit accepted. |
-| Next authorized assignment | Await owner acceptance of 04.02-E01 ([handover](website-architecture-v2/phase-04-02-e01-release-handover.md)); do not close it yet. **Phase 04.03 is not authorized.** |
+| Next authorized assignment | 04.02-E01 formally closed on 2026-12-05; end the session. **Phase 04.03 is not authorized.** |
 
 ## Roadmap
 
@@ -26,7 +26,7 @@ An incremental evolution of the existing website, not a rebuild. It aims to impr
 | 04 | [Library](#phase-04-library): audit | Accepted |
 | 04.01 | Library: resource classification | Live; owner acceptance confirmed; formally closed 2026-12-04 |
 | 04.02 | Library: collection selector | Live at `33f6664`; owner accepted; formally closed 2026-12-04 |
-| 04.02-E01 | Library: independent addition, [The Monday Experiment](#independent-addition-0402-e01-the-monday-experiment) | **DEPLOYED — PENDING OWNER ACCEPTANCE** |
+| 04.02-E01 | Library: independent addition, [The Monday Experiment](#independent-addition-0402-e01-the-monday-experiment) | **CLOSED — LIVE — OWNER ACCEPTED** |
 | 04.03 onwards | Library: visual refinement and later steps | Not authorized |
 | 05 | Academy | Not authorized |
 | 06 | Business Architecture and commercial journey | Not authorized |
@@ -310,7 +310,7 @@ Owner considerations for 04.03, added at the 04.02 approval. Future design consi
 Two different commits; do not confuse them. Recorded after the Phase 04.02 promotion; confirm in Vercel before any later release.
 
 - **Repository baseline:** `main` at `a6c0c1206d75dce108054ea7dbd53334e9011a15`, PR #24. Release documentation is on a separate documentation-only branch.
-- **Live application:** 04.02-E01, `a6c0c1206d75dce108054ea7dbd53334e9011a15`, deployment `dpl_FEh873feWxU2gKj81dpaGP469YTK`, [deployment URL](https://mba-site-6p9ushbue-martindubreuil13-bytes-projects.vercel.app). Ready / Current; **DEPLOYED — PENDING OWNER ACCEPTANCE**.
+- **Live application:** 04.02-E01, `a6c0c1206d75dce108054ea7dbd53334e9011a15`, deployment `dpl_FEh873feWxU2gKj81dpaGP469YTK`, [deployment URL](https://mba-site-6p9ushbue-martindubreuil13-bytes-projects.vercel.app). Ready / Current; **CLOSED — LIVE — OWNER ACCEPTED**.
 - **Rollback:** Phase 04.02, `33f6664d7e307617390e2f8c67bc49b085b3b443` / `dpl_Ge55ovM4dXx1sf2oym9bv5R4nDEy`, [deployment URL](https://mba-site-4brwoxwpc-martindubreuil13-bytes-projects.vercel.app), retained Ready. No schema change; rollback makes `/life` return 404 again.
 - Earlier: Phase 02, merge `671d848cd72ddef2f0322bbd0c4187384f9c8295` ([PR #16](https://github.com/martindubreuil13-byte/mba-landing/pull/16)), deployment `dpl_8f4QrSF2kymCEh1b3aATdDuhr1Ne`, [deployment URL](https://mba-site-jqcx561e0-martindubreuil13-bytes-projects.vercel.app).
 - Phase 02 safeguards: `autoAssignCustomDomains=false` confirmed before merge, on the Ready staged build and after promotion/restoration. Phase 01 stayed live until the separately approved promotion. No other saved configuration or flags were changed.
@@ -518,7 +518,7 @@ Limitations retained: no form submissions, real bookings, email-delivery or gate
 
 ## 04.02-E01 production release — 2026-12-05
 
-**DEPLOYED — PENDING OWNER ACCEPTANCE.** The owner explicitly authorized this controlled release, including merge and promotion subject to verification gates. Creative direction remained frozen. No unrelated application, backend, database or infrastructure changes; no branch deletion or Phase 04.03 work.
+**CLOSED — LIVE — OWNER ACCEPTED.** The owner explicitly authorized this controlled release, including merge and promotion subject to verification gates. Creative direction remained frozen. No unrelated application, backend, database or infrastructure changes; no branch deletion or Phase 04.03 work.
 
 | Item | Result |
 |---|---|
@@ -545,4 +545,4 @@ Verification:
 
 Remaining limitations: original owner-browser animation trigger is unknown; real Safari inspection was unavailable in this computer session (no accessible Safari window), despite prior WebKit regression evidence. Physical-device, Firefox, screen-reader/color-vision validation and authenticated admin-tab checks remain unverified. No form submission, real booking, email or gated-download test. The prior intermittent unrelated scheduling consent test did not block the successful CI runs and was not changed. No production database configuration or data changes apart from the separately authorized existing search analytics entry; ordinary site analytics may record visits.
 
-Owner will personally test desktop and a physical mobile device. Do not formally close 04.02-E01 until explicit acceptance. Documentation-only follow-up must not cause another promotion. Phase 04.03 remains untouched.
+**Owner acceptance and formal closure — December 5, 2026.** The owner confirmed: "The Monday Experiment has been personally tested on desktop and mobile and is approved." Status: **CLOSED — LIVE — OWNER ACCEPTED**. This is explicit owner acceptance, distinct from the agent verification limitations retained above. The owner authorized updating these three release documents, merging documentation-only PR #25 after required checks, and synchronizing local main. Preserve live `a6c0c12`, rollback `33f6664`, `autoAssignCustomDomains=false` and every branch. No application changes, additional production promotion or Phase 04.03 implementation. End the session.

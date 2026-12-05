@@ -4,7 +4,7 @@ A permanent free interactive tool at `/life`, listed in the Library.
 
 **Release:** Phase 04 (Library), independent addition **04.02-E01**, between Phase 04.02 and Phase 04.03. It does not start or authorize Phase 04.03.
 
-**State (2026-12-05): DEPLOYED — PENDING OWNER ACCEPTANCE.** Owner-authorized PR #24 merged at `a6c0c1206d75dce108054ea7dbd53334e9011a15`. Verified production deployment `dpl_FEh873feWxU2gKj81dpaGP469YTK` is Ready / Current at <https://modernbusinessarchitect.com/life>. Rollback `33f6664` / `dpl_Ge55ovM4dXx1sf2oym9bv5R4nDEy` retained Ready; `autoAssignCustomDomains=false` restored and confirmed. See the [release record](website-architecture-v2.md#0402-e01-production-release--2026-12-05) for independent rendered-pixel, real-data Library, discovery and live regression evidence and remaining limitations. Owner desktop/physical-mobile acceptance is pending; do not close this addition or start Phase 04.03.
+**State (2026-12-05): CLOSED — LIVE — OWNER ACCEPTED.** Owner-authorized PR #24 merged at `a6c0c1206d75dce108054ea7dbd53334e9011a15`. Verified production deployment `dpl_FEh873feWxU2gKj81dpaGP469YTK` is Ready / Current at <https://modernbusinessarchitect.com/life>. Rollback `33f6664` / `dpl_Ge55ovM4dXx1sf2oym9bv5R4nDEy` retained Ready; `autoAssignCustomDomains=false` restored and confirmed. See the [release record](website-architecture-v2.md#0402-e01-production-release--2026-12-05) for independent rendered-pixel, real-data Library, discovery and live regression evidence and remaining limitations. Owner personally tested desktop and mobile and explicitly accepted on December 5, 2026. 04.02-E01 is formally closed. Preserve the documented agent testing limitations; do not start Phase 04.03.
 
 ## Purpose
 
