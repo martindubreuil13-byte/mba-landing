@@ -8,11 +8,11 @@ An incremental evolution of the existing website, not a rebuild. It aims to impr
 
 | | |
 |---|---|
-| Last accepted release | Phase 04.02, live at `33f6664`. **Production acceptance explicitly confirmed by the owner, 2026-12-04.** |
-| Current release | Phase 04.02, collection selector, live at `33f6664`; owner accepted; formally closed 2026-12-04. Nothing newer is live |
-| In progress | Independent addition [04.02-E01, The Monday Experiment](#independent-addition-0402-e01-the-monday-experiment): on `feat/monday-experiment`, validated and pushed for Codex; not merged or deployed |
+| Last accepted release | 04.02-E01, The Monday Experiment, live at `a6c0c12`; owner personally tested desktop/mobile and accepted on December 5, 2026. **CLOSED — LIVE — OWNER ACCEPTED** |
+| Current release | 04.02-E01, The Monday Experiment, live at `a6c0c12`: **CLOSED — LIVE — OWNER ACCEPTED** |
+| In progress | Independent addition [04.02-E01, The Monday Experiment](#independent-addition-0402-e01-the-monday-experiment): deployed after owner-authorized merge and promotion; owner personally tested desktop and mobile and accepted on 2026-12-05; formally closed |
 | State | Phase 03A formally closed following explicit owner production acceptance, 2026-12-03. Phase 04 Library audit accepted. |
-| Next authorized assignment | Codex: production release of 04.02-E01 ([handover](website-architecture-v2/phase-04-02-e01-release-handover.md)); merge and promotion each need the owner's approval. **Phase 04.03 is not authorized.** |
+| Next authorized assignment | 04.02-E01 formally closed on 2026-12-05; end the session. **Phase 04.03 is not authorized.** |
 
 ## Roadmap
 
@@ -26,7 +26,7 @@ An incremental evolution of the existing website, not a rebuild. It aims to impr
 | 04 | [Library](#phase-04-library): audit | Accepted |
 | 04.01 | Library: resource classification | Live; owner acceptance confirmed; formally closed 2026-12-04 |
 | 04.02 | Library: collection selector | Live at `33f6664`; owner accepted; formally closed 2026-12-04 |
-| 04.02-E01 | Library: independent addition, [The Monday Experiment](#independent-addition-0402-e01-the-monday-experiment) | Design approved; pushed for release; not live |
+| 04.02-E01 | Library: independent addition, [The Monday Experiment](#independent-addition-0402-e01-the-monday-experiment) | **CLOSED — LIVE — OWNER ACCEPTED** |
 | 04.03 onwards | Library: visual refinement and later steps | Not authorized |
 | 05 | Academy | Not authorized |
 | 06 | Business Architecture and commercial journey | Not authorized |
@@ -309,9 +309,9 @@ Owner considerations for 04.03, added at the 04.02 approval. Future design consi
 
 Two different commits; do not confuse them. Recorded after the Phase 04.02 promotion; confirm in Vercel before any later release.
 
-- **Repository baseline:** `main` at `33f6664d7e307617390e2f8c67bc49b085b3b443` (PR #22); documentation-only closure branch based on this commit.
-- **Live application commit:** Phase 04.02, `33f6664d7e307617390e2f8c67bc49b085b3b443` ([PR #22](https://github.com/martindubreuil13-byte/mba-landing/pull/22)), deployment `dpl_Ge55ovM4dXx1sf2oym9bv5R4nDEy`, [deployment URL](https://mba-site-4brwoxwpc-martindubreuil13-bytes-projects.vercel.app). Ready / Current; owner accepted; formally closed 2026-12-04.
-- **Rollback:** Phase 04.01, `80c11b2565b33cb6f6aca3db9657ebed8a32a0ef` / `dpl_49uHej2rLn8Yemn4h238rap33cuS`, [deployment URL](https://mba-site-kzf3pt7vo-martindubreuil13-bytes-projects.vercel.app), confirmed Ready and retained. No schema change.
+- **Repository baseline:** `main` at `a6c0c1206d75dce108054ea7dbd53334e9011a15`, PR #24. Release documentation is on a separate documentation-only branch.
+- **Live application:** 04.02-E01, `a6c0c1206d75dce108054ea7dbd53334e9011a15`, deployment `dpl_FEh873feWxU2gKj81dpaGP469YTK`, [deployment URL](https://mba-site-6p9ushbue-martindubreuil13-bytes-projects.vercel.app). Ready / Current; **CLOSED — LIVE — OWNER ACCEPTED**.
+- **Rollback:** Phase 04.02, `33f6664d7e307617390e2f8c67bc49b085b3b443` / `dpl_Ge55ovM4dXx1sf2oym9bv5R4nDEy`, [deployment URL](https://mba-site-4brwoxwpc-martindubreuil13-bytes-projects.vercel.app), retained Ready. No schema change; rollback makes `/life` return 404 again.
 - Earlier: Phase 02, merge `671d848cd72ddef2f0322bbd0c4187384f9c8295` ([PR #16](https://github.com/martindubreuil13-byte/mba-landing/pull/16)), deployment `dpl_8f4QrSF2kymCEh1b3aATdDuhr1Ne`, [deployment URL](https://mba-site-jqcx561e0-martindubreuil13-bytes-projects.vercel.app).
 - Phase 02 safeguards: `autoAssignCustomDomains=false` confirmed before merge, on the Ready staged build and after promotion/restoration. Phase 01 stayed live until the separately approved promotion. No other saved configuration or flags were changed.
 
@@ -514,3 +514,35 @@ After promotion, live counts and every filter were rechecked: 2 / 5 / 1 / 8, wit
 Limitations retained: no form submissions, real bookings, email-delivery or gated-download tests; no physical-device or screen-reader audit. More Resources is empty and relies on existing automated coverage. Selection resets to All after reload/back; existing detail prefetch may read the database. Approved serif and spacing remain unchanged. Existing Library audit backlog and operational limitations remain unchanged. No backend, database, admin, environment, infrastructure or acquisition changes.
 
 **Owner acceptance and formal closure — 2026-12-04.** The owner explicitly stated: "Phase 04.02 production release accepted." Phase 04.02 is formally closed. The owner authorized recording acceptance, merging documentation-only PR #23 after required checks, and synchronizing local main. Preserve production `33f6664` / `dpl_Ge55ovM4dXx1sf2oym9bv5R4nDEy`, rollback `80c11b2` / `dpl_49uHej2rLn8Yemn4h238rap33cuS`, all branches and `autoAssignCustomDomains=false`. Outstanding limitations above remain recorded. No further production promotion, application changes or Phase 04.03 work. End the development session.
+
+
+## 04.02-E01 production release — 2026-12-05
+
+**CLOSED — LIVE — OWNER ACCEPTED.** The owner explicitly authorized this controlled release, including merge and promotion subject to verification gates. Creative direction remained frozen. No unrelated application, backend, database or infrastructure changes; no branch deletion or Phase 04.03 work.
+
+| Item | Result |
+|---|---|
+| Candidate | `feat/monday-experiment`, approved head `237a772777b8a04d88d1bfd617320837f48c482b`; application `137ca61c876bf0dd2bda315fbd99992909fc8db1` |
+| Prior repository / production | `48dbbfb` (PR #23 closed Phase 04.02) / `33f6664`; independently confirmed |
+| PR / merge | [PR #24](https://github.com/martindubreuil13-byte/mba-landing/pull/24), `a6c0c1206d75dce108054ea7dbd53334e9011a15` |
+| Production | `dpl_FEh873feWxU2gKj81dpaGP469YTK`, [deployment](https://mba-site-6p9ushbue-martindubreuil13-bytes-projects.vercel.app), `mba-site` / `martindubreuil13-bytes-projects` |
+| Live | <https://modernbusinessarchitect.com/life>, confirmed Ready / Current and exact merge commit |
+| Rollback | `33f6664d7e307617390e2f8c67bc49b085b3b443` / `dpl_Ge55ovM4dXx1sf2oym9bv5R4nDEy`, [retained Ready deployment](https://mba-site-4brwoxwpc-martindubreuil13-bytes-projects.vercel.app) |
+| Safeguard | `autoAssignCustomDomains=false` before merge, after merge/staging, and explicitly restored and visually confirmed off after promotion |
+| CI | Head push [47510286783](https://github.com/martindubreuil13-byte/mba-landing/actions/runs/47510286783), PR [47510872993](https://github.com/martindubreuil13-byte/mba-landing/actions/runs/47510872993), merged commit [47511201889](https://github.com/martindubreuil13-byte/mba-landing/actions/runs/47511201889): all passed; both candidate Vercel checks passed |
+
+Verification:
+
+- Reused Claude's clean full validation: 1,688 tests passed, 110 skipped, clean types, lint 0 errors / 37 warnings, successful build. Independently reran 13 focused model/page tests and release guard (224 protected routes, three admin tabs): passed. Diff from application commit to approved tip is documentation only; application tree after merge matches the approved application commit.
+- Reviewed the true-map-first paint and timer completion safeguards plus Claude's documented Chrome/WebKit withheld/stalled-frame regression results. Those browser scenarios are documented evidence; no committed animation-stall browser harness was found in the candidate. Independent hosted preview and live screenshot sampling counted actual square colors, not just labels/calculation.
+- Default: total 2,452; red 1,774; yellow 542; green 136; remaining 678. Repeated 0/2/5/8/10 scores and reversals passed: yellow 678/542/339/136/0 and green 0/136/339/542/678, red unchanged. Final visible revelation numbers matched yellow pixels in every sampled settled state. Preview and live screenshot pixel results passed. Count-up is intentionally animated when first entering view.
+- Reset, legend highlighting/toggle and keyboard control, ages 10/100 with ordered-age adjustment and zero-Monday state passed. Desktop 1440px and mobile 390px checks passed; mobile dock and repeated endpoint controls worked; no horizontal overflow or observed experiment console errors. Temporary viewport overrides reset.
+- Staged production build used real published resource data: All 9, Interactive Tools 3, Guides 5, Worksheets & Templates 1; all filters and return to All passed. The original eight cards' text, cover URLs and destinations exactly matched the recorded previous production catalogue; Monday is the third tool linking to `/life`. Live filters/counts reconfirmed. Existing footer and Pick My Brain remain present on `/resources`.
+- Staged invitation navigated to `/lets-talk`; public `/book/complementary-session` loaded actual available dates/times. No forms or bookings submitted. Live destination and booking route returned HTTP 200.
+- Twenty-two live read-only smoke requests passed HTTP 200 without server-error content: experiment, Library, home, Knowledge, Publications, Work, Business Re-Architecture, Privacy, Let's Talk, booking, all eight existing resource URLs, sitemap, llms.txt, robots and share image. `/life` canonical is `https://modernbusinessarchitect.com/life`, `index, follow`; Open Graph image and Twitter large-image metadata correct. Sitemap and llms.txt contain `/life`; share image loads.
+- Owner separately approved one labelled live search, `Release QA — I dread Monday mornings`. Pick My Brain returned The Monday Experiment (`/life`) as its only result. This creates the existing search analytics record, not a question submission or email. No additional search/click logging tests or IndexNow submission.
+- Admin sign-in page is accessible and protected; authenticated tabs were not inspected. Sampled ten-minute deployment error/fatal logs returned no records. Rollback remains Ready.
+
+Remaining limitations: original owner-browser animation trigger is unknown; real Safari inspection was unavailable in this computer session (no accessible Safari window), despite prior WebKit regression evidence. Physical-device, Firefox, screen-reader/color-vision validation and authenticated admin-tab checks remain unverified. No form submission, real booking, email or gated-download test. The prior intermittent unrelated scheduling consent test did not block the successful CI runs and was not changed. No production database configuration or data changes apart from the separately authorized existing search analytics entry; ordinary site analytics may record visits.
+
+**Owner acceptance and formal closure — December 5, 2026.** The owner confirmed: "The Monday Experiment has been personally tested on desktop and mobile and is approved." Status: **CLOSED — LIVE — OWNER ACCEPTED**. This is explicit owner acceptance, distinct from the agent verification limitations retained above. The owner authorized updating these three release documents, merging documentation-only PR #25 after required checks, and synchronizing local main. Preserve live `a6c0c12`, rollback `33f6664`, `autoAssignCustomDomains=false` and every branch. No application changes, additional production promotion or Phase 04.03 implementation. End the session.
