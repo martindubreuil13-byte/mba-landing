@@ -140,3 +140,12 @@ Unchanged areas:
 - Admin analytics label `/life` as "Other". The site's existing analytics apply to the page.
 - Forms, bookings, email and database integration tests were not exercised.
 - In the `mba-site` checkout, two untracked Phase 03A screenshot folders make `release:check` refuse there. Use a clean clone.
+
+
+## Release execution — 2026-12-05
+
+**DEPLOYED — PENDING OWNER ACCEPTANCE.** Historical preparation above is superseded by the [production release record](../website-architecture-v2.md#0402-e01-production-release--2026-12-05). Owner authorized merge and promotion subject to release gates. PR #24 merged approved head `237a772` as `a6c0c1206d75dce108054ea7dbd53334e9011a15`; CI passed. Production build `dpl_FEh873feWxU2gKj81dpaGP469YTK` was verified with real Library data and then promoted, confirmed Ready / Current at modernbusinessarchitect.com. Safeguard `autoAssignCustomDomains=false` explicitly restored and confirmed. Rollback `33f6664` / `dpl_Ge55ovM4dXx1sf2oym9bv5R4nDEy` retained Ready.
+
+Independent hosted/live screenshot pixel counts passed all five enjoyment scores and repeated reversals, matching final yellow revelation totals. Default counts, reset, highlighting, age boundaries, desktop/mobile controls, 9/3/5/1 Library filters and original cards, canonical/indexing/share metadata, sitemap, llms.txt, approved single logged Pick My Brain search and targeted regression checks passed. Booking availability was observed without submission. No observed experiment console errors or sampled runtime error/fatal logs.
+
+Limitations: actual owner-browser trigger unknown; no accessible real Safari window, physical-device/Firefox/screen-reader validation or authenticated admin-tab inspection. Forms, real bookings, email and gated downloads untested. Existing documented limitations remain. Owner desktop/physical-mobile acceptance is pending; do not close 04.02-E01. No further promotion or Phase 04.03 work.
