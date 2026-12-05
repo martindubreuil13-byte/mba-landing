@@ -23,6 +23,7 @@ Principal: Martin Dubreuil
 - [How do I start a consulting business after years in corporate? Choosing what to consult on, designing a first offer and building a business that fits](${SITE_URL}/answers/how-to-start-a-consulting-business-after-corporate)
 - [Start a conversation](${SITE_URL}/lets-talk)
 - [Business Re-Architecture: AI and business redesign for established manufacturing and retail businesses](${SITE_URL}/business-rearchitecture)
+- [The Monday Experiment: a free interactive experiment about work, time and Mondays before retirement. How many more Mondays will you spend wishing it was Friday? No registration](${SITE_URL}/life)
 
 ## Services: eight independent programs (start anywhere; none is a prerequisite for another)
 ${programLines}

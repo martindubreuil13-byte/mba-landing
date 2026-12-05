@@ -12,13 +12,14 @@ vi.mock("@/app/lib/resources/storage", () => ({ getResourceCoverUrl: (r: { slug:
 vi.mock("@/app/components/Navigation", () => ({ default: () => null }));
 
 const row = (slug: string, resource_type: string) => ({ slug, resource_type, title: `Title ${slug}`, short_description: `About ${slug}`, audience: null });
-const TOOLS = ["business-idea-reality-check", "napkin-principle"];
+const TOOLS = ["business-idea-reality-check", "napkin-principle", "/life"];
 
 const render = async (rows: ReturnType<typeof row>[]) => {
   published.rows = rows;
   const html = renderToStaticMarkup(await ResourcesPage());
   const collections = [...html.matchAll(/<section aria-labelledby="[^"]*-heading"[^>]*><h2[^>]*>([^<]*)<\/h2>([\s\S]*?)<\/section>/g)];
-  const linksIn = (markup: string) => [...markup.matchAll(/href="\/resources\/([^"]+)"/g)].map((m) => m[1]);
+  // A tool is known by its slug under /resources, or by its own address.
+  const linksIn = (markup: string) => [...markup.matchAll(/href="(?:\/resources\/([^"]+)|(\/life))"/g)].map((m) => m[1] ?? m[2]);
   return { html, headings: collections.map((c) => c[1]), grouped: Object.fromEntries(collections.map((c) => [c[1], linksIn(c[2])])), links: linksIn(html) };
 };
 
@@ -37,7 +38,16 @@ describe("/resources", () => {
     const page = await render([row("newest-guide", "Guide"), row("sheet", "Worksheet"), row("field", "Field Guide"), row("older-guide", "Guide"), row("template", "Template"), row("list", "Checklist")]);
     expect(page.headings).toEqual(["Interactive Tools", "Guides", "Worksheets &amp; Templates"]);
     expect(page.grouped).toEqual({ Guides: ["newest-guide", "field", "older-guide"], "Interactive Tools": TOOLS, "Worksheets &amp; Templates": ["sheet", "template", "list"] });
-    expect(page.links).toHaveLength(8);
+    expect(page.links).toHaveLength(9);
+  });
+
+  it("offers The Monday Experiment as a free tool that needs no registration, counted from what is published", async () => {
+    const page = await render([...["a", "b", "c", "d", "e"].map((slug) => row(slug, "Guide")), row("sheet", "Worksheet")]);
+    expect(selectorOf(page.html).map((o) => o.label)).toEqual(["All (9)", "Interactive Tools (3)", "Guides (5)", "Worksheets & Templates (1)"]);
+    const card = /<a[^>]*href="\/life"[\s\S]*?<\/a>/.exec(page.html)![0].replace(/<!-- -->|<[^>]+>/g, "");
+    for (const text of ["The Monday Experiment", "How many more Mondays will you spend wishing it was Friday?", "An interactive experiment about time, work and the life you still have the opportunity to create.", "Free · No registration required", "Try the experiment"]) {
+      expect(card).toContain(text);
+    }
   });
 
   it("keeps a resource of any other type visible, including a downloadable Tool", async () => {
@@ -65,10 +75,10 @@ const selectorOf = (html: string) =>
 describe("collection selector", () => {
   it("counts what is published, in page order, and omits empty collections", async () => {
     const page = await render([row("a", "Guide"), row("b", "Field Guide"), row("c", "Template")]);
-    expect(selectorOf(page.html).map((o) => o.label)).toEqual(["All (5)", "Interactive Tools (2)", "Guides (2)", "Worksheets & Templates (1)"]);
+    expect(selectorOf(page.html).map((o) => o.label)).toEqual(["All (6)", "Interactive Tools (3)", "Guides (2)", "Worksheets & Templates (1)"]);
     const more = await render([row("a", "Guide"), row("r", "Report"), row("t", "Tool")]);
-    expect(selectorOf(more.html).map((o) => o.label)).toEqual(["All (5)", "Interactive Tools (2)", "Guides (1)", "More Resources (2)"]);
-    expect(selectorOf((await render([])).html).map((o) => o.label)).toEqual(["All (2)", "Interactive Tools (2)"]);
+    expect(selectorOf(more.html).map((o) => o.label)).toEqual(["All (6)", "Interactive Tools (3)", "Guides (1)", "More Resources (2)"]);
+    expect(selectorOf((await render([])).html).map((o) => o.label)).toEqual(["All (3)", "Interactive Tools (3)"]);
   });
 
   it("works as links to each collection before scripts run, with everything visible", async () => {

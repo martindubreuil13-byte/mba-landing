@@ -4,6 +4,7 @@ import ResourcesIndexList, {
 } from "@/app/components/resources/ResourcesIndexList";
 import FeaturedAssessmentCard from "@/app/components/resources/FeaturedAssessmentCard";
 import FeaturedNapkinCard from "@/app/components/resources/FeaturedNapkinCard";
+import FeaturedMondayCard from "@/app/components/resources/FeaturedMondayCard";
 import LibraryCollections, { type LibraryCollection } from "@/app/components/resources/LibraryCollections";
 import { classifyResources } from "@/app/lib/resources/collections";
 import { listPublishedResources } from "@/app/lib/resources/queries";
@@ -26,7 +27,11 @@ export default async function ResourcesPage() {
   const { guides, worksheets, other } = classifyResources(items);
 
   // Every count comes from what the collection holds, so an empty one drops out of the page and the selector.
-  const tools = [<FeaturedAssessmentCard key="reality-check" />, <FeaturedNapkinCard key="napkin-principle" />];
+  const tools = [
+    <FeaturedAssessmentCard key="reality-check" />,
+    <FeaturedNapkinCard key="napkin-principle" />,
+    <FeaturedMondayCard key="monday-experiment" />,
+  ];
   const downloads = (id: string, title: string, resources: ResourceListItem[]): LibraryCollection => ({
     id,
     title,

@@ -20,6 +20,7 @@ const publicRoutes = [
   "/lets-talk",
   "/business-rearchitecture",
   "/resources",
+  "/life",
   "/privacy",
   "/knowledge",
   "/thinking",

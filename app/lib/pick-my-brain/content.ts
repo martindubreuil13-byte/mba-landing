@@ -538,6 +538,14 @@ export const STATIC_DISCOVERY_RECORDS: DiscoveryRecord[] = [
     intents: ["Is my business idea viable?", "Assess my business idea", "Test my business idea"],
     topics: ["assessment", "quiz", "score", "viability", "evidence", "reality check"],
   },
+  {
+    href: "/life",
+    type: "Free Resource",
+    title: "The Monday Experiment",
+    description: "How many more Mondays will you spend wishing it was Friday? A free interactive experiment about time, work and the life you still have the opportunity to create.",
+    intents: ["How many Mondays do I have left before retirement?", "I dread Monday mornings", "Why do I keep wishing it was Friday?"],
+    topics: ["Mondays", "Monday experiment", "interactive tool", "working life", "time"],
+  },
 
   // WORK WITH ME / ABOUT
   {
