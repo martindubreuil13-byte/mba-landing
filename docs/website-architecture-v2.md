@@ -10,9 +10,9 @@ An incremental evolution of the existing website, not a rebuild. It aims to impr
 |---|---|
 | Last accepted release | 04.02-E01, The Monday Experiment, live at `a6c0c12`; owner personally tested desktop/mobile and accepted on December 5, 2026. **CLOSED — LIVE — OWNER ACCEPTED** |
 | Current release | 04.02-E01, The Monday Experiment, live at `a6c0c12`: **CLOSED — LIVE — OWNER ACCEPTED** |
-| In progress | Independent addition [04.02-E01, The Monday Experiment](#independent-addition-0402-e01-the-monday-experiment): deployed after owner-authorized merge and promotion; owner personally tested desktop and mobile and accepted on 2026-12-05; formally closed |
+| In progress | [Phase 04.03, Library resource presentation](#phase-0403-library-resource-presentation): **visual design approved by the owner on 2026-12-05**; release candidate on `feat/library-resource-presentation` for Codex. Not merged or deployed |
 | State | Phase 03A formally closed following explicit owner production acceptance, 2026-12-03. Phase 04 Library audit accepted. |
-| Next authorized assignment | 04.02-E01 formally closed on 2026-12-05; end the session. **Phase 04.03 is not authorized.** |
+| Next authorized assignment | Phase 04.03 release preparation: commit, push, checks and [handover to Codex](website-architecture-v2/phase-04-03-release-handover.md). Merge and production deployment need further authorization. **Phase 04.04 is not authorized.** |
 
 ## Roadmap
 
@@ -27,7 +27,8 @@ An incremental evolution of the existing website, not a rebuild. It aims to impr
 | 04.01 | Library: resource classification | Live; owner acceptance confirmed; formally closed 2026-12-04 |
 | 04.02 | Library: collection selector | Live at `33f6664`; owner accepted; formally closed 2026-12-04 |
 | 04.02-E01 | Library: independent addition, [The Monday Experiment](#independent-addition-0402-e01-the-monday-experiment) | **CLOSED — LIVE — OWNER ACCEPTED** |
-| 04.03 onwards | Library: visual refinement and later steps | Not authorized |
+| 04.03 | Library: [resource presentation](#phase-0403-library-resource-presentation) | Visual design approved; release candidate, not live |
+| 04.04 onwards | Library: discoverability and later steps | Not authorized |
 | 05 | Academy | Not authorized |
 | 06 | Business Architecture and commercial journey | Not authorized |
 | 07 | Visual harmonization and homepage alignment | Not authorized |
@@ -294,16 +295,35 @@ Branch `feat/monday-experiment`, from `48dbbfb`. A standalone interactive tool a
 
 Record: [monday-experiment.md](monday-experiment.md). Release handover: [phase-04-02-e01-release-handover.md](website-architecture-v2/phase-04-02-e01-release-handover.md).
 
-### Direction for Phase 04.03 (recorded only, not authorized)
+### Phase 04.03: Library resource presentation
 
-A boutique publishing house: distinctive interactive tool cards, a visual bookshelf for guides, practical document presentations for worksheets. The Library must keep its visual character and not become a text-only directory.
+Authorized by the owner on 2026-12-05. Branch `feat/library-resource-presentation`, from `cfaa920`. Frontend presentation of `/resources` only. Not merged or deployed.
 
-Owner considerations for 04.03, added at the 04.02 approval. Future design considerations, **not authorization to implement them**:
+**Owner visual acceptance — 2026-12-05.** After reviewing the local implementation, the owner approved the visual design: no further creative changes are required. The owner authorized release preparation (commit, push, release checks and a handover for Codex), not merge, production deployment or Phase 04.04. This is acceptance of the design as reviewed locally, not of a production release.
 
-- Reduce excessive introductory whitespace.
-- Make actual resources visible earlier in the customer journey.
-- Preserve and elevate existing cover artwork.
-- Develop a more elegant, compact visual catalogue.
+Brief: a boutique publishing house rather than a resource directory, in ivory, oxblood and ink, with The Monday Experiment as the quality reference. It takes up the considerations recorded at the 04.02 approval: less introductory whitespace, resources visible earlier, existing cover artwork elevated, a more elegant and compact catalogue.
+
+#### Design
+
+- Ivory page, centred to the footer's measure. Compact serif masthead with the same three texts.
+- Selector: same behaviour, labels and counts; framed by two rules.
+- Interactive tools: three landscape cards in the same order. Reality Check on ink with thirteen measures; Napkin Principle on oxblood with a drawn napkin of the survival-number calculation; The Monday Experiment on its ivory with a small Monday map. The drawings are decorative and hidden from screen readers.
+- Guides: a bookshelf, three across on wide screens, two on tablets, cover beside title on phones. Every cover is shown whole, at one height, on a shelf line. Previously covers were cropped to one ratio.
+- Worksheets and templates: documents on a drafting grid. One takes the full width; several pair up.
+- Other types use the bookshelf. New publications appear automatically.
+
+Unchanged: queries, classification, ordering, destinations, descriptions, resource detail pages and their forms, analytics events, navigation, footer, `/life`, dependencies.
+
+#### Verification (local, 2026-12-05, before commit; repeated on the approved files after acceptance)
+
+- `npx tsc --noEmit` clean; `npm run lint` 0 errors, 37 warnings, none in Library files; `SCHEDULING_DB_TESTS=0 npm test` 1,688 passed, 110 skipped; production-mode build passed. Checks on the committed code are in the [release handover](website-architecture-v2/phase-04-03-release-handover.md).
+- Chrome and WebKit, read-only stand-in data copied from the public page: widths 320 to 1920 with no sideways scroll, six covers loaded and uncropped, nine destinations in the same order as the live page, everything visible without JavaScript, resource pages return 200, 60 of 60 in each. Filters, keyboard, touch and the Monday card: Chrome 69 of 70, WebKit 66 of 67; the one failure in each is the known local 404 from `/api/qualify/challenge` on `/lets-talk`.
+- Layout also tried with 15 stand-in resources, including a "More Resources" item.
+- Distance from the top to the first resource card: 860px to 525px at 1440 wide, 762px to 485px at 390 wide.
+
+Not tested: real Safari, Firefox, physical devices, screen readers, form submission, email and downloads. Large cover files are served as uploaded, as before: see [outstanding technical issues](#outstanding-technical-issues).
+
+Screenshots in [phase-04-03/](website-architecture-v2/phase-04-03/) ("before" is the public page): [comparison 1440](website-architecture-v2/phase-04-03/comparison-1440.jpg), [comparison 390](website-architecture-v2/phase-04-03/comparison-390.jpg).
 
 ## Production baseline
 
@@ -421,6 +441,8 @@ Recorded, not yet fixed.
 - `app/answers/layout.tsx` emits duplicate `WebPage` structured data on every Answer.
 - Individual Answers use the default social sharing image.
 - Two Vercel projects (`mba-site`, the production one, and `mba-landing`) build every push. Previews require Vercel sign-in and cannot show database-backed pages.
+- Future performance optimization (recorded at Phase 04.03, not to be addressed in it): resource covers are served as uploaded. The largest, Architect Your Consulting Practice, is about 2.3 MB, and The Second Act about 1.5 MB.
+- Local only: `GET /api/qualify/challenge` answers 404 while stored inquiries are switched off, which they are locally, so `/lets-talk` logs a console error there. This is the route's [documented behaviour](../app/api/qualify/challenge/route.ts), not changed by any Library phase.
 
 
 ### Phase 03A approved functional verification — 2026-12-03
