@@ -9,10 +9,10 @@ An incremental evolution of the existing website, not a rebuild. It aims to impr
 | | |
 |---|---|
 | Last accepted release | Phase 04.02, live at `33f6664`. **Production acceptance explicitly confirmed by the owner, 2026-12-04.** |
-| Current release | Phase 04.02, collection selector, live at `33f6664`; owner accepted; formally closed 2026-12-04 |
-| In progress | Phase 04.02, [collection selector](#phase-0402-collection-selector): promoted after separate owner authorization; production verification complete, owner accepted; formally closed 2026-12-04 |
+| Current release | Phase 04.02, collection selector, live at `33f6664`; owner accepted; formally closed 2026-12-04. Nothing newer is live |
+| In progress | Independent addition [04.02-E01, The Monday Experiment](#independent-addition-0402-e01-the-monday-experiment): on `feat/monday-experiment`, validated and pushed for Codex; not merged or deployed |
 | State | Phase 03A formally closed following explicit owner production acceptance, 2026-12-03. Phase 04 Library audit accepted. |
-| Next authorized assignment | Phase 04.02 formally closed; end the session. **Phase 04.03 is not authorized.** |
+| Next authorized assignment | Codex: production release of 04.02-E01 ([handover](website-architecture-v2/phase-04-02-e01-release-handover.md)); merge and promotion each need the owner's approval. **Phase 04.03 is not authorized.** |
 
 ## Roadmap
 
@@ -26,6 +26,7 @@ An incremental evolution of the existing website, not a rebuild. It aims to impr
 | 04 | [Library](#phase-04-library): audit | Accepted |
 | 04.01 | Library: resource classification | Live; owner acceptance confirmed; formally closed 2026-12-04 |
 | 04.02 | Library: collection selector | Live at `33f6664`; owner accepted; formally closed 2026-12-04 |
+| 04.02-E01 | Library: independent addition, [The Monday Experiment](#independent-addition-0402-e01-the-monday-experiment) | Design approved; pushed for release; not live |
 | 04.03 onwards | Library: visual refinement and later steps | Not authorized |
 | 05 | Academy | Not authorized |
 | 06 | Business Architecture and commercial journey | Not authorized |
@@ -281,6 +282,17 @@ Verification (local, 2026-12-04): isolated production-mode preview with a read-o
 Screenshots: [desktop, All](website-architecture-v2/phase-04-02/desktop-1440-all.jpg), [desktop, Guides](website-architecture-v2/phase-04-02/desktop-1440-guides.jpg), [desktop first view](website-architecture-v2/phase-04-02/desktop-1440-first-view.jpg), [keyboard focus](website-architecture-v2/phase-04-02/desktop-1440-keyboard-focus.jpg), [mobile first view](website-architecture-v2/phase-04-02/mobile-390-first-view.jpg), [mobile selector](website-architecture-v2/phase-04-02/mobile-390-selector.jpg), [mobile, Guides](website-architecture-v2/phase-04-02/mobile-390-guides.jpg).
 
 Release candidate: application commit `04780e6`; GitHub `verify` passed ([run 47340615690](https://github.com/martindubreuil13-byte/mba-landing/actions/runs/47340615690)), the release check passed on that commit in a fresh clone, and both Vercel previews built. Merged through PR #22 and promoted with separate owner authorization; owner accepted; formally closed 2026-12-04. Rollback target: the live Phase 04.01 deployment, `80c11b2` / `dpl_49uHej2rLn8Yemn4h238rap33cuS`. Details: [release handover](website-architecture-v2/phase-04-02-release-handover.md).
+
+### Independent addition 04.02-E01: The Monday Experiment
+
+Branch `feat/monday-experiment`, from `48dbbfb`. A standalone interactive tool at `/life`, released on its own between Phase 04.02 and Phase 04.03. It changes no Phase 04 scope and does not authorize Phase 04.03.
+
+- Third card under Interactive Tools on `/resources`. With the published assets: All 9, Interactive Tools 3, Guides 5, Worksheets & Templates 1.
+- Indexable, in the sitemap, `llms.txt`, Pick My Brain and the release guard's protected routes. Not in the main navigation.
+- Calculated in the browser; no database, API, migration, dependency, environment variable or new analytics.
+- A map rendering defect found in owner testing was fixed before release.
+
+Record: [monday-experiment.md](monday-experiment.md). Release handover: [phase-04-02-e01-release-handover.md](website-architecture-v2/phase-04-02-e01-release-handover.md).
 
 ### Direction for Phase 04.03 (recorded only, not authorized)
 
