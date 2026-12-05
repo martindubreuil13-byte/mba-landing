@@ -10,7 +10,6 @@ export type LibraryCollection = {
   id: string;
   title: string;
   count: number;
-  className?: string;
   content: React.ReactNode;
 };
 
@@ -44,9 +43,9 @@ export function CollectionsView({
 
   return (
     <>
-      <div className="w-full border-y border-[#1a1816]/8 px-6 md:px-12 lg:px-16">
-        <nav aria-label="Resource collections" className="max-w-6xl">
-          <ul className="flex flex-wrap gap-x-8 py-2 md:gap-x-12 md:py-3">
+      <div className="w-full px-5 md:px-12 lg:px-16">
+        <nav aria-label="Resource collections" className="mx-auto max-w-6xl border-b border-t border-b-[#1a1816]/15 border-t-[#1a1816]/70">
+          <ul className="flex flex-wrap gap-x-6 py-1 md:gap-x-12 md:py-2">
             {options.map((option) => {
               const isSelected = option.id === current.id;
               return (
@@ -84,10 +83,10 @@ export function CollectionsView({
         {enhanced ? `Showing ${current.title}: ${current.count} ${current.count === 1 ? "resource" : "resources"}` : ""}
       </p>
 
-      <section id={LIBRARY_ID} className="w-full scroll-mt-24 px-6 pb-32 pt-16 md:px-12 md:pb-44 md:pt-24 lg:px-16">
-        <div className="max-w-6xl">
+      <section id={LIBRARY_ID} className="w-full scroll-mt-24 px-5 pb-20 pt-9 md:px-12 md:pb-32 md:pt-14 lg:px-16">
+        <div className="mx-auto max-w-6xl">
           {collections.map((c) => (
-            <ResourceCollection key={c.id} id={c.id} title={c.title} className={c.className} hidden={current.id !== ALL && current.id !== c.id}>
+            <ResourceCollection key={c.id} id={c.id} title={c.title} hidden={current.id !== ALL && current.id !== c.id}>
               {c.content}
             </ResourceCollection>
           ))}

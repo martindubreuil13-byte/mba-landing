@@ -32,16 +32,16 @@ export default async function ResourcesPage() {
     <FeaturedNapkinCard key="napkin-principle" />,
     <FeaturedMondayCard key="monday-experiment" />,
   ];
-  const downloads = (id: string, title: string, resources: ResourceListItem[]): LibraryCollection => ({
+  const downloads = (id: string, title: string, resources: ResourceListItem[], layout?: "sheets"): LibraryCollection => ({
     id,
     title,
     count: resources.length,
-    content: <ResourcesIndexList resources={resources} />,
+    content: <ResourcesIndexList resources={resources} layout={layout} />,
   });
   const collections = [
-    { id: "interactive-tools", title: "Interactive Tools", count: tools.length, className: "pb-8 md:pb-12", content: tools },
+    { id: "interactive-tools", title: "Interactive Tools", count: tools.length, content: <div className="grid gap-5 md:gap-7">{tools}</div> },
     downloads("guides", "Guides", guides),
-    downloads("worksheets-and-templates", "Worksheets & Templates", worksheets),
+    downloads("worksheets-and-templates", "Worksheets & Templates", worksheets, "sheets"),
     downloads("more-resources", "More Resources", other),
   ].filter((collection) => collection.count > 0);
 
@@ -49,19 +49,20 @@ export default async function ResourcesPage() {
     <>
       <Navigation />
       <div className="h-16" />
-      <main data-progressive-reveal className="w-full bg-white text-[#1a1816]">
+      <main data-progressive-reveal className="w-full bg-[#f5f1ed] text-[#1a1816]">
 
         {/* OPENING */}
-        <section className="w-full px-6 md:px-12 lg:px-16 pt-40 pb-16 md:pt-56 md:pb-20">
-          <div className="max-w-6xl">
-            <div className="max-w-3xl">
-              <p className="text-xs tracking-widest uppercase text-[#6b1f1f] font-semibold mb-8">
-                Resources
-              </p>
-              <h1 className="text-5xl md:text-6xl lg:text-7xl font-light leading-tight tracking-tight mb-12">
+        <section className="w-full px-5 pb-8 pt-10 md:px-12 md:pb-12 md:pt-20 lg:px-16">
+          <div className="mx-auto max-w-6xl">
+            <p className="mb-4 flex items-center gap-4 text-xs font-semibold uppercase tracking-widest text-[#6b1f1f] md:mb-6">
+              <span aria-hidden="true" className="h-px w-10 bg-[#6b1f1f]" />
+              Resources
+            </p>
+            <div className="grid gap-4 lg:grid-cols-[auto_minmax(0,1fr)] lg:items-end lg:gap-16">
+              <h1 className="font-serif text-[2.75rem] leading-none tracking-tight md:text-7xl">
                 Free Resources
               </h1>
-              <p className="text-lg md:text-xl leading-relaxed text-[#1a1816]/70">
+              <p className="max-w-md text-base leading-relaxed text-[#1a1816]/70 md:text-xl lg:justify-self-end lg:border-l lg:border-[#1a1816]/20 lg:pl-6">
                 Practical guides, tools and field notes for people building businesses.
               </p>
             </div>
@@ -75,7 +76,6 @@ export default async function ResourcesPage() {
           note={items.length === 0 ? <ResourcesIndexList resources={items} /> : null}
         />
 
-        <div className="h-24 md:h-32" />
       </main>
     </>
   );
