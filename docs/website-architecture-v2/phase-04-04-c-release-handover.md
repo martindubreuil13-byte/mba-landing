@@ -65,3 +65,14 @@ Previews have no database, so none of this was observable by Claude Code. Real-d
 - The portrait placeholder cover (`/api/resources/cover`) keeps its original oxblood label; only the share card changed, as approved.
 - No `workExample` or ISBN for books: none is entered in admin. Four resource descriptions exceed 200 characters and are kept as editorial wording.
 - In the `mba-site` checkout, two untracked Phase 03A folders make `release:check` refuse there. Use a clean clone.
+
+## Release checks (branch tip `8321c8e`, application commits `22f735d` and `e819c7d`)
+
+| Check | Result |
+|---|---|
+| `npm run release:check` on a clean checkout of the pushed tip | passed: 224 protected route files, three admin tabs |
+| GitHub `Release checks` | passed on `6631cf1`, `e819c7d` and `8321c8e` (full test suite, types, lint, build) |
+| Vercel previews of `8321c8e` | `mba-site` and `mba-landing` both success: https://mba-site-caw1mv059-martindubreuil13-bytes-projects.vercel.app ; https://mba-landing-semrmk1ue-martindubreuil13-bytes-projects.vercel.app (sign-in required; no database, so no share images) |
+| Local, before the hero change and label colour | 1,725 tests passed, 110 skipped; `tsc` clean; lint 0 errors; production build passed (route `/resources/[slug]/og` present); redirect 308 on a production-mode server. Not repeated afterwards: the later changes are a label colour and two CSS classes, covered by CI |
+
+Note: `timeout` is not available on this Mac, and cloning from GitHub was slow in this session; the release guard was run on a local clone of the pushed branch with `origin/main` pointed at `dee54c4`.
