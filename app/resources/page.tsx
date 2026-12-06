@@ -1,3 +1,4 @@
+import { Fragment, type ReactNode } from "react";
 import Navigation from "@/app/components/Navigation";
 import ResourcesIndexList, {
   type ResourceListItem,
@@ -5,12 +6,21 @@ import ResourcesIndexList, {
 import FeaturedAssessmentCard from "@/app/components/resources/FeaturedAssessmentCard";
 import FeaturedNapkinCard from "@/app/components/resources/FeaturedNapkinCard";
 import FeaturedMondayCard from "@/app/components/resources/FeaturedMondayCard";
+import LibraryToolCard from "@/app/components/resources/LibraryToolCard";
 import LibraryCollections, { type LibraryCollection } from "@/app/components/resources/LibraryCollections";
+import { LIBRARY_TOOLS } from "@/app/lib/library/tools";
 import { classifyResources } from "@/app/lib/resources/collections";
 import { listPublishedResources } from "@/app/lib/resources/queries";
 import { getResourceCoverUrl } from "@/app/lib/resources/storage";
 
 export const dynamic = "force-dynamic";
+
+/** The tools that have a card of their own, by registry id. A registered tool without one gets the plain card. */
+const TOOL_CARDS: Record<string, ReactNode> = {
+  "reality-check": <FeaturedAssessmentCard />,
+  "napkin-principle": <FeaturedNapkinCard />,
+  "monday-experiment": <FeaturedMondayCard />,
+};
 
 export default async function ResourcesPage() {
   const resources = await listPublishedResources();
@@ -27,11 +37,8 @@ export default async function ResourcesPage() {
   const { guides, worksheets, other } = classifyResources(items);
 
   // Every count comes from what the collection holds, so an empty one drops out of the page and the selector.
-  const tools = [
-    <FeaturedAssessmentCard key="reality-check" />,
-    <FeaturedNapkinCard key="napkin-principle" />,
-    <FeaturedMondayCard key="monday-experiment" />,
-  ];
+  // The Library's order and count come from the tool registry (app/lib/library/tools.ts).
+  const tools = LIBRARY_TOOLS.map((tool) => <Fragment key={tool.id}>{TOOL_CARDS[tool.id] ?? <LibraryToolCard tool={tool} />}</Fragment>);
   const downloads = (id: string, title: string, resources: ResourceListItem[], layout?: "sheets"): LibraryCollection => ({
     id,
     title,

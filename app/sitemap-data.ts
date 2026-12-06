@@ -4,6 +4,7 @@ import { isProductionDeployment } from "@/app/lib/deployment";
 import { PROGRAMS, programPath } from "@/app/lib/service-programs/catalog";
 import { listPublishedResources } from "@/app/lib/resources/queries";
 import { listPublishedForSitemap } from "@/app/lib/publications/queries";
+import { LIBRARY_TOOLS } from "@/app/lib/library/tools";
 
 
 const publicRoutes = [
@@ -20,7 +21,8 @@ const publicRoutes = [
   "/lets-talk",
   "/business-rearchitecture",
   "/resources",
-  "/life",
+  // The interactive tools (Reality Check, Napkin Principle, Monday Experiment) come from the Library tool registry.
+  ...LIBRARY_TOOLS.map((tool) => tool.path),
   "/privacy",
   "/knowledge",
   "/thinking",
@@ -101,5 +103,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     console.error("Sitemap: failed to load publications.", error);
   }
 
-  return entries;
+  // One entry per address, first one wins: a database title can never repeat a fixed route.
+  const seen = new Set<string>();
+  return entries.filter((entry) => !seen.has(entry.url) && seen.add(entry.url));
 }

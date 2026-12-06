@@ -12,8 +12,9 @@ import LifePage from "./page";
 
 /** /life is a public, listed tool: self-contained and silent about what a visitor sets. */
 // The sitemap reads published content from the database; these tests do not.
+vi.mock("server-only", () => ({}));
 vi.mock("@/app/lib/resources/queries", () => ({ listPublishedResources: async () => [] }));
-vi.mock("@/app/lib/publications/queries", () => ({ listPublishedForSitemap: async () => [] }));
+vi.mock("@/app/lib/publications/queries", () => ({ listPublishedForSitemap: async () => [], listPublishedPublications: async () => [] }));
 const APP = path.resolve(__dirname, "..");
 const files = (dir: string): string[] =>
   fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? files(path.join(dir, e.name)) : [path.join(dir, e.name)]));
@@ -91,7 +92,7 @@ describe("/life", () => {
   it("is listed in the sitemap, llms.txt and Pick My Brain, and not in the main navigation", async () => {
     vi.stubEnv("VERCEL_ENV", "production");
     expect((await sitemap()).map((entry) => entry.url)).toContain("https://modernbusinessarchitect.com/life");
-    expect(await llms().text()).toContain("(https://modernbusinessarchitect.com/life)");
+    expect(await (await llms()).text()).toContain("(https://modernbusinessarchitect.com/life)");
     const index = buildIndex(STATIC_DISCOVERY_RECORDS);
     expect(STATIC_DISCOVERY_RECORDS.filter((record) => record.href === "/life")).toHaveLength(1);
     for (const query of ["The Monday Experiment", "How many Mondays do I have left before retirement?", "I dread Monday mornings", "wishing it was Friday"]) {

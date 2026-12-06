@@ -1,37 +1,23 @@
 import "server-only";
-import { listPublishedResources } from "@/app/lib/resources/queries";
-import { STATIC_DISCOVERY_RECORDS, RESOURCE_HINTS, type DiscoveryRecord } from "./content";
+import { publicationDiscoveryRecord, resourceDiscoveryRecord } from "@/app/lib/library/discovery";
+import { getLibraryCatalogue } from "@/app/lib/library/catalogue";
+import { STATIC_DISCOVERY_RECORDS, RESOURCE_HINTS } from "./content";
 import { buildIndex, type SearchIndex } from "./search";
 
-// Free Resources are DB-driven, so the index is rebuilt periodically rather
-// than once per deploy: a resource published in Admin becomes searchable
-// within a few minutes without a redeploy.
-const CACHE_TTL_MS = 5 * 60 * 1000;
-let cached: { index: SearchIndex; builtAt: number } | null = null;
-
-async function loadResourceRecords(): Promise<DiscoveryRecord[]> {
-  try {
-    const resources = await listPublishedResources();
-    return resources.map((r) => ({
-      href: `/resources/${r.slug}`,
-      type: "Free Resource",
-      title: r.title,
-      description: r.short_description,
-      intents: RESOURCE_HINTS[r.slug]?.intents ?? [],
-      topics: [r.resource_type, r.audience ?? "", ...(RESOURCE_HINTS[r.slug]?.topics ?? [])].filter(Boolean),
-      body: r.long_description ?? undefined,
-    }));
-  } catch (error) {
-    // Fail soft, like the sitemap: search still works over static content.
-    console.error("Pick My Brain: failed to load resources for the index.", error);
-    return [];
-  }
-}
+// Free Resources and Books are DB-driven, so the index follows the shared Library catalogue (refreshed every few
+// minutes, see app/lib/library/catalogue.ts) rather than being fixed at deploy: a title published in Admin becomes
+// searchable within minutes without a redeploy. The index is rebuilt only when the catalogue was read again.
+let cached: { index: SearchIndex; stamp: string } | null = null;
 
 export async function getSearchIndex(): Promise<SearchIndex> {
-  if (cached && Date.now() - cached.builtAt < CACHE_TTL_MS) return cached.index;
-  const resourceRecords = await loadResourceRecords();
-  const index = buildIndex([...STATIC_DISCOVERY_RECORDS, ...resourceRecords]);
-  cached = { index, builtAt: Date.now() };
+  // Never throws: a source that cannot be read leaves its last good copy (or nothing) and search still works over static content.
+  const catalogue = await getLibraryCatalogue();
+  if (cached && cached.stamp === catalogue.stamp) return cached.index;
+  const index = buildIndex([
+    ...STATIC_DISCOVERY_RECORDS,
+    ...catalogue.resources.map((r) => resourceDiscoveryRecord(r, RESOURCE_HINTS)),
+    ...catalogue.publications.map(publicationDiscoveryRecord),
+  ]);
+  cached = { index, stamp: catalogue.stamp };
   return index;
 }
