@@ -6,13 +6,15 @@ An incremental evolution of the existing website, not a rebuild. It aims to impr
 
 ## Status
 
+**Phase 04.04 (2026-12-06):** Step A, the [discoverability audit](#phase-0404-library-discoverability), is delivered. Step B, discovery architecture, is owner-approved for release preparation and is on `feat/library-discovery-architecture`; it is not merged or deployed. Phase 04.03 is closed and its record is on `main` (PR #27).
+
 | | |
 |---|---|
 | Last accepted release | Phase 04.03, Library resource presentation, live at `c51d1e0`; owner personally reviewed and approved desktop/mobile on December 5, 2026. **ACCEPTED — CLOSED** |
 | Current release | Phase 04.03, Library resource presentation, live at `c51d1e0`: **ACCEPTED — CLOSED** |
-| In progress | [Phase 04.03, Library resource presentation](#phase-0403-library-resource-presentation): **ACCEPTED — CLOSED**; owner personally reviewed and approved the live Library on desktop and mobile on December 5, 2026 |
+| In progress | [Phase 04.04-B, Library discovery architecture](#phase-0404-library-discoverability): owner-approved 2026-12-06 for release preparation; committed and pushed on its branch, release handover for Codex written. **Not merged or deployed** |
 | State | Phase 03A formally closed following explicit owner production acceptance, 2026-12-03. Phase 04 Library audit accepted. |
-| Next authorized assignment | Phase 04.03 formally closed; end the session. See [release record](#phase-0403-production-release--2026-12-05). **Phase 04.04 is not authorized.** |
+| Next authorized assignment | Phase 04.04-B: Codex release decision using the [handover](website-architecture-v2/phase-04-04-b-release-handover.md). Merge and deployment need the owner's explicit approval. **Phase 04.04-C and 04.05 are not authorized.** |
 
 ## Roadmap
 
@@ -28,7 +30,8 @@ An incremental evolution of the existing website, not a rebuild. It aims to impr
 | 04.02 | Library: collection selector | Live at `33f6664`; owner accepted; formally closed 2026-12-04 |
 | 04.02-E01 | Library: independent addition, [The Monday Experiment](#independent-addition-0402-e01-the-monday-experiment) | **CLOSED — LIVE — OWNER ACCEPTED** |
 | 04.03 | Library: [resource presentation](#phase-0403-library-resource-presentation) | **ACCEPTED — CLOSED** |
-| 04.04 onwards | Library: discoverability and later steps | Not authorized |
+| 04.04 | Library: [discoverability](#phase-0404-library-discoverability). A, audit delivered; B discovery architecture owner-approved, in release preparation; C social images, structured data and titles not authorized | In progress |
+| 04.05 onwards | Library: later steps, including Pick My Brain centralization | Not authorized |
 | 05 | Academy | Not authorized |
 | 06 | Business Architecture and commercial journey | Not authorized |
 | 07 | Visual harmonization and homepage alignment | Not authorized |
@@ -324,6 +327,62 @@ Unchanged: queries, classification, ordering, destinations, descriptions, resour
 Not tested: real Safari, Firefox, physical devices, screen readers, form submission, email and downloads. Large cover files are served as uploaded, as before: see [outstanding technical issues](#outstanding-technical-issues).
 
 Screenshots in [phase-04-03/](website-architecture-v2/phase-04-03/) ("before" is the public page): [comparison 1440](website-architecture-v2/phase-04-03/comparison-1440.jpg), [comparison 390](website-architecture-v2/phase-04-03/comparison-390.jpg).
+
+### Phase 04.04: Library discoverability
+
+**Step A, targeted audit: delivered 2026-12-05.** Audit only. Report: [phase-04-04-discoverability-audit.md](website-architecture-v2/phase-04-04-discoverability-audit.md). Main findings: the Napkin Principle missing from the sitemap, `llms.txt` and Pick My Brain, the Reality Check missing from the sitemap and `llms.txt`, books absent from Pick My Brain, `llms.txt` listing only `/life`, generic resource share images, and wrong or duplicated structured data under `/resources`.
+
+**Step B, discovery architecture: built on `feat/library-discovery-architecture` (from `main` `3ad1894`) on 2026-12-06. Owner approval for release preparation, 2026-12-06.** Not merged or deployed. Objective: publish once, discover everywhere.
+
+**Owner approval — 2026-12-06.** The owner approved the centralized tool registry, shared catalogue, automatic book discovery, dynamic `llms.txt`, sitemap integration, five-minute freshness interval and fallback tool card, and approved the Napkin Principle search questions (below). The owner asked for the access-control and outage behaviour to be confirmed and documented, kept the "Book" label and "Read →" action, and kept the `/work` duplicate untouched. Authorized: commit, push, release guard, CI and preview checks, and a handover for Codex. **Not authorized:** merge, deployment, Phase 04.04-C, Phase 04.05.
+
+#### Architecture
+
+- **Tools:** [tools.ts](../app/lib/library/tools.ts) is the one registry of the interactive tools: address, title, one-sentence description, search questions and topics. The Library page takes its order and count from it, and the sitemap, Pick My Brain and `llms.txt` read it. A tool added to the registry appears in all four; a tool with its own look also gets a card in `app/resources/page.tsx`, otherwise a plain card is used. Tool pages and cards are untouched.
+- **Resources and books:** [catalogue.ts](../app/lib/library/catalogue.ts) reads the published resources and books once (the existing public reads) and serves Pick My Brain and `llms.txt` from the same copy. [discovery.ts](../app/lib/library/discovery.ts) holds the pure functions that turn that data into search records and the `llms.txt` section. No new table, query, service or dependency.
+- **Pick My Brain:** books are indexed automatically (type "Book": title with subtitle, introduction as summary, themes as topics, description and readership as supporting text; results go to the canonical `/publications/…` page). The Napkin Principle has a record. The interface and search logging are unchanged.
+- **Sitemap:** tool addresses come from the registry; duplicates are removed. Resources and books remain automatic and uncached.
+- **`llms.txt`:** the existing text is kept; a Library section is generated, headed Interactive tools, Guides, Worksheets and templates, More resources and Books (empty headings left out), with titles, short descriptions and absolute canonical addresses only. It makes no claim about indexing, ranking or citation.
+
+#### Before and after
+
+| Item | Library or Publications page | Pick My Brain | Sitemap | `llms.txt` |
+|---|---|---|---|---|
+| Reality Check | ✅ → ✅ | ✅ → ✅ | ❌ → ✅ | ❌ → ✅ |
+| Napkin Principle | ✅ → ✅ | ❌ → ✅ | ❌ → ✅ | ❌ → ✅ |
+| The Monday Experiment | ✅ → ✅ | ✅ → ✅ | ✅ → ✅ | ✅ → ✅ |
+| Five guides | ✅ → ✅ | ✅ → ✅ | ✅ → ✅ | ❌ → ✅ |
+| Worksheet | ✅ → ✅ | ✅ → ✅ | ✅ → ✅ | ❌ → ✅ |
+| Three books | ✅ → ✅ | ❌ → ✅ | ✅ → ✅ | ❌ → ✅ |
+
+#### Freshness and efficiency
+
+- Pick My Brain and `llms.txt` pick up a newly published or unpublished title within five minutes per server instance, as Pick My Brain did before. The sitemap reflects a change at once, as before.
+- One pair of queries (resources, publications) every five minutes serves both; Pick My Brain's index is rebuilt only when that copy was refreshed. Six `llms.txt` requests made two database reads in a local check.
+- If a source fails, its last good copy is kept (nothing, if none) and it is retried after 30 seconds. Before, Pick My Brain remembered an empty result for five minutes.
+- `llms.txt` is no longer prerendered, so the build reads no database. Outside production it lists only the fixed tools and reads no database, as the sitemap already does. Without database access it still returns valid text with the tools.
+- No external or AI requests, no paid service.
+
+#### Validation
+
+- 20 new tests ([discovery.test.tsx](../app/lib/library/discovery.test.tsx), [discovery.future-tool.test.tsx](../app/lib/library/discovery.future-tool.test.tsx)) on an in-memory database: all 12 items on their pages, in the sitemap once each, in `llms.txt` once each and found by title in Pick My Brain; a new guide, worksheet, book and a future tool registry entry appear everywhere and in the counts; drafts, unpublished, archived and incomplete records appear nowhere; unpublishing removes a title within the interval; no file path, private path or admin address in `llms.txt`; caching, failure, recovery and no-database behaviour; existing Knowledge Hub records and an essay query unchanged.
+- Ranking, 217 queries (every title and search question on the site, old index against new), rerun on 2026-12-06 with the approved Napkin questions: the first result is unchanged for every query except the Napkin Principle's own (its title and questions, six queries in all), which previously found nothing. Each now returns `/resources/napkin-principle` first, and the three approved questions also do with the test fixtures' six resources and three books in the index. Adding the Napkin Principle changes no other result. Adding the books shortens or lengthens the lower results of five queries, two of them to add the relevant book.
+- `SCHEDULING_DB_TESTS=0 npm test` 1,707 passed, 110 skipped; `npx tsc --noEmit` clean; `npm run lint` 0 errors, 37 warnings, none in these files; production-mode build passed.
+- Local production-mode server with a read-only stand-in database: `llms.txt` is valid plain text with the Library section as above; the sitemap has 69 unique addresses (67 plus the two tools); `/resources` and `/publications` list all twelve.
+- One existing test, `app/life/page.test.tsx`, changed only to await `llms.txt` and to mock the publications read. `npm run release:check` needs a commit: not run.
+
+#### Decisions and limitations
+
+- The Napkin Principle's search questions are owner-approved: "How many sales does my business need to survive?", "How can I calculate the break-even point of my business idea?" and "How do I know if my business idea makes financial sense?". Hand-written question hints for other resources remain deferred.
+- **Cached metadata cannot bypass access controls.** The cache feeds only `llms.txt` and Pick My Brain (a test fails if any other module imports it). It holds the same rows the public Library already reads (published, not archived) and what leaves it is a title, a short description and a canonical page link: no file path, file name, download or form address, token or admin address (tested). Resource pages, downloads, forms and consent read the database directly on every request, so unpublishing takes effect there at once; the cache only decides how long a title may stay listed in search and `llms.txt`.
+- **Temporarily stale metadata.** A title that is unpublished can stay in Pick My Brain and `llms.txt` for up to five minutes per server instance (the sitemap and the pages themselves change at once); its link then shows the normal not-found page. During a database outage the last good copy is kept and retried every 30 seconds, so a title unpublished during the outage can stay listed until the database answers again, and an instance that started during the outage lists only the tools. A server restart clears the copy.
+- Book results show "Book" and use the existing "Read →" button; the interface is untouched.
+- The Pick My Brain list has had two records for `/work` since before this work; unrelated, left alone.
+- The sitemap lists published books by address only; the database already refuses to publish a title without an author, so the page code's extra check cannot disagree.
+- The cache is per server instance, so instances refresh independently within the interval.
+- A new tool still needs its own page; the test checks that its page declares the registry's address, not that the descriptions match.
+- Still manual, as before: contextual links from articles, IndexNow submission, question hints.
+- Deferred to Step C: resource share images, structured data corrections, page titles. Also deferred: editorial links and the older public Vercel deployment. Phase 04.05 not started.
 
 ## Production baseline
 

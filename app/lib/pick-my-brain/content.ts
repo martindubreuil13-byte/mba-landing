@@ -1,8 +1,9 @@
 /**
  * Pick My Brain discovery index: one record per public, published page that
- * search should be able to surface. Published Free Resources are not listed
- * here — they come live from the `resources` table (see ./index.ts), so a
- * resource becomes searchable the moment it's published in Admin.
+ * search should be able to surface. Published Free Resources and Books are not
+ * listed here: they come live from the database (see ./index.ts), so a title is
+ * searchable within minutes of being published in Admin. The interactive tools
+ * come from the Library tool registry (app/lib/library/tools.ts).
  *
  * When a new ANSWER, THINKING piece or case is published, add it here (the
  * same moment it's added to the sitemap and its index page). Only published
@@ -14,12 +15,15 @@
  * - `topics` are short keywords and phrases the page is about.
  */
 
+import { toolDiscoveryRecords } from "@/app/lib/library/discovery";
+
 export type DiscoveryType =
   | "Answer"
   | "Thinking"
   | "Methodology"
   | "Case"
   | "Free Resource"
+  | "Book"
   | "Work With Me"
   | "About";
 
@@ -529,23 +533,8 @@ export const STATIC_DISCOVERY_RECORDS: DiscoveryRecord[] = [
     topics: ["case study", "vision", "first move", "narrow", "pivot"],
   },
 
-  // FREE RESOURCES (static routes — database resources are merged in live)
-  {
-    href: "/resources/business-idea-reality-check",
-    type: "Free Resource",
-    title: "The Business Idea Reality Check",
-    description: "13 questions, 4–6 minutes: how much evidence exists that there may be a viable business inside your idea.",
-    intents: ["Is my business idea viable?", "Assess my business idea", "Test my business idea"],
-    topics: ["assessment", "quiz", "score", "viability", "evidence", "reality check"],
-  },
-  {
-    href: "/life",
-    type: "Free Resource",
-    title: "The Monday Experiment",
-    description: "How many more Mondays will you spend wishing it was Friday? A free interactive experiment about time, work and the life you still have the opportunity to create.",
-    intents: ["How many Mondays do I have left before retirement?", "I dread Monday mornings", "Why do I keep wishing it was Friday?"],
-    topics: ["Mondays", "Monday experiment", "interactive tool", "working life", "time"],
-  },
+  // FREE RESOURCES: the interactive tools, from the Library tool registry; database resources and books are merged in live
+  ...toolDiscoveryRecords(),
 
   // WORK WITH ME / ABOUT
   {
