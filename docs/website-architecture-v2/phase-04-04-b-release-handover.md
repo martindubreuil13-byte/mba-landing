@@ -139,3 +139,14 @@ Claude Code had no Vercel access: **confirm in Vercel what is live and that `aut
 - `llms.txt` is a convention, not a guarantee of indexing, ranking or citation; the file makes no such claim.
 - Pre-existing, untouched: two records for `/work` in Pick My Brain; large cover images (about 2.3 MB and 1.5 MB).
 - In the `mba-site` checkout, two untracked Phase 03A folders make `release:check` refuse there. Use a clean clone.
+
+
+## Release execution — 2026-12-06
+
+**CLOSED — LIVE — OWNER ACCEPTED.** The owner's new risk-proportionate protocol supersedes the repeated staged/live checks in this historical preparation document. [Production release record and standing policy](../website-architecture-v2.md#phase-0404-b-production-release--2026-12-06).
+
+PR #28 merged approved head `26f050e` as `6d2f7f997a0939acade3e24f3a94bc33e8e8268e` after required checks. Exact staged production build `dpl_s6USRDyDfWWM421DH3UNGSSYJmEn` passed one consolidated real-data validation: plain-text UTF-8 llms.txt with 12 canonical public Library items; 69 unique sitemap URLs; Library 9/3/5/1 and three Publications unchanged; three separately owner-approved logged Knowledge Hub searches correctly retrieved Napkin, the Salami book and the existing consulting Answer. No catalogue-load errors, console errors or material delays observed. No content/cache-freshness mutations or unrelated audits. Existing exact-candidate 1,708-test, guard, types/lint/build, ranking, cache/publication/access-control evidence reused.
+
+Performed one controlled promotion of that exact build; confirmed Ready / Current on modernbusinessarchitect.com at `6d2f7f9`. `autoAssignCustomDomains=false` restored and confirmed. Rollback `c51d1e0` / `dpl_H5GVkS11aHQTzg2JWb5eLMBSZv2V` remains Ready. No duplicate post-promotion application checks or searches.
+
+All caching, outage, ranking and deferred-work limitations above remain. Owner explicitly accepted Phase 04.04-B on December 6, 2026: **CLOSED — LIVE — OWNER ACCEPTED**. Documentation PR #29 is authorized for completion and merge after required checks, followed by local main synchronization. No additional production validation, application changes or promotion. Preserve safeguards, rollback, branches and untracked folders. No Phase 04.04-C or 04.05.
