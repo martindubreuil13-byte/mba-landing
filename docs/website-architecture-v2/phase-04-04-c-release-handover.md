@@ -11,7 +11,7 @@ Release Phase 04.04-C (content identity) combined with the final discovery valid
 | | |
 |---|---|
 | Repository / branch | `martindubreuil13-byte/mba-landing`, `feat/library-content-identity` |
-| Application commit | `22f735ddea720b122ab2f9b4fb2797fa0876cd57`; documentation-only commits follow it, so confirm `git diff <application commit> origin/feat/library-content-identity -- . ':!docs'` is empty |
+| Application commits | `22f735ddea720b122ab2f9b4fb2797fa0876cd57` (content identity) and `e819c7d` (homepage hero spacing); the rest of the branch is documentation only, so confirm `git diff e819c7d origin/feat/library-content-identity -- . ':!docs'` is empty |
 | Baseline | `origin/main` `dee54c4`, the branch's parent |
 | Recommended PR title | `feat: content identity for the Library: share images, metadata, structured data (04.04-C/D)` |
 
