@@ -21,6 +21,8 @@ export type LibraryTool = {
   intents: string[];
   /** Short keywords and phrases the tool is about. */
   topics: string[];
+  /** schema.org applicationCategory for the tool's structured data. Leave out when none is clearly right. */
+  applicationCategory?: string;
 };
 
 /** In Library order. */
@@ -32,6 +34,7 @@ export const LIBRARY_TOOLS: readonly LibraryTool[] = [
     description: "13 questions, 4–6 minutes: how much evidence exists that there may be a viable business inside your idea.",
     intents: ["Is my business idea viable?", "Assess my business idea", "Test my business idea"],
     topics: ["assessment", "quiz", "score", "viability", "evidence", "reality check"],
+    applicationCategory: "BusinessApplication",
   },
   {
     id: "napkin-principle",
@@ -44,6 +47,7 @@ export const LIBRARY_TOOLS: readonly LibraryTool[] = [
       "How do I know if my business idea makes financial sense?",
     ],
     topics: ["calculator", "break even", "survival number", "profitable transactions", "unit economics", "viability"],
+    applicationCategory: "BusinessApplication",
   },
   {
     id: "monday-experiment",

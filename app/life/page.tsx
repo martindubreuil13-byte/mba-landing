@@ -4,6 +4,8 @@ import Drafting from "@/app/components/life/Drafting";
 import Experiment from "@/app/components/life/Experiment";
 import Invitation from "@/app/components/life/Invitation";
 import styles from "@/app/components/life/life.module.css";
+import { LibraryToolStructuredData } from "@/app/components/resources/library-structured-data";
+import { LIBRARY_TOOLS } from "@/app/lib/library/tools";
 import { createPageMetadata } from "@/app/lib/seo";
 
 const TITLE = "The Monday Experiment — The Modern Business Architect";
@@ -25,6 +27,7 @@ export default function LifePage() {
   // The site's footer and its question form follow every page; this module's styles leave them out here, so a quiet legal line stands in.
   return (
     <main className={styles.page}>
+      <LibraryToolStructuredData tool={LIBRARY_TOOLS.find((t) => t.path === "/life")!} title={TITLE} description={DESCRIPTION} />
       <section className={styles.opening} aria-labelledby="experiment-heading">
         <Drafting />
         <p className={styles.presents}>The Modern Business Architect presents</p>

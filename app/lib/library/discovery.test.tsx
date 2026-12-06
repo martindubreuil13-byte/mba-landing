@@ -87,7 +87,7 @@ describe("the tool registry", () => {
     expect(LIBRARY_TOOLS.map((t) => t.path)).toEqual(["/resources/business-idea-reality-check", "/resources/napkin-principle", "/life"]);
     for (const t of LIBRARY_TOOLS) {
       const page = fs.readFileSync(`${process.cwd()}/app${t.path}/page.tsx`, "utf8");
-      expect(page, t.path).toContain(`path: "${t.path}"`);
+      expect(page, t.path).toMatch(new RegExp(`(path: |PATH = )"${t.path}"`));
       expect(t.description.length).toBeGreaterThan(40);
     }
   });

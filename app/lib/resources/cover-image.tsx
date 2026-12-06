@@ -15,10 +15,13 @@ export function buildCoverElement({
   title,
   resourceType,
   orientation,
+  labelColor = "#6b1f1f",
 }: {
   title: string;
   resourceType: string;
   orientation: "portrait" | "landscape";
+  /** Colour of the resource-type label. The default suits the placeholder's original use; the share image passes a lighter one. */
+  labelColor?: string;
 }) {
   const isPortrait = orientation === "portrait";
 
@@ -78,7 +81,7 @@ export function buildCoverElement({
             fontSize: 14,
             letterSpacing: 3,
             textTransform: "uppercase",
-            color: "#6b1f1f",
+            color: labelColor,
             fontWeight: 700,
           }}
         >

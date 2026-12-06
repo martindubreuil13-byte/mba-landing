@@ -22,6 +22,14 @@ const nextConfig: NextConfig = {
         destination: "/lets-talk",
         permanent: true,
       },
+      // Before 04.04-C every resource page pointed at /resources/<slug>/opengraph-image (a generic card for all of them).
+      // Links already shared still carry that address, so it forwards to the resource's own share image. The image is
+      // made in one place only, /resources/[slug]/og, which answers 404 for anything that is not a published resource.
+      {
+        source: "/resources/:slug/opengraph-image",
+        destination: "/resources/:slug/og",
+        permanent: true,
+      },
       // /work is now the single destination for all eight programs; /work-with-me carried outdated definitions and prices.
       {
         source: "/work-with-me",

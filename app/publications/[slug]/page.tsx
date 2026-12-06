@@ -4,7 +4,8 @@ import Navigation from "@/app/components/Navigation";
 import { PageStructuredData } from "@/app/components/PageStructuredData";
 import PublicationDetail from "@/app/components/publications/PublicationDetail";
 import { getPublishedPublicationBySlug } from "@/app/lib/publications/queries";
-import { buildBookJsonLd } from "@/app/components/publications/book-structured-data";
+import { buildBookJsonLd, publicationUrl } from "@/app/components/publications/book-structured-data";
+import { bookTitle, concise } from "@/app/lib/library/discovery";
 import { createPageMetadata, serializeJsonLd } from "@/app/lib/seo";
 
 export const dynamic = "force-dynamic";
@@ -18,8 +19,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!p) notFound();
 
   return createPageMetadata({
-    title: p.subtitle ? `${p.title}: ${p.subtitle}` : p.title,
-    description: p.introduction.replace(/\s+/g, " ").slice(0, 200),
+    title: bookTitle(p),
+    description: concise(p.introduction),
     path: `/publications/${p.slug}`,
     openGraphType: "book",
     authors: [p.author],
@@ -41,10 +42,12 @@ export default async function PublicationPage({ params }: Props) {
   return (
     <>
       <PageStructuredData
-        name={publication.title}
-        description={publication.introduction.replace(/\s+/g, " ").slice(0, 200)}
+        name={bookTitle(publication)}
+        description={concise(publication.introduction)}
         path={`/publications/${publication.slug}`}
         includeAuthor={false}
+        mainEntityId={`${publicationUrl(publication.slug)}#book`}
+        imageUrl={publication.cover?.src}
       />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(buildBookJsonLd(publication)) }} />
       <Navigation />
