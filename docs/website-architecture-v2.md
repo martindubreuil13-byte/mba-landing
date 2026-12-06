@@ -19,6 +19,8 @@ Applies to this and subsequent website architecture releases; supersedes repeate
 
 ## Status
 
+**Phase 04.04-C (2026-12-06):** content identity (combined 04.04-C/D release) is owner-approved for release preparation, on `feat/library-content-identity` (from `main` `dee54c4`); handover for Codex written; not merged or deployed. See [Step C](#step-c-content-identity).
+
 **Phase 04.04 (2026-12-06):** Step A, the [discoverability audit](#phase-0404-library-discoverability), is delivered. Step B, discovery architecture, is **CLOSED — LIVE — OWNER ACCEPTED** at `6d2f7f9`. Phase 04.03 is closed and its record is on `main` (PR #27).
 
 | | |
@@ -27,7 +29,7 @@ Applies to this and subsequent website architecture releases; supersedes repeate
 | Current release | Phase 04.04-B, Library discovery architecture, live at `6d2f7f9`: **CLOSED — LIVE — OWNER ACCEPTED** |
 | In progress | [Phase 04.04-B, Library discovery architecture](#phase-0404-library-discoverability): **CLOSED — LIVE — OWNER ACCEPTED**, 2026-12-06; consolidated validation passed |
 | State | Phase 03A formally closed following explicit owner production acceptance, 2026-12-03. Phase 04 Library audit accepted. |
-| Next authorized assignment | Phase 04.04-B formally closed on December 6, 2026; end the session. [release record](#phase-0404-b-production-release--2026-12-06). **Phase 04.04-C and 04.05 are not authorized.** |
+| Next authorized assignment | Phase 04.04-C/D: Codex release decision using the [handover](website-architecture-v2/phase-04-04-c-release-handover.md) ([Step C](#step-c-content-identity)); merge and deployment need the owner's explicit approval. Phase 04.04-B is closed ([release record](#phase-0404-b-production-release--2026-12-06)). **Phase 04.05 is not authorized.** |
 
 ## Roadmap
 
@@ -43,7 +45,7 @@ Applies to this and subsequent website architecture releases; supersedes repeate
 | 04.02 | Library: collection selector | Live at `33f6664`; owner accepted; formally closed 2026-12-04 |
 | 04.02-E01 | Library: independent addition, [The Monday Experiment](#independent-addition-0402-e01-the-monday-experiment) | **CLOSED — LIVE — OWNER ACCEPTED** |
 | 04.03 | Library: [resource presentation](#phase-0403-library-resource-presentation) | **ACCEPTED — CLOSED** |
-| 04.04 | Library: [discoverability](#phase-0404-library-discoverability). A, audit delivered; B discovery architecture deployed; C social images, structured data and titles not authorized | B: **CLOSED — LIVE — OWNER ACCEPTED** |
+| 04.04 | Library: [discoverability](#phase-0404-library-discoverability). A, audit delivered; B discovery architecture deployed; C content identity (social images, structured data, titles) built locally; D consolidated into the C release | B: **CLOSED — LIVE — OWNER ACCEPTED**; C/D: owner-approved, release prepared |
 | 04.05 onwards | Library: later steps, including Pick My Brain centralization | Not authorized |
 | 05 | Academy | Not authorized |
 | 06 | Business Architecture and commercial journey | Not authorized |
@@ -397,6 +399,53 @@ Screenshots in [phase-04-03/](website-architecture-v2/phase-04-03/) ("before" is
 - Still manual, as before: contextual links from articles, IndexNow submission, question hints.
 - Deferred to Step C: resource share images, structured data corrections, page titles. Also deferred: editorial links and the older public Vercel deployment. Phase 04.05 not started.
 
+### Step C: content identity
+
+**Built on `feat/library-content-identity` (from `main` `dee54c4`) on 2026-12-06. Owner approval, 2026-12-06:** technical implementation, structured data, metadata corrections and automatic publishing, then (after reviewing the rendered previews) the share-image compositions, with one correction: the resource-type label on the dark missing-cover card is now the Library's muted rose (`#e8b4b4`, about 9:1 on the card's ink) instead of oxblood. The compatibility redirect and the deferral of the Reality Check and Napkin Principle images to Phase 07 were approved. Not merged or deployed. Objective: every published Library item states who it is, accurately and automatically, to search engines, social platforms and AI systems. It reuses the Step B pattern (derive everything from the published item or the tool registry) and the Publications share-image pattern.
+
+#### Changes
+
+- **Resource share images.** New route `/resources/[slug]/og` ([route.tsx](../app/resources/%5Bslug%5D/og/route.tsx), [share-image.tsx](../app/lib/resources/share-image.tsx)). It fetches the resource's published cover from its public address, scales it down (no crop, no redraw) and places it whole on the site's ivory ground at 1200×630: a portrait cover beside the title and type; a wide cover alone, filling the frame. No cover, or an unreadable one, gives the existing typographic card. Unpublished and unknown slugs give a plain 404. The page's metadata ([layout](../app/resources/%5Bslug%5D/layout.tsx)) links it for Open Graph **and** X, as absolute addresses, with a short version of the cover's stored path in the address so a replaced cover is refetched. The previous `opengraph-image.tsx` is removed: it never received its slug (`params` is a promise in this Next.js version), so all six resources showed the same "Free Resources" card, and X used the site-wide image. Uses `sharp` and `next/og`, already in use for Publications; no dependency, service or generated artwork.
+- **Metadata.** `/resources` had its site name twice ("Free Resources | The Modern Business Architect | The Modern Business Architect"): its title is now "Free Resources", which the site template completes. Book descriptions ended mid-sentence at exactly 200 characters; they now end at a sentence or word, with the same helper Step B uses. Everything else was reviewed and kept (see below).
+- **Structured data.** One module ([library-structured-data.tsx](../app/components/resources/library-structured-data.tsx)) builds each entity by what it is:
+  - Reality Check and Napkin Principle: a `WebApplication` (free, category "BusinessApplication", no price, rating or date) and a `WebPage` whose `mainEntity` is that tool. They previously carried only the Library index's `WebPage`, a wrong page. The Monday Experiment, which had none, gets the same pair (no category, as none is clearly right).
+  - Six downloadable resources: the `CreativeWork` and `WebPage` are kept and linked to each other (`mainEntity`, `mainEntityOfPage`); the stray Library index `WebPage` is gone; the cover is added as `image` and the page's `primaryImageOfPage`; the audience is an `Audience` instead of a bare string; online-guide reading time and sections are unchanged.
+  - Library index: the `WebPage` moves from the shared layout (where every tool, resource and sub-page inherited it) to the page itself, as a `CollectionPage`.
+  - Books: the `Book` was already correct and is untouched. Its `WebPage` now says it is about that book (it said it was about the business), with the cover as its image and the same name and description as the metadata.
+  - `PageStructuredData` gained three optional properties (`pageType`, `mainEntityId`, `imageUrl`); every other page is unchanged.
+- **Registry.** Optional `applicationCategory` on a tool; the three tool pages render their structured data from their registry entry, and a test fails if a registered tool's page does not.
+
+#### Before and after
+
+| | Before | After |
+|---|---|---|
+| Resource page share image | the same generic "Free Resources" card for all six | the resource's own cover, whole, on ivory (X too) |
+| `/resources` title | "Free Resources \| The Modern Business Architect \| The Modern Business Architect" | "Free Resources \| The Modern Business Architect" |
+| Reality Check, Napkin Principle structured data | the `/resources` `WebPage` only | `WebPage` about the tool + `WebApplication` |
+| Resource page structured data | `/resources` `WebPage`, `CreativeWork`, `WebPage` (unlinked) | `CreativeWork` + `WebPage` linked to it, with cover image |
+| Book page `WebPage` | about the business | about the book |
+| Book description | cut mid-sentence at 200 characters | ends at a sentence or word |
+
+#### Automatic publishing
+
+A resource published in admin gets, with no code: title, description and canonical from its fields; its own share image (cover, or the typographic card until a cover is uploaded) at `/resources/<slug>/og`; and `CreativeWork` + `WebPage` structured data. A book gets its existing metadata, share image and `Book` data, now with the clean description and a `WebPage` that points at it. A tool added to the registry and given its page with one `LibraryToolStructuredData` line gets `WebApplication` data; the test fails otherwise.
+
+#### Decisions and limitations
+
+- Reviewed and **kept**, as owner-approved editorial wording: resource descriptions (four exceed 200 characters; search engines truncate them, and they are the same text as the Library cards), the capitalized title "YOU HAVE A BUSINESS IDEA - NOW WHAT?", the long book titles, and The Monday Experiment's em-dash title (it alone uses "—" rather than "|").
+- **Reality Check and Napkin Principle keep the site-wide share image; only The Monday Experiment has its own. Assessed 2026-12-06 and deferred to visual harmonization (Phase 07 backlog), not straightforward:** the image renderer has no serif font, and the approved cards are set in the site's serif (Georgia) and built from interactive, animated components, so it cannot draw them. A faithful 1200×630 version needs either a bundled font file or PNG exports produced outside the repository, as for The Monday Experiment's own image: new assets and a visual decision, not a small code change. When done, each is one line (`image` in the page's metadata, or an optional registry field); the structured data already works without it.
+- No `workExample` or ISBN for books: none is entered in admin, so none is claimed. No resource claims a price, rating, review or date.
+- **Shared links keep working.** The old `/resources/<slug>/opengraph-image` address is a permanent redirect (one entry in [next.config.ts](../next.config.ts)) to `/resources/<slug>/og`, so a link already shared, or a platform that cached the old address, receives the resource's own image; no image logic is duplicated, and an unknown slug ends in the 404. Checked on a production-mode server (308, query string carried over harmlessly).
+- Not changed: Knowledge Hub structured data, the `/publications` and Library index descriptions, navigation, presentation, access controls, URLs, discovery architecture, Pick My Brain.
+- **Phase 04.04-D is consolidated into this release (owner, 2026-12-06):** it is no longer a separate implementation or release. Its final discovery validation (sitemap, `llms.txt`, Pick My Brain and the Library pages against real published data) is part of the 04.04-C production handover, reusing Step B's evidence; unchanged ranking, caching and access-control logic is not re-tested.
+- Share images are cached for five minutes by the hosting layer; the real cover fetch from storage and a rendered page were not observed against production data (previews have no database): see the checks for Codex in the release handover when written.
+
+#### Validation
+
+- 17 new tests ([content-identity.test.tsx](../app/lib/resources/content-identity.test.tsx)) on an in-memory database: metadata (title, description, canonical, Open Graph and X image) of the six resources, three books and three tools; versioned image address; unpublished resources give no metadata and a 404 image; structured data entity by entity (one `CreativeWork`/`Book`/`WebApplication`, linked `WebPage`, no Library index entity, no price, rating, review, date or ISBN); a future resource with and without a cover and a future book; the share image for a portrait, a landscape and a small square cover, a missing cover and an unreadable one, each a 1200×630 PNG. One Step B test now also accepts a `PATH` constant for a tool's address.
+- Rendered previews: [share-image-previews.jpg](website-architecture-v2/phase-04-04-c/share-image-previews.jpg) (contact sheet; full-size 1200×630 images beside it in [phase-04-04-c/](website-architecture-v2/phase-04-04-c/)) shows the real covers of Architect Your Consulting Practice and The Second Act (portrait), The Customer Architecture Map (worksheet), You Want to Start a Business. Now Find One., a synthetic wide cover (no published landscape cover exists) and the missing-cover card. All six real covers render in 40 to 200 ms to 30 to 410 KB PNGs.
+- `SCHEDULING_DB_TESTS=0 npm test` 1,725 passed, 110 skipped; `npx tsc --noEmit` clean; `npm run lint` 0 errors, 37 warnings, none in changed files; `npm run build` passed (`/resources/[slug]/og` listed, `opengraph-image` gone). No browser audit: nothing visual changed.
+
 ## Production baseline
 
 Two different commits; do not confuse them. Recorded after the Phase 04.02 promotion; confirm in Vercel before any later release.
@@ -485,6 +534,8 @@ The owner stated: "I have personally tested the production website on desktop an
 ## Phase 07 visual harmonization backlog
 
 Recorded only: none of this is authorization to implement now.
+
+From Phase 04.04-C (2026-12-06): share images for The Business Idea Reality Check and The Napkin Principle in their approved Library identities (ink with the thirteen measures; oxblood with the drawn napkin), 1200×630, as The Monday Experiment already has. Needs a serif font or PNG exports; see [Step C](#step-c-content-identity).
 
 From the Phase 01 release:
 
