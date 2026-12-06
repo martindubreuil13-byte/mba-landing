@@ -24,7 +24,9 @@ If `main` has moved, or the diff exceeds the scope below, stop and tell Martin.
 - **Structured data:** tools are `WebApplication` + a `WebPage` about them (Reality Check, Napkin Principle, Monday Experiment); resources are `CreativeWork` + linked `WebPage` with cover image and `Audience`; the Library index is a `CollectionPage` emitted by its own page, no longer inherited by every tool and resource page; the book `WebPage` is about the book. Books' own `Book` data is untouched. No price, rating, review, date or ISBN is claimed.
 - **Automatic:** a resource or book published in admin gets all of it with no code; a tool added to the registry gets its structured data via one component line (a test fails otherwise).
 
-Not changed: presentation, navigation, database, admin, acquisition and access controls, URLs, Pick My Brain, sitemap, `llms.txt`, Knowledge Hub structured data, dependencies, environment. Reality Check and Napkin Principle keep the site-wide share image (custom ones deferred to Phase 07, owner-approved).
+**Also included (owner request, no separate deployment):** homepage hero top spacing. `app/components/home/HomeHero.tsx`: `pt-16` on the section and `my-auto` on the content group in place of `justify-center`, so the fixed navigation (4rem) no longer overlaps the top of "You've got an idea.". CSS classes only. Please confirm on the staged build at a desktop width and a phone width (and a short laptop window) that the headline clears the bar; the owner will review it too.
+
+Not changed: presentation (other than that), navigation, database, admin, acquisition and access controls, URLs, Pick My Brain, sitemap, `llms.txt`, Knowledge Hub structured data, dependencies, environment. Reality Check and Napkin Principle keep the site-wide share image (custom ones deferred to Phase 07, owner-approved).
 
 Files outside `docs/`: `app/resources/[slug]/og/route.tsx` and `app/lib/resources/share-image.tsx` (new); `app/resources/[slug]/layout.tsx`; `app/resources/layout.tsx`; `app/resources/page.tsx`; `app/resources/napkin-principle/page.tsx`; `app/resources/business-idea-reality-check/page.tsx`; `app/life/page.tsx`; `app/publications/[slug]/page.tsx`; `app/components/PageStructuredData.tsx` (three optional props); `app/components/resources/library-structured-data.tsx` (new); `app/lib/resources/cover-image.tsx` (optional label colour); `app/lib/library/tools.ts` (optional category); `next.config.ts` (redirect); tests; `app/resources/[slug]/opengraph-image.tsx` deleted.
 
@@ -53,6 +55,7 @@ Previews have no database, so none of this was observable by Claude Code. Real-d
 - [ ] **Structured data in the served HTML:** one `CreativeWork` and one linked `WebPage` per resource, no `/resources` page entity on resource or tool pages; `WebApplication` + `WebPage` on both tools and `/life`; `CollectionPage` only on `/resources`; `Book` and its `WebPage` on a book. Optionally the Schema.org validator on one of each.
 - [ ] **Redirect:** `/resources/the-second-act/opengraph-image?x` answers 308 to `/resources/the-second-act/og`, which serves the image.
 - [ ] **Discovery (04.04-D), once:** `/llms.txt` (text/plain, Library groups 3/5/1/3, unique absolute links, no private paths), `/sitemap.xml` (69 unique URLs), `/resources` 9/3/5/1, `/publications` three books. No logged searches are needed: Pick My Brain is unchanged. If you want one anyway, it needs Martin's approval.
+- [ ] Homepage: "You've got an idea." clears the navigation bar on first load at desktop, short-laptop and phone sizes; nothing else in the hero moved.
 - [ ] Knowledge Hub, `/life`, both tool pages and admin tabs open; no new error or fatal runtime logs (watch for share-image or storage fetch errors).
 
 ## Remaining limitations

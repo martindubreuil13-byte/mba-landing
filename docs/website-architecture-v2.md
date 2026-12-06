@@ -430,6 +430,10 @@ Screenshots in [phase-04-03/](website-architecture-v2/phase-04-03/) ("before" is
 
 A resource published in admin gets, with no code: title, description and canonical from its fields; its own share image (cover, or the typographic card until a cover is uploaded) at `/resources/<slug>/og`; and `CreativeWork` + `WebPage` structured data. A book gets its existing metadata, share image and `Book` data, now with the clean description and a `WebPage` that points at it. A tool added to the registry and given its page with one `LibraryToolStructuredData` line gets `WebApplication` data; the test fails otherwise.
 
+#### Included small correction: homepage hero spacing (owner request, 2026-12-06)
+
+The fixed navigation bar (4rem) slightly overlapped the top of "You've got an idea." on first load. In [HomeHero.tsx](../app/components/home/HomeHero.tsx) the hero section gains `pt-16` (the bar's height) and its content group centres with `my-auto` instead of the section's `justify-center`: identical centring in the space below the bar, but a tall group (small or landscape screens, phones) can no longer be pushed up under it. CSS classes only; typography, composition and navigation untouched. Owner asked for no separate deployment and no extensive regression testing: it ships with this release, measured locally in a production build after the change: the headline's top edge is at or below the bar (64px) at 1440×810 (158px), 1280×620 (64px, just fitting), 1024×700 (103px), 768×900 (248px), 390×664 (137px) and 375×600 (105px); to be reviewed by the owner on the staged build.
+
 #### Decisions and limitations
 
 - Reviewed and **kept**, as owner-approved editorial wording: resource descriptions (four exceed 200 characters; search engines truncate them, and they are the same text as the Library cards), the capitalized title "YOU HAVE A BUSINESS IDEA - NOW WHAT?", the long book titles, and The Monday Experiment's em-dash title (it alone uses "—" rather than "|").
