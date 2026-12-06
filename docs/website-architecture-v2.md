@@ -19,15 +19,15 @@ Applies to this and subsequent website architecture releases; supersedes repeate
 
 ## Status
 
-**Phase 04.04 (2026-12-06):** Step A, the [discoverability audit](#phase-0404-library-discoverability), is delivered. Step B, discovery architecture, is **DEPLOYED — PENDING OWNER ACCEPTANCE** at `6d2f7f9`. Phase 04.03 is closed and its record is on `main` (PR #27).
+**Phase 04.04 (2026-12-06):** Step A, the [discoverability audit](#phase-0404-library-discoverability), is delivered. Step B, discovery architecture, is **CLOSED — LIVE — OWNER ACCEPTED** at `6d2f7f9`. Phase 04.03 is closed and its record is on `main` (PR #27).
 
 | | |
 |---|---|
-| Last accepted release | Phase 04.03, Library resource presentation, live at `c51d1e0`; owner personally reviewed and approved desktop/mobile on December 5, 2026. **ACCEPTED — CLOSED** |
-| Current release | Phase 04.04-B, Library discovery architecture, live at `6d2f7f9`: **DEPLOYED — PENDING OWNER ACCEPTANCE** |
-| In progress | [Phase 04.04-B, Library discovery architecture](#phase-0404-library-discoverability): **DEPLOYED — PENDING OWNER ACCEPTANCE**, 2026-12-06; consolidated validation passed |
+| Last accepted release | Phase 04.04-B, Library discovery architecture, live at `6d2f7f9`; owner accepted December 6, 2026. **CLOSED — LIVE — OWNER ACCEPTED** |
+| Current release | Phase 04.04-B, Library discovery architecture, live at `6d2f7f9`: **CLOSED — LIVE — OWNER ACCEPTED** |
+| In progress | [Phase 04.04-B, Library discovery architecture](#phase-0404-library-discoverability): **CLOSED — LIVE — OWNER ACCEPTED**, 2026-12-06; consolidated validation passed |
 | State | Phase 03A formally closed following explicit owner production acceptance, 2026-12-03. Phase 04 Library audit accepted. |
-| Next authorized assignment | Await owner acceptance of Phase 04.04-B; [release record](#phase-0404-b-production-release--2026-12-06). **Phase 04.04-C and 04.05 are not authorized.** |
+| Next authorized assignment | Phase 04.04-B formally closed on December 6, 2026; end the session. [release record](#phase-0404-b-production-release--2026-12-06). **Phase 04.04-C and 04.05 are not authorized.** |
 
 ## Roadmap
 
@@ -43,7 +43,7 @@ Applies to this and subsequent website architecture releases; supersedes repeate
 | 04.02 | Library: collection selector | Live at `33f6664`; owner accepted; formally closed 2026-12-04 |
 | 04.02-E01 | Library: independent addition, [The Monday Experiment](#independent-addition-0402-e01-the-monday-experiment) | **CLOSED — LIVE — OWNER ACCEPTED** |
 | 04.03 | Library: [resource presentation](#phase-0403-library-resource-presentation) | **ACCEPTED — CLOSED** |
-| 04.04 | Library: [discoverability](#phase-0404-library-discoverability). A, audit delivered; B discovery architecture deployed; C social images, structured data and titles not authorized | B: **DEPLOYED — PENDING OWNER ACCEPTANCE** |
+| 04.04 | Library: [discoverability](#phase-0404-library-discoverability). A, audit delivered; B discovery architecture deployed; C social images, structured data and titles not authorized | B: **CLOSED — LIVE — OWNER ACCEPTED** |
 | 04.05 onwards | Library: later steps, including Pick My Brain centralization | Not authorized |
 | 05 | Academy | Not authorized |
 | 06 | Business Architecture and commercial journey | Not authorized |
@@ -345,7 +345,7 @@ Screenshots in [phase-04-03/](website-architecture-v2/phase-04-03/) ("before" is
 
 **Step A, targeted audit: delivered 2026-12-05.** Audit only. Report: [phase-04-04-discoverability-audit.md](website-architecture-v2/phase-04-04-discoverability-audit.md). Main findings: the Napkin Principle missing from the sitemap, `llms.txt` and Pick My Brain, the Reality Check missing from the sitemap and `llms.txt`, books absent from Pick My Brain, `llms.txt` listing only `/life`, generic resource share images, and wrong or duplicated structured data under `/resources`.
 
-**Step B, discovery architecture: built on `feat/library-discovery-architecture` (from `main` `3ad1894`) on 2026-12-06. Owner approval for release preparation, 2026-12-06.** Released through PR #28; **DEPLOYED — PENDING OWNER ACCEPTANCE**. Objective: publish once, discover everywhere.
+**Step B, discovery architecture: built on `feat/library-discovery-architecture` (from `main` `3ad1894`) on 2026-12-06. Owner approval for release preparation, 2026-12-06.** Released through PR #28; **CLOSED — LIVE — OWNER ACCEPTED**. Objective: publish once, discover everywhere.
 
 **Owner approval — 2026-12-06.** The owner approved the centralized tool registry, shared catalogue, automatic book discovery, dynamic `llms.txt`, sitemap integration, five-minute freshness interval and fallback tool card, and approved the Napkin Principle search questions (below). The owner asked for the access-control and outage behaviour to be confirmed and documented, kept the "Book" label and "Read →" action, and kept the `/work` duplicate untouched. Authorized: commit, push, release guard, CI and preview checks, and a handover for Codex. **Not authorized:** merge, deployment, Phase 04.04-C, Phase 04.05.
 
@@ -402,7 +402,7 @@ Screenshots in [phase-04-03/](website-architecture-v2/phase-04-03/) ("before" is
 Two different commits; do not confuse them. Recorded after the Phase 04.02 promotion; confirm in Vercel before any later release.
 
 - **Repository baseline:** `main` at `6d2f7f997a0939acade3e24f3a94bc33e8e8268e`, PR #28; release documentation on a separate documentation-only branch.
-- **Live application:** Phase 04.04-B, `6d2f7f997a0939acade3e24f3a94bc33e8e8268e`, deployment `dpl_s6USRDyDfWWM421DH3UNGSSYJmEn`, [deployment](https://mba-site-k455yqre2-martindubreuil13-bytes-projects.vercel.app). Ready / Current; **DEPLOYED — PENDING OWNER ACCEPTANCE**.
+- **Live application:** Phase 04.04-B, `6d2f7f997a0939acade3e24f3a94bc33e8e8268e`, deployment `dpl_s6USRDyDfWWM421DH3UNGSSYJmEn`, [deployment](https://mba-site-k455yqre2-martindubreuil13-bytes-projects.vercel.app). Ready / Current; **CLOSED — LIVE — OWNER ACCEPTED**.
 - **Rollback:** Phase 04.03, `c51d1e0c75879fde3f0011f07bccb0fea9b9bfe3` / `dpl_H5GVkS11aHQTzg2JWb5eLMBSZv2V`, [retained Ready deployment](https://mba-site-hmfxdur4m-martindubreuil13-bytes-projects.vercel.app). No schema/data/environment change; rollback restores the prior discovery index, sitemap and hand-written llms.txt.
 - Earlier: Phase 02, merge `671d848cd72ddef2f0322bbd0c4187384f9c8295` ([PR #16](https://github.com/martindubreuil13-byte/mba-landing/pull/16)), deployment `dpl_8f4QrSF2kymCEh1b3aATdDuhr1Ne`, [deployment URL](https://mba-site-jqcx561e0-martindubreuil13-bytes-projects.vercel.app).
 - Phase 02 safeguards: `autoAssignCustomDomains=false` confirmed before merge, on the Ready staged build and after promotion/restoration. Phase 01 stayed live until the separately approved promotion. No other saved configuration or flags were changed.
@@ -674,7 +674,7 @@ Limitations retained: no real Safari/Firefox, physical-device or screen-reader a
 
 ## Phase 04.04-B production release — 2026-12-06
 
-**DEPLOYED — PENDING OWNER ACCEPTANCE.** Released under the owner's risk-proportionate protocol: one consolidated targeted validation of the exact production-target build, then one controlled promotion. No repeated application validation after promotion, unrelated audits or implementation.
+**CLOSED — LIVE — OWNER ACCEPTED.** Released under the owner's risk-proportionate protocol: one consolidated targeted validation of the exact production-target build, then one controlled promotion. No repeated application validation after promotion, unrelated audits or implementation.
 
 | Item | Result |
 |---|---|
@@ -701,4 +701,4 @@ After successful validation, promoted only `dpl_s6USRDyDfWWM421DH3UNGSSYJmEn`. C
 
 Limitations retained: freshness, publication/unpublication, outage and access-control behavior use automated evidence, not production content mutations. Catalogue cache is per-instance, refreshed after five minutes; outage fallback may retain last-good metadata until recovery (retry every 30 seconds), while direct resource/acquisition access remains uncached. Ranking changes in lower results documented in the handover remain. No indexing/ranking/citation guarantee. Deferred Phase 04.04-C/04.05 work, duplicate `/work` search records and large cover files remain untouched.
 
-Standing streamlined protocol is recorded above for subsequent releases. Documentation-only release/closure follow-up remains open pending owner acceptance; do not formally close Phase 04.04-B yet. After acceptance, documentation-only closure must not repeat production validation or promote another build. Do not start Phase 04.04-C or Phase 04.05.
+Standing streamlined protocol is recorded above for subsequent releases. **Owner acceptance and formal closure — December 6, 2026.** The owner explicitly accepted Phase 04.04-B. Status: **CLOSED — LIVE — OWNER ACCEPTED**. Owner authorized finalizing/merging documentation-only PR #29 after required checks and synchronizing local main. No additional production testing, application changes or deployment. Preserve existing rollback `c51d1e0` / `dpl_H5GVkS11aHQTzg2JWb5eLMBSZv2V` and the recorded production safeguards; production remains `6d2f7f9` / `dpl_s6USRDyDfWWM421DH3UNGSSYJmEn`. Streamlined policy and documented limitations remain in force. Do not start Phase 04.04-C or Phase 04.05.
