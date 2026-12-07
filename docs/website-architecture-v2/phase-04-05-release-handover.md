@@ -2,6 +2,18 @@
 
 For Codex. Prepared by Claude Code on 2026-12-07. Read [AGENTS.md](../../AGENTS.md), [WORKFLOW.md](../WORKFLOW.md) and the [V2.0 record](../website-architecture-v2.md#phase-0405-pick-my-brain-centralization). Standing risk-proportionate protocol applies.
 
+## Release outcome — 2026-12-07
+
+**CLOSED — LIVE — OWNER ACCEPTED.** [PR #32](https://github.com/martindubreuil13-byte/mba-landing/pull/32), merge `222c26a8831f8bc4bb629dc9f5095bc26830ae42`, released through one controlled promotion of `dpl_HgBozaoEZ5z4pFSFUxEbvEkwLjE9` ([deployment](https://mba-site-iiquif8io-martindubreuil13-bytes-projects.vercel.app)). Ready / Current on [modernbusinessarchitect.com](https://modernbusinessarchitect.com). Rollback `184a292` / `dpl_GW2pJcHVPSYwb1K3CBTtz27F81Am` remains Ready; `autoAssignCustomDomains=false` confirmed before merge, after staging and after promotion/restoration.
+
+Exact candidate `5b85143`, application `2f57255`, baseline `d05ca63` confirmed; scope limited to approved footer/invitation/tests/documentation. Head, PR and merged-commit Release checks passed; both candidate Vercel previews and the real `mba-site` production build passed. Existing 1,727 passing tests and release-guard/type/lint/build evidence reused.
+
+One consolidated staged production-target validation passed at 1440×900 and 390×844: historical Answers anchor, contextual link to visible hub search, Answers/Thinking own question action without duplication, footer access on representative answer/essay/Library/commercial pages, one action/dialog on each tested page, existing private dialog opening/closing and privacy wording, no sideways scroll or observed console errors. No search, submitted question, email or production data write. Search/submission behavior uses unchanged existing evidence. Only deployment identity and safeguards were confirmed after promotion.
+
+Duplicate `mba-landing` production build failed its existing scheduling-flag guard; the actual production project passed. No configuration fix attempted. Agent physical-device/Safari/screen-reader checks, inbox delivery verification and post-release engagement effects remain limitations. The owner reviewed the live interface, contextual invitation and private question dialog in desktop Safari and accepted Phase 04.05 on December 7, 2026. Detailed evidence and CI links: [shared release record](../website-architecture-v2.md#phase-0405-production-release--2026-12-07). The owner authorized finalizing/merging documentation-only PR #33 after required checks and synchronizing local main. No further production testing, application changes or deployment. Phase 04.06 remains unauthorized.
+
+The preparation checklist below is historical; the outcome above records its consolidated completion without repeating production validation.
+
 ## Assignment
 
 Release Phase 04.05. The owner approved the visual direction and the "Ask me directly" refinement, and authorized release preparation. **Do not start Phase 04.06.** This document authorizes nothing: get Martin's explicit approval in your own session for the merge, promotion, any rollback, any production write and any logged search or submitted question.
