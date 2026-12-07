@@ -37,7 +37,7 @@ export default function HomeHero() {
         aria-label="Introduction"
         data-progressive-reveal
         ref={heroRef}
-        className="sticky top-0 w-full h-screen bg-[#f5f1ed] text-[#1a1816] flex flex-col justify-center relative px-6 md:px-12 lg:px-16 overflow-hidden"
+        className="sticky top-0 w-full h-screen bg-[#f5f1ed] text-[#1a1816] flex flex-col relative pt-16 px-6 md:px-12 lg:px-16 overflow-hidden"
       >
         {/* BACKGROUND GRID — ULTRA SUBTLE ARCHITECTURAL REFERENCE */}
         <div className="absolute inset-0 pointer-events-none opacity-[0.015]">
@@ -58,8 +58,9 @@ export default function HomeHero() {
           style={{ opacity: glassOpacity }}
         />
 
-        {/* OPENING COMPOSITION — All elements in one vertical group */}
-        <div className="relative max-w-2xl z-10 flex flex-col gap-12">
+        {/* OPENING COMPOSITION — All elements in one vertical group. pt-16 on the section is the fixed navigation's height (h-16);
+            my-auto centres the group in the space below it and, unlike justify-center, never pushes it up under the bar when it is tall. */}
+        <div className="relative max-w-2xl z-10 flex flex-col gap-12 my-auto">
           {/* STATEMENT 1: YOU'VE GOT AN IDEA */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}

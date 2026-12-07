@@ -1,9 +1,25 @@
+import { createHash } from "node:crypto";
 import type { Metadata } from "next";
 import { getPublishedResourceBySlug } from "@/app/lib/resources/queries";
-import { createPageMetadata, SITE_URL, PRINCIPAL_NAME, serializeJsonLd } from "@/app/lib/seo";
-import { PageStructuredData } from "@/app/components/PageStructuredData";
-import { getResourceConfig } from "@/app/lib/resources/config";
-import { getGuideContent } from "@/app/lib/resources/guides";
+import { getPublicCoverUrl } from "@/app/lib/resources/storage";
+import { createPageMetadata } from "@/app/lib/seo";
+import { ResourceStructuredData } from "@/app/components/resources/library-structured-data";
+
+/**
+ * Every published resource gets its own metadata, share image and structured data from what is published, so a
+ * newly published resource needs nothing else. The share image is /resources/[slug]/og; its address carries a short
+ * version of the cover's stored path so a replaced cover is fetched again by platforms that cache by address.
+ */
+function shareImage(resource: { slug: string; title: string; cover_image_path: string | null }) {
+  const version = resource.cover_image_path ? `?v=${createHash("sha1").update(resource.cover_image_path).digest("hex").slice(0, 8)}` : "";
+  return {
+    url: `/resources/${resource.slug}/og${version}`,
+    width: 1200,
+    height: 630,
+    alt: `${resource.title}${resource.cover_image_path ? ", cover" : ""}`,
+    type: "image/png",
+  };
+}
 
 export async function generateMetadata({
   params,
@@ -17,11 +33,11 @@ export async function generateMetadata({
     return { robots: { index: false, follow: false } };
   }
 
-  const title = `${resource.title} | The Modern Business Architect`;
   return createPageMetadata({
-    title,
+    title: `${resource.title} | The Modern Business Architect`,
     description: resource.short_description,
     path: `/resources/${resource.slug}`,
+    image: shareImage(resource),
   });
 }
 
@@ -37,54 +53,14 @@ export default async function Layout({
 
   if (!resource) return <>{children}</>;
 
-  const path = `/resources/${resource.slug}`;
-  const title = `${resource.title} | The Modern Business Architect`;
-
-  const structuredData = {
-    "@context": "https://schema.org",
-    "@type": "CreativeWork",
-    "@id": `${SITE_URL}${path}#resource`,
-    name: resource.title,
-    description: resource.short_description,
-    url: `${SITE_URL}${path}`,
-    creator: { "@type": "Person", "@id": `${SITE_URL}/#martin`, name: PRINCIPAL_NAME },
-    publisher: { "@type": "ProfessionalService", "@id": `${SITE_URL}/#business` },
-    inLanguage: "en",
-    isAccessibleForFree: true,
-    audience: resource.audience ?? undefined,
-    ...onlineGuideStructuredData(resource.slug, path),
-  };
-
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(structuredData) }}
+      <ResourceStructuredData
+        resource={resource}
+        pageTitle={`${resource.title} | The Modern Business Architect`}
+        coverUrl={resource.cover_image_path ? getPublicCoverUrl(resource.cover_image_path) : null}
       />
-      <PageStructuredData name={title} description={resource.short_description} path={path} />
       {children}
     </>
   );
-}
-
-/** For resources with a full online guide: reading time and the guide's sections. */
-function onlineGuideStructuredData(slug: string, path: string) {
-  const config = getResourceConfig(slug);
-  const content = config ? getGuideContent(slug) : null;
-  if (!config || !content) return {};
-  return {
-    timeRequired: config.timeRequired,
-    learningResourceType: config.kind,
-    hasPart: content.sections.map((section) => ({
-      "@type": "WebPageElement",
-      "@id": `${SITE_URL}${path}#${section.id}`,
-      url: `${SITE_URL}${path}#${section.id}`,
-      name:
-        section.kind === "invitation"
-          ? section.heading
-          : section.kind === "cover"
-            ? section.heading.map((p) => (typeof p === "string" ? p : p.em)).join("")
-            : section.heading.map((p) => (typeof p === "string" ? p : p.em)).join(""),
-    })),
-  };
 }

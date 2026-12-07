@@ -1,5 +1,6 @@
 import { Fragment, type ReactNode } from "react";
 import Navigation from "@/app/components/Navigation";
+import { PageStructuredData } from "@/app/components/PageStructuredData";
 import ResourcesIndexList, {
   type ResourceListItem,
 } from "@/app/components/resources/ResourcesIndexList";
@@ -54,6 +55,12 @@ export default async function ResourcesPage() {
 
   return (
     <>
+      <PageStructuredData
+        name="Free Resources | The Modern Business Architect"
+        description="Practical guides, tools and field notes for people building businesses — free to take away and use."
+        path="/resources"
+        pageType="CollectionPage"
+      />
       <Navigation />
       <div className="h-16" />
       <main data-progressive-reveal className="w-full bg-[#f5f1ed] text-[#1a1816]">
