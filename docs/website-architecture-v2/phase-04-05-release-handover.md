@@ -44,3 +44,11 @@ Live: Phase 04.04-C/D, `184a292` / `dpl_GW2pJcHVPSYwb1K3CBTtz27F81Am`; this is a
 - No real Safari, physical devices or screen readers. No question was submitted and no search run in any environment by Claude Code.
 - Fewer searches and questions may come from article pages; the Pick My Brain admin report will show the effect.
 - `PickMyBrain.tsx` still contains its now unused "site" layout; removal deferred to a clean-up.
+
+## Release checks (tip `5992fdb`, application `2f57255`)
+
+| Check | Result |
+|---|---|
+| `npm run release:check`, clean local clone of the pushed tip (`origin/main` set to `d05ca63`) | passed: 224 production route files, three admin tabs |
+| GitHub `Release checks` | passed, [run 47768354923](https://github.com/martindubreuil13-byte/mba-landing/actions/runs/47768354923) |
+| Vercel previews | `mba-site` and `mba-landing` success (sign-in required) |
