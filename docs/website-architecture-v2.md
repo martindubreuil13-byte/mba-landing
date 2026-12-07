@@ -19,17 +19,17 @@ Applies to this and subsequent website architecture releases; supersedes repeate
 
 ## Status
 
-**Phase 04.04-C (2026-12-06):** content identity (combined 04.04-C/D release) is owner-approved for release preparation, on `feat/library-content-identity` (from `main` `dee54c4`); handover for Codex written; not merged or deployed. See [Step C](#step-c-content-identity).
+**Phase 04.04-C/D (2026-12-07): CLOSED — LIVE — OWNER ACCEPTED.** PR #30 merged and the validated production build was promoted once, at `184a292`. Consolidated real-data validation completed both C and D. See the [release record](#phase-0404-cd-production-release--2026-12-07).
 
 **Phase 04.04 (2026-12-06):** Step A, the [discoverability audit](#phase-0404-library-discoverability), is delivered. Step B, discovery architecture, is **CLOSED — LIVE — OWNER ACCEPTED** at `6d2f7f9`. Phase 04.03 is closed and its record is on `main` (PR #27).
 
 | | |
 |---|---|
-| Last accepted release | Phase 04.04-B, Library discovery architecture, live at `6d2f7f9`; owner accepted December 6, 2026. **CLOSED — LIVE — OWNER ACCEPTED** |
-| Current release | Phase 04.04-B, Library discovery architecture, live at `6d2f7f9`: **CLOSED — LIVE — OWNER ACCEPTED** |
-| In progress | [Phase 04.04-B, Library discovery architecture](#phase-0404-library-discoverability): **CLOSED — LIVE — OWNER ACCEPTED**, 2026-12-06; consolidated validation passed |
+| Last accepted release | Phase 04.04-C/D, live at `184a292`; owner personally accepted desktop and mobile, December 7, 2026. **CLOSED — LIVE — OWNER ACCEPTED** |
+| Current release | Phase 04.04-C/D, content identity and homepage clearance, live at `184a292`: **CLOSED — LIVE — OWNER ACCEPTED** |
+| In progress | None. Phase 04.04-C/D formally closed following owner desktop and mobile acceptance, December 7, 2026 |
 | State | Phase 03A formally closed following explicit owner production acceptance, 2026-12-03. Phase 04 Library audit accepted. |
-| Next authorized assignment | Phase 04.04-C/D: Codex release decision using the [handover](website-architecture-v2/phase-04-04-c-release-handover.md) ([Step C](#step-c-content-identity)); merge and deployment need the owner's explicit approval. Phase 04.04-B is closed ([release record](#phase-0404-b-production-release--2026-12-06)). **Phase 04.05 is not authorized.** |
+| Next authorized assignment | None. Documentation-only closure through PR #31 authorized; no additional production testing or deployment. **Phase 04.05 is not authorized.** |
 
 ## Roadmap
 
@@ -45,7 +45,7 @@ Applies to this and subsequent website architecture releases; supersedes repeate
 | 04.02 | Library: collection selector | Live at `33f6664`; owner accepted; formally closed 2026-12-04 |
 | 04.02-E01 | Library: independent addition, [The Monday Experiment](#independent-addition-0402-e01-the-monday-experiment) | **CLOSED — LIVE — OWNER ACCEPTED** |
 | 04.03 | Library: [resource presentation](#phase-0403-library-resource-presentation) | **ACCEPTED — CLOSED** |
-| 04.04 | Library: [discoverability](#phase-0404-library-discoverability). A, audit delivered; B discovery architecture deployed; C content identity (social images, structured data, titles) built locally; D consolidated into the C release | B: **CLOSED — LIVE — OWNER ACCEPTED**; C/D: owner-approved, release prepared |
+| 04.04 | Library: [discoverability](#phase-0404-library-discoverability). A, audit delivered; B closed; C content identity and D consolidated validation deployed together | C/D: **CLOSED — LIVE — OWNER ACCEPTED** |
 | 04.05 onwards | Library: later steps, including Pick My Brain centralization | Not authorized |
 | 05 | Academy | Not authorized |
 | 06 | Business Architecture and commercial journey | Not authorized |
@@ -403,6 +403,8 @@ Screenshots in [phase-04-03/](website-architecture-v2/phase-04-03/) ("before" is
 
 **Built on `feat/library-content-identity` (from `main` `dee54c4`) on 2026-12-06. Owner approval, 2026-12-06:** technical implementation, structured data, metadata corrections and automatic publishing, then (after reviewing the rendered previews) the share-image compositions, with one correction: the resource-type label on the dark missing-cover card is now the Library's muted rose (`#e8b4b4`, about 9:1 on the card's ink) instead of oxblood. The compatibility redirect and the deferral of the Reality Check and Napkin Principle images to Phase 07 were approved. Not merged or deployed. Objective: every published Library item states who it is, accurately and automatically, to search engines, social platforms and AI systems. It reuses the Step B pattern (derive everything from the published item or the tool registry) and the Publications share-image pattern.
 
+**Production update — 2026-12-07:** released through PR #30 at `184a292`; the original implementation notes and local evidence below are historical. Current status: **CLOSED — LIVE — OWNER ACCEPTED**; see the [release record](#phase-0404-cd-production-release--2026-12-07).
+
 #### Changes
 
 - **Resource share images.** New route `/resources/[slug]/og` ([route.tsx](../app/resources/%5Bslug%5D/og/route.tsx), [share-image.tsx](../app/lib/resources/share-image.tsx)). It fetches the resource's published cover from its public address, scales it down (no crop, no redraw) and places it whole on the site's ivory ground at 1200×630: a portrait cover beside the title and type; a wide cover alone, filling the frame. No cover, or an unreadable one, gives the existing typographic card. Unpublished and unknown slugs give a plain 404. The page's metadata ([layout](../app/resources/%5Bslug%5D/layout.tsx)) links it for Open Graph **and** X, as absolute addresses, with a short version of the cover's stored path in the address so a replaced cover is refetched. The previous `opengraph-image.tsx` is removed: it never received its slug (`params` is a promise in this Next.js version), so all six resources showed the same "Free Resources" card, and X used the site-wide image. Uses `sharp` and `next/og`, already in use for Publications; no dependency, service or generated artwork.
@@ -452,11 +454,11 @@ The fixed navigation bar (4rem) slightly overlapped the top of "You've got an id
 
 ## Production baseline
 
-Two different commits; do not confuse them. Recorded after the Phase 04.02 promotion; confirm in Vercel before any later release.
+Recorded after the Phase 04.04-C/D promotion, 2026-12-07; confirm in Vercel before any later release. Documentation-only main commits do not require promotion.
 
-- **Repository baseline:** `main` at `6d2f7f997a0939acade3e24f3a94bc33e8e8268e`, PR #28; release documentation on a separate documentation-only branch.
-- **Live application:** Phase 04.04-B, `6d2f7f997a0939acade3e24f3a94bc33e8e8268e`, deployment `dpl_s6USRDyDfWWM421DH3UNGSSYJmEn`, [deployment](https://mba-site-k455yqre2-martindubreuil13-bytes-projects.vercel.app). Ready / Current; **CLOSED — LIVE — OWNER ACCEPTED**.
-- **Rollback:** Phase 04.03, `c51d1e0c75879fde3f0011f07bccb0fea9b9bfe3` / `dpl_H5GVkS11aHQTzg2JWb5eLMBSZv2V`, [retained Ready deployment](https://mba-site-hmfxdur4m-martindubreuil13-bytes-projects.vercel.app). No schema/data/environment change; rollback restores the prior discovery index, sitemap and hand-written llms.txt.
+- **Repository baseline:** `main` at `184a292347f3e4ac0b62cbbfd81bb27566492869`, PR #30; release documentation on a separate documentation-only branch.
+- **Live application:** Phase 04.04-C/D, `184a292347f3e4ac0b62cbbfd81bb27566492869`, deployment `dpl_GW2pJcHVPSYwb1K3CBTtz27F81Am`, [deployment](https://mba-site-bsxm7i3sk-martindubreuil13-bytes-projects.vercel.app). Ready / Current on modernbusinessarchitect.com; **CLOSED — LIVE — OWNER ACCEPTED**. `autoAssignCustomDomains=false` confirmed after promotion/restoration.
+- **Rollback:** Phase 04.04-B, `6d2f7f997a0939acade3e24f3a94bc33e8e8268e` / `dpl_s6USRDyDfWWM421DH3UNGSSYJmEn`, [retained Ready deployment](https://mba-site-k455yqre2-martindubreuil13-bytes-projects.vercel.app). No schema/data/environment change; rollback restores the generic resource sharing image, previous structured data and previous homepage spacing.
 - Earlier: Phase 02, merge `671d848cd72ddef2f0322bbd0c4187384f9c8295` ([PR #16](https://github.com/martindubreuil13-byte/mba-landing/pull/16)), deployment `dpl_8f4QrSF2kymCEh1b3aATdDuhr1Ne`, [deployment URL](https://mba-site-jqcx561e0-martindubreuil13-bytes-projects.vercel.app).
 - Phase 02 safeguards: `autoAssignCustomDomains=false` confirmed before merge, on the Ready staged build and after promotion/restoration. Phase 01 stayed live until the separately approved promotion. No other saved configuration or flags were changed.
 
@@ -757,3 +759,31 @@ After successful validation, promoted only `dpl_s6USRDyDfWWM421DH3UNGSSYJmEn`. C
 Limitations retained: freshness, publication/unpublication, outage and access-control behavior use automated evidence, not production content mutations. Catalogue cache is per-instance, refreshed after five minutes; outage fallback may retain last-good metadata until recovery (retry every 30 seconds), while direct resource/acquisition access remains uncached. Ranking changes in lower results documented in the handover remain. No indexing/ranking/citation guarantee. Deferred Phase 04.04-C/04.05 work, duplicate `/work` search records and large cover files remain untouched.
 
 Standing streamlined protocol is recorded above for subsequent releases. **Owner acceptance and formal closure — December 6, 2026.** The owner explicitly accepted Phase 04.04-B. Status: **CLOSED — LIVE — OWNER ACCEPTED**. Owner authorized finalizing/merging documentation-only PR #29 after required checks and synchronizing local main. No additional production testing, application changes or deployment. Preserve existing rollback `c51d1e0` / `dpl_H5GVkS11aHQTzg2JWb5eLMBSZv2V` and the recorded production safeguards; production remains `6d2f7f9` / `dpl_s6USRDyDfWWM421DH3UNGSSYJmEn`. Streamlined policy and documented limitations remain in force. Do not start Phase 04.04-C or Phase 04.05.
+
+
+## Phase 04.04-C/D production release — 2026-12-07
+
+**CLOSED — LIVE — OWNER ACCEPTED.** The owner authorized the controlled release subject to required checks. Step D's consolidated validation is complete within this release; no independent D deployment. Phase 04.05 remains unauthorized.
+
+| Item | Result |
+|---|---|
+| PR / merge | [PR #30](https://github.com/martindubreuil13-byte/mba-landing/pull/30), `184a292347f3e4ac0b62cbbfd81bb27566492869` |
+| Candidate identity | Application `22f735d` plus homepage correction `e819c7d`; approved tip `8321c8e` had advanced to `bc5d4c7` by 11 handover-evidence lines only. No application difference; main baseline matched `dee54c4` |
+| Production | `dpl_GW2pJcHVPSYwb1K3CBTtz27F81Am`, [validated deployment](https://mba-site-bsxm7i3sk-martindubreuil13-bytes-projects.vercel.app); Ready / Current on [modernbusinessarchitect.com](https://modernbusinessarchitect.com) after one controlled promotion |
+| Rollback | `6d2f7f997a0939acade3e24f3a94bc33e8e8268e` / `dpl_s6USRDyDfWWM421DH3UNGSSYJmEn`, [retained Ready deployment](https://mba-site-k455yqre2-martindubreuil13-bytes-projects.vercel.app) |
+| Required evidence | Candidate push [47655157993](https://github.com/martindubreuil13-byte/mba-landing/actions/runs/47655157993), PR [47754307819](https://github.com/martindubreuil13-byte/mba-landing/actions/runs/47754307819), merged commit [47754739850](https://github.com/martindubreuil13-byte/mba-landing/actions/runs/47754739850): passed; both candidate Vercel previews passed; production-project `mba-site` build passed |
+| Safeguards | `autoAssignCustomDomains=false` before merge, after staging and after promotion/restoration. Before promotion, old deployment remained Current and new production-target build was Ready / Staged. No secrets, database, content or other project configuration changed |
+
+One consolidated pass against the staged production-target build and real published data, then promotion identity/safeguard confirmation only:
+
+- All six resource sharing images rendered the correct complete storage-backed covers as 1200×630 PNGs, visually reviewed at full canvas. Sizes: consulting practice 408,359 bytes; Second Act 363,895; Bridge 77,178; Find One 92,487; Business Idea 102,990; Customer Map 78,683. All six legacy `opengraph-image` addresses navigated to their matching `/og` image; the 308 status uses the existing local/automated evidence.
+- All six resource pages had canonical production URLs, matching versioned Open Graph/X images, `CreativeWork` with published cover and `Audience`, and a linked `WebPage`. No inherited `CollectionPage`. Library title contains the site name once; only its index emits `CollectionPage`. The three tools had `WebApplication` plus linked `WebPage`; Architecting Intelligence had `Book` plus linked `WebPage` and a cleanly ended description.
+- Library remains 9 resources (3 interactive tools, 5 guides, 1 worksheet); Publications remains 3 books. `llms.txt` is plain text with all 12 Library items, canonical links and no private paths. Sitemap has 69 unique URLs and all 12 items. Pick My Brain uses successful unchanged Phase B evidence; no new logged searches or production writes.
+- Homepage headline fully visible below navigation in screenshots at 1440×900, 1366×600 and 390×844. Heading tops: 202.5px, 64px and 227px respectively. Desktop navigation ends at 64px; mobile clearance confirmed visually.
+- No material load failure observed. Deployment-scoped error/fatal runtime-log scan for the preceding 15 minutes returned no logs. No unrelated browser or operational audit; no full suite manually repeated.
+
+Limitations retained: third-party social caches and actual social-platform previews are not independently verified; no guarantee of indexing/ranking/citation. Five-minute image/catalogue caches and freshness, outage, publication/unpublication and access-control behavior use the retained automated evidence, without production mutations. Unknown/unpublished image behavior uses existing tests, not production content changes. Reality Check/Napkin custom images remain deferred to Phase 07; placeholder cover label, absent book ISBN/workExample, editorial descriptions and deferred large-cover optimization remain unchanged. The owner personally accepted the live desktop and mobile experience on December 7, 2026; this does not alter the agent verification limitations above.
+
+The duplicate, non-production-site `mba-landing` project's merged-commit production build failed its guard because `SCHEDULING_OPERATIONS_ENABLED` is not `true`. Both candidate previews and the actual `mba-site` production build passed. No configuration was changed to repair the duplicate project; this is recorded as an operational limitation, not a failure of the verified production deployment.
+
+**Owner acceptance and formal closure — December 7, 2026.** The owner explicitly confirmed desktop and mobile acceptance. Phase 04.04-C/D is **CLOSED — LIVE — OWNER ACCEPTED**. Documentation-only PR #31 is authorized for finalization and merge after required checks, followed by local main synchronization. Preserve the standing streamlined policy, all documented limitations, production `184a292` / `dpl_GW2pJcHVPSYwb1K3CBTtz27F81Am`, rollback `6d2f7f9` / `dpl_s6USRDyDfWWM421DH3UNGSSYJmEn`, `autoAssignCustomDomains=false`, unrelated branches and untracked folders. No additional production testing, application changes or promotion. Phase 04.05 remains unauthorized. End the session.
