@@ -19,7 +19,7 @@ Applies to this and subsequent website architecture releases; supersedes repeate
 
 ## Status
 
-**Phase 04.05 (2026-12-07): DEPLOYED — PENDING OWNER ACCEPTANCE.** Pick My Brain centralization is live at `222c26a` following PR #32 and one controlled promotion. Targeted staged validation passed; see the [release record](#phase-0405-production-release--2026-12-07).
+**Phase 04.05 (2026-12-07): CLOSED — LIVE — OWNER ACCEPTED.** Pick My Brain centralization is live at `222c26a` following PR #32 and one controlled promotion. Targeted staged validation passed; see the [release record](#phase-0405-production-release--2026-12-07).
 
 **Phase 04.04-C/D (2026-12-07): CLOSED — LIVE — OWNER ACCEPTED.** PR #30 merged and the validated production build was promoted once, at `184a292`. Consolidated real-data validation completed both C and D. See the [release record](#phase-0404-cd-production-release--2026-12-07).
 
@@ -27,11 +27,11 @@ Applies to this and subsequent website architecture releases; supersedes repeate
 
 | | |
 |---|---|
-| Last accepted release | Phase 04.04-C/D, live at `184a292`; owner personally accepted desktop and mobile, December 7, 2026. **CLOSED — LIVE — OWNER ACCEPTED** |
-| Current release | Phase 04.05, Pick My Brain centralization, live at `222c26a`: **DEPLOYED — PENDING OWNER ACCEPTANCE** |
-| In progress | Phase 04.05: consolidated validation passed; awaiting owner desktop and mobile acceptance |
+| Last accepted release | Phase 04.05, live at `222c26a`; owner accepted December 7, 2026 after reviewing the live interface, contextual invitation and private question dialog in desktop Safari. **CLOSED — LIVE — OWNER ACCEPTED** |
+| Current release | Phase 04.05, Pick My Brain centralization, live at `222c26a`: **CLOSED — LIVE — OWNER ACCEPTED** |
+| In progress | None. Phase 04.05 formally closed following explicit owner acceptance, December 7, 2026 |
 | State | Phase 03A formally closed following explicit owner production acceptance, 2026-12-03. Phase 04 Library audit accepted. |
-| Next authorized assignment | Await owner acceptance of Phase 04.05, then documentation-only closure through its PR. No further promotion or repeated production validation. **Phase 04.06 is not authorized.** |
+| Next authorized assignment | None. Documentation-only closure through PR #33 authorized; no additional production testing or deployment. **Phase 04.06 is not authorized.** |
 
 ## Roadmap
 
@@ -48,7 +48,7 @@ Applies to this and subsequent website architecture releases; supersedes repeate
 | 04.02-E01 | Library: independent addition, [The Monday Experiment](#independent-addition-0402-e01-the-monday-experiment) | **CLOSED — LIVE — OWNER ACCEPTED** |
 | 04.03 | Library: [resource presentation](#phase-0403-library-resource-presentation) | **ACCEPTED — CLOSED** |
 | 04.04 | Library: [discoverability](#phase-0404-library-discoverability). A, audit delivered; B closed; C content identity and D consolidated validation deployed together | C/D: **CLOSED — LIVE — OWNER ACCEPTED** |
-| 04.05 | [Pick My Brain centralization](#phase-0405-pick-my-brain-centralization): one search, on the Knowledge Hub | **DEPLOYED — PENDING OWNER ACCEPTANCE** |
+| 04.05 | [Pick My Brain centralization](#phase-0405-pick-my-brain-centralization): one search, on the Knowledge Hub | **CLOSED — LIVE — OWNER ACCEPTED** |
 | 04.06 onwards | Library: later steps | Not authorized |
 | 05 | Academy | Not authorized |
 | 06 | Business Architecture and commercial journey | Not authorized |
@@ -498,7 +498,7 @@ One component, rendered in two places. The Knowledge Hub shows Pick My Brain as 
 Recorded after the Phase 04.05 promotion, 2026-12-07; confirm in Vercel before any later release. Documentation-only main commits do not require promotion.
 
 - **Repository baseline:** `main` at `222c26a8831f8bc4bb629dc9f5095bc26830ae42`, PR #32; release documentation on a separate documentation-only branch.
-- **Live application:** Phase 04.05, `222c26a8831f8bc4bb629dc9f5095bc26830ae42`, deployment `dpl_HgBozaoEZ5z4pFSFUxEbvEkwLjE9`, [deployment](https://mba-site-iiquif8io-martindubreuil13-bytes-projects.vercel.app). Ready / Current on modernbusinessarchitect.com; **DEPLOYED — PENDING OWNER ACCEPTANCE**. `autoAssignCustomDomains=false` confirmed after promotion/restoration.
+- **Live application:** Phase 04.05, `222c26a8831f8bc4bb629dc9f5095bc26830ae42`, deployment `dpl_HgBozaoEZ5z4pFSFUxEbvEkwLjE9`, [deployment](https://mba-site-iiquif8io-martindubreuil13-bytes-projects.vercel.app). Ready / Current on modernbusinessarchitect.com; **CLOSED — LIVE — OWNER ACCEPTED**. `autoAssignCustomDomains=false` confirmed after promotion/restoration.
 - **Rollback:** Phase 04.04-C/D, `184a292347f3e4ac0b62cbbfd81bb27566492869` / `dpl_GW2pJcHVPSYwb1K3CBTtz27F81Am`, [retained Ready deployment](https://mba-site-bsxm7i3sk-martindubreuil13-bytes-projects.vercel.app). No schema/data/environment change; rollback restores the full search block above the footer.
 - Earlier: Phase 02, merge `671d848cd72ddef2f0322bbd0c4187384f9c8295` ([PR #16](https://github.com/martindubreuil13-byte/mba-landing/pull/16)), deployment `dpl_8f4QrSF2kymCEh1b3aATdDuhr1Ne`, [deployment URL](https://mba-site-jqcx561e0-martindubreuil13-bytes-projects.vercel.app).
 - Phase 02 safeguards: `autoAssignCustomDomains=false` confirmed before merge, on the Ready staged build and after promotion/restoration. Phase 01 stayed live until the separately approved promotion. No other saved configuration or flags were changed.
@@ -832,7 +832,7 @@ The duplicate, non-production-site `mba-landing` project's merged-commit product
 
 ## Phase 04.05 production release — 2026-12-07
 
-**DEPLOYED — PENDING OWNER ACCEPTANCE.** The owner approved the implementation and authorized merge and one controlled promotion subject to required checks. No Phase 04.06.
+**CLOSED — LIVE — OWNER ACCEPTED.** The owner approved the implementation and authorized merge and one controlled promotion subject to required checks. No Phase 04.06.
 
 | Item | Result |
 |---|---|
@@ -850,6 +850,6 @@ Consolidated targeted validation was performed once against the production-targe
 - Existing private dialog opens on the article at mobile width and the commercial page at desktop width, with the existing privacy wording; closes normally. Desktop/mobile screenshots reviewed; central search, invitation and dialog presentation clean after page reveal. No browser console errors observed.
 - No search executed, no question submitted, no email or production data write. Unchanged search ranking/discovery, submission/storage/admin and access-control behavior use retained evidence; this release did not independently retest them. Only identity/Ready/Current and safeguard confirmation followed promotion, without duplicated application validation.
 
-Limitations: no physical devices, real Safari or screen-reader validation by the agent; owner personal review pending. Effects on article-origin searches/questions remain observational, not guaranteed; admin reporting may show them. The unused PickMyBrain site layout remains deferred. Existing submission limitation (provider acceptance established earlier, inbox delivery not independently verified) remains. The duplicate `mba-landing` merged production build again failed its existing `SCHEDULING_OPERATIONS_ENABLED=true` guard; both candidate previews and the actual `mba-site` production build passed. Duplicate-project configuration was not changed.
+Limitations: no physical devices, real Safari or screen-reader validation by the agent; owner reviewed the live interface, including the contextual invitation and private question dialog, in desktop Safari and accepted Phase 04.05 on December 7, 2026. This owner review is distinct from agent verification limitations. Effects on article-origin searches/questions remain observational, not guaranteed; admin reporting may show them. The unused PickMyBrain site layout remains deferred. Existing submission limitation (provider acceptance established earlier, inbox delivery not independently verified) remains. The duplicate `mba-landing` merged production build again failed its existing `SCHEDULING_OPERATIONS_ENABLED=true` guard; both candidate previews and the actual `mba-site` production build passed. Duplicate-project configuration was not changed.
 
-Documentation-only closure PR prepared separately; await explicit owner acceptance before finalizing closure/merging it. Preserve the streamlined policy, documented limitations, rollback, safeguards, unrelated branches and untracked folders. No further promotion is required for documentation closure. Phase 04.06 remains unauthorized.
+**Owner acceptance and formal closure — December 7, 2026.** The owner explicitly accepted Phase 04.05 after reviewing the live interface, including the contextual invitation and private question dialog in desktop Safari. Status: **CLOSED — LIVE — OWNER ACCEPTED**. Owner authorized finalizing/merging documentation-only PR #33 after required checks and synchronizing local main. Preserve the streamlined policy, documented limitations, production `222c26a` / `dpl_HgBozaoEZ5z4pFSFUxEbvEkwLjE9`, rollback `184a292` / `dpl_GW2pJcHVPSYwb1K3CBTtz27F81Am`, `autoAssignCustomDomains=false`, unrelated branches and untracked folders. No further production testing, application changes, deployment or regression audits. Phase 04.06 remains unauthorized. End the session.
