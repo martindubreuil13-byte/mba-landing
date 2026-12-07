@@ -2,6 +2,20 @@
 
 For Codex. Prepared by Claude Code on 2026-12-06. Read [AGENTS.md](../../AGENTS.md), [WORKFLOW.md](../WORKFLOW.md) and the [V2.0 record](../website-architecture-v2.md#step-c-content-identity). Follow the standing risk-proportionate protocol.
 
+## Release outcome — 2026-12-07
+
+**DEPLOYED — PENDING OWNER ACCEPTANCE.** [PR #30](https://github.com/martindubreuil13-byte/mba-landing/pull/30) merged at `184a292347f3e4ac0b62cbbfd81bb27566492869`. One controlled promotion of the validated production-target deployment `dpl_GW2pJcHVPSYwb1K3CBTtz27F81Am`, [deployment URL](https://mba-site-bsxm7i3sk-martindubreuil13-bytes-projects.vercel.app), is Ready / Current on [modernbusinessarchitect.com](https://modernbusinessarchitect.com). Rollback `6d2f7f9` / `dpl_s6USRDyDfWWM421DH3UNGSSYJmEn` remains Ready. `autoAssignCustomDomains=false` confirmed before merge, after staging and after promotion/restoration.
+
+Actual branch head `bc5d4c7` added only 11 release-evidence lines after the supplied `8321c8e`; application code still exactly matches `e819c7d`. Main matched `dee54c4`. Candidate push, PR and merged-commit Release checks passed; both candidate Vercel previews and the real production project's build passed. Claude's successful local and Phase B evidence was reused.
+
+Consolidated staged real-data validation completed C and D: all six correct complete storage-backed sharing images rendered as 1200×630 PNGs (77–409 KB); all six legacy addresses reached matching `/og` images; all six resource metadata/CreativeWork/Audience/linked WebPage identities matched; Library CollectionPage was isolated to its index; three tool entities and one book identity matched. Library remains 9/3/5/1, Publications 3; plain-text llms covers all 12 items without private paths, sitemap has 69 unique URLs and all 12 items. Pick My Brain reuses unchanged Phase B evidence, with no logged search. Homepage headline clears navigation at 1440×900, 1366×600 and 390×844. Error/fatal runtime-log scan returned no entries. Only deployment identity and safeguards were confirmed after promotion, without repeating application validation.
+
+The duplicate `mba-landing` merged-commit production build failed its scheduling-flag guard; both previews and the actual `mba-site` production build passed. No duplicate-project configuration changes were made. This does not affect the verified production deployment.
+
+See the [shared release record](../website-architecture-v2.md#phase-0404-cd-production-release--2026-12-07) for exact CI runs, image sizes and retained limitations. Physical-device owner acceptance and documentation-only closure remain pending. No Phase 04.05.
+
+The preparation/checklist below is retained as historical handover context. The standing streamlined policy and the owner's narrower consolidated validation supersede its suggestion of a live repeat or unrelated admin/operational checks; those were not performed. Unknown/unpublished behavior, redirect status 308 and unchanged search/freshness/access-control logic retain existing test evidence.
+
 ## Assignment
 
 Release Phase 04.04-C (content identity) combined with the final discovery validation formerly planned as Phase 04.04-D. The owner approved the implementation and the rendered share-image previews. **Codex manages the production release. Do not start Phase 04.05.** This document authorizes nothing: get Martin's explicit approval in your own session for the merge, promotion, any rollback, any production write and any logged search.
@@ -60,7 +74,7 @@ Previews have no database, so none of this was observable by Claude Code. Real-d
 
 ## Remaining limitations
 
-- Real-data and storage behaviour of the share image untested by any agent; no browser or social-platform preview tool was used. Platforms cache images by address and may show the old one until they re-read the page (the redirect and the versioned address help).
+- Real-data storage-backed rendering is now confirmed for all six published resources in a browser. Actual third-party social-platform previews and cache refresh are not independently verified. Platforms may show an old image until they re-read the page (the redirect and versioned address help).
 - Reality Check and Napkin Principle share the site-wide image; custom ones are in the Phase 07 backlog.
 - The portrait placeholder cover (`/api/resources/cover`) keeps its original oxblood label; only the share card changed, as approved.
 - No `workExample` or ISBN for books: none is entered in admin. Four resource descriptions exceed 200 characters and are kept as editorial wording.
