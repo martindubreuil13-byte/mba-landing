@@ -4,7 +4,7 @@ For Codex. Prepared by Claude Code on 2026-12-06. Read [AGENTS.md](../../AGENTS.
 
 ## Release outcome — 2026-12-07
 
-**DEPLOYED — PENDING OWNER ACCEPTANCE.** [PR #30](https://github.com/martindubreuil13-byte/mba-landing/pull/30) merged at `184a292347f3e4ac0b62cbbfd81bb27566492869`. One controlled promotion of the validated production-target deployment `dpl_GW2pJcHVPSYwb1K3CBTtz27F81Am`, [deployment URL](https://mba-site-bsxm7i3sk-martindubreuil13-bytes-projects.vercel.app), is Ready / Current on [modernbusinessarchitect.com](https://modernbusinessarchitect.com). Rollback `6d2f7f9` / `dpl_s6USRDyDfWWM421DH3UNGSSYJmEn` remains Ready. `autoAssignCustomDomains=false` confirmed before merge, after staging and after promotion/restoration.
+**CLOSED — LIVE — OWNER ACCEPTED.** [PR #30](https://github.com/martindubreuil13-byte/mba-landing/pull/30) merged at `184a292347f3e4ac0b62cbbfd81bb27566492869`. One controlled promotion of the validated production-target deployment `dpl_GW2pJcHVPSYwb1K3CBTtz27F81Am`, [deployment URL](https://mba-site-bsxm7i3sk-martindubreuil13-bytes-projects.vercel.app), is Ready / Current on [modernbusinessarchitect.com](https://modernbusinessarchitect.com). Rollback `6d2f7f9` / `dpl_s6USRDyDfWWM421DH3UNGSSYJmEn` remains Ready. `autoAssignCustomDomains=false` confirmed before merge, after staging and after promotion/restoration.
 
 Actual branch head `bc5d4c7` added only 11 release-evidence lines after the supplied `8321c8e`; application code still exactly matches `e819c7d`. Main matched `dee54c4`. Candidate push, PR and merged-commit Release checks passed; both candidate Vercel previews and the real production project's build passed. Claude's successful local and Phase B evidence was reused.
 
@@ -12,7 +12,7 @@ Consolidated staged real-data validation completed C and D: all six correct comp
 
 The duplicate `mba-landing` merged-commit production build failed its scheduling-flag guard; both previews and the actual `mba-site` production build passed. No duplicate-project configuration changes were made. This does not affect the verified production deployment.
 
-See the [shared release record](../website-architecture-v2.md#phase-0404-cd-production-release--2026-12-07) for exact CI runs, image sizes and retained limitations. Physical-device owner acceptance and documentation-only closure remain pending. No Phase 04.05.
+See the [shared release record](../website-architecture-v2.md#phase-0404-cd-production-release--2026-12-07) for exact CI runs, image sizes and retained limitations. The owner confirmed desktop and mobile acceptance on December 7, 2026 and authorized documentation-only closure through PR #31 after required checks. No additional production testing or deployment. No Phase 04.05.
 
 The preparation/checklist below is retained as historical handover context. The standing streamlined policy and the owner's narrower consolidated validation supersede its suggestion of a live repeat or unrelated admin/operational checks; those were not performed. Unknown/unpublished behavior, redirect status 308 and unchanged search/freshness/access-control logic retain existing test evidence.
 
