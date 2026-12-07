@@ -19,6 +19,8 @@ Applies to this and subsequent website architecture releases; supersedes repeate
 
 ## Status
 
+**Phase 04.05 (2026-12-07): DEPLOYED — PENDING OWNER ACCEPTANCE.** Pick My Brain centralization is live at `222c26a` following PR #32 and one controlled promotion. Targeted staged validation passed; see the [release record](#phase-0405-production-release--2026-12-07).
+
 **Phase 04.04-C/D (2026-12-07): CLOSED — LIVE — OWNER ACCEPTED.** PR #30 merged and the validated production build was promoted once, at `184a292`. Consolidated real-data validation completed both C and D. See the [release record](#phase-0404-cd-production-release--2026-12-07).
 
 **Phase 04.04 (2026-12-06):** Step A, the [discoverability audit](#phase-0404-library-discoverability), is delivered. Step B, discovery architecture, is **CLOSED — LIVE — OWNER ACCEPTED** at `6d2f7f9`. Phase 04.03 is closed and its record is on `main` (PR #27).
@@ -26,10 +28,10 @@ Applies to this and subsequent website architecture releases; supersedes repeate
 | | |
 |---|---|
 | Last accepted release | Phase 04.04-C/D, live at `184a292`; owner personally accepted desktop and mobile, December 7, 2026. **CLOSED — LIVE — OWNER ACCEPTED** |
-| Current release | Phase 04.04-C/D, content identity and homepage clearance, live at `184a292`: **CLOSED — LIVE — OWNER ACCEPTED** |
-| In progress | [Phase 04.05, Pick My Brain centralization](#phase-0405-pick-my-brain-centralization): owner-approved 2026-12-07; on `feat/pick-my-brain-centralization` (from `main` `d05ca63`), release handover for Codex written; **not merged or deployed** |
+| Current release | Phase 04.05, Pick My Brain centralization, live at `222c26a`: **DEPLOYED — PENDING OWNER ACCEPTANCE** |
+| In progress | Phase 04.05: consolidated validation passed; awaiting owner desktop and mobile acceptance |
 | State | Phase 03A formally closed following explicit owner production acceptance, 2026-12-03. Phase 04 Library audit accepted. |
-| Next authorized assignment | Phase 04.05: Codex release decision using the [handover](website-architecture-v2/phase-04-05-release-handover.md); merge and deployment need the owner's explicit approval. **Phase 04.06 is not authorized.** |
+| Next authorized assignment | Await owner acceptance of Phase 04.05, then documentation-only closure through its PR. No further promotion or repeated production validation. **Phase 04.06 is not authorized.** |
 
 ## Roadmap
 
@@ -46,7 +48,7 @@ Applies to this and subsequent website architecture releases; supersedes repeate
 | 04.02-E01 | Library: independent addition, [The Monday Experiment](#independent-addition-0402-e01-the-monday-experiment) | **CLOSED — LIVE — OWNER ACCEPTED** |
 | 04.03 | Library: [resource presentation](#phase-0403-library-resource-presentation) | **ACCEPTED — CLOSED** |
 | 04.04 | Library: [discoverability](#phase-0404-library-discoverability). A, audit delivered; B closed; C content identity and D consolidated validation deployed together | C/D: **CLOSED — LIVE — OWNER ACCEPTED** |
-| 04.05 | [Pick My Brain centralization](#phase-0405-pick-my-brain-centralization): one search, on the Knowledge Hub | Owner-approved; release prepared |
+| 04.05 | [Pick My Brain centralization](#phase-0405-pick-my-brain-centralization): one search, on the Knowledge Hub | **DEPLOYED — PENDING OWNER ACCEPTANCE** |
 | 04.06 onwards | Library: later steps | Not authorized |
 | 05 | Academy | Not authorized |
 | 06 | Business Architecture and commercial journey | Not authorized |
@@ -493,11 +495,11 @@ One component, rendered in two places. The Knowledge Hub shows Pick My Brain as 
 
 ## Production baseline
 
-Recorded after the Phase 04.04-C/D promotion, 2026-12-07; confirm in Vercel before any later release. Documentation-only main commits do not require promotion.
+Recorded after the Phase 04.05 promotion, 2026-12-07; confirm in Vercel before any later release. Documentation-only main commits do not require promotion.
 
-- **Repository baseline:** `main` at `184a292347f3e4ac0b62cbbfd81bb27566492869`, PR #30; release documentation on a separate documentation-only branch.
-- **Live application:** Phase 04.04-C/D, `184a292347f3e4ac0b62cbbfd81bb27566492869`, deployment `dpl_GW2pJcHVPSYwb1K3CBTtz27F81Am`, [deployment](https://mba-site-bsxm7i3sk-martindubreuil13-bytes-projects.vercel.app). Ready / Current on modernbusinessarchitect.com; **CLOSED — LIVE — OWNER ACCEPTED**. `autoAssignCustomDomains=false` confirmed after promotion/restoration.
-- **Rollback:** Phase 04.04-B, `6d2f7f997a0939acade3e24f3a94bc33e8e8268e` / `dpl_s6USRDyDfWWM421DH3UNGSSYJmEn`, [retained Ready deployment](https://mba-site-k455yqre2-martindubreuil13-bytes-projects.vercel.app). No schema/data/environment change; rollback restores the generic resource sharing image, previous structured data and previous homepage spacing.
+- **Repository baseline:** `main` at `222c26a8831f8bc4bb629dc9f5095bc26830ae42`, PR #32; release documentation on a separate documentation-only branch.
+- **Live application:** Phase 04.05, `222c26a8831f8bc4bb629dc9f5095bc26830ae42`, deployment `dpl_HgBozaoEZ5z4pFSFUxEbvEkwLjE9`, [deployment](https://mba-site-iiquif8io-martindubreuil13-bytes-projects.vercel.app). Ready / Current on modernbusinessarchitect.com; **DEPLOYED — PENDING OWNER ACCEPTANCE**. `autoAssignCustomDomains=false` confirmed after promotion/restoration.
+- **Rollback:** Phase 04.04-C/D, `184a292347f3e4ac0b62cbbfd81bb27566492869` / `dpl_GW2pJcHVPSYwb1K3CBTtz27F81Am`, [retained Ready deployment](https://mba-site-bsxm7i3sk-martindubreuil13-bytes-projects.vercel.app). No schema/data/environment change; rollback restores the full search block above the footer.
 - Earlier: Phase 02, merge `671d848cd72ddef2f0322bbd0c4187384f9c8295` ([PR #16](https://github.com/martindubreuil13-byte/mba-landing/pull/16)), deployment `dpl_8f4QrSF2kymCEh1b3aATdDuhr1Ne`, [deployment URL](https://mba-site-jqcx561e0-martindubreuil13-bytes-projects.vercel.app).
 - Phase 02 safeguards: `autoAssignCustomDomains=false` confirmed before merge, on the Ready staged build and after promotion/restoration. Phase 01 stayed live until the separately approved promotion. No other saved configuration or flags were changed.
 
@@ -826,3 +828,28 @@ Limitations retained: third-party social caches and actual social-platform previ
 The duplicate, non-production-site `mba-landing` project's merged-commit production build failed its guard because `SCHEDULING_OPERATIONS_ENABLED` is not `true`. Both candidate previews and the actual `mba-site` production build passed. No configuration was changed to repair the duplicate project; this is recorded as an operational limitation, not a failure of the verified production deployment.
 
 **Owner acceptance and formal closure — December 7, 2026.** The owner explicitly confirmed desktop and mobile acceptance. Phase 04.04-C/D is **CLOSED — LIVE — OWNER ACCEPTED**. Documentation-only PR #31 is authorized for finalization and merge after required checks, followed by local main synchronization. Preserve the standing streamlined policy, all documented limitations, production `184a292` / `dpl_GW2pJcHVPSYwb1K3CBTtz27F81Am`, rollback `6d2f7f9` / `dpl_s6USRDyDfWWM421DH3UNGSSYJmEn`, `autoAssignCustomDomains=false`, unrelated branches and untracked folders. No additional production testing, application changes or promotion. Phase 04.05 remains unauthorized. End the session.
+
+
+## Phase 04.05 production release — 2026-12-07
+
+**DEPLOYED — PENDING OWNER ACCEPTANCE.** The owner approved the implementation and authorized merge and one controlled promotion subject to required checks. No Phase 04.06.
+
+| Item | Result |
+|---|---|
+| PR / merge | [PR #32](https://github.com/martindubreuil13-byte/mba-landing/pull/32), `222c26a8831f8bc4bb629dc9f5095bc26830ae42` |
+| Candidate | Exact supplied tip `5b851433ab299a45ce875df2d0833ae98135a599`; application `2f5725560325368439243dcf50a584fd95b2c5fd`; later changes documentation only. Main matched `d05ca63`; approved scope confirmed |
+| Production | `dpl_HgBozaoEZ5z4pFSFUxEbvEkwLjE9`, [deployment](https://mba-site-iiquif8io-martindubreuil13-bytes-projects.vercel.app), Ready / Current on [modernbusinessarchitect.com](https://modernbusinessarchitect.com) |
+| Rollback | `184a292347f3e4ac0b62cbbfd81bb27566492869` / `dpl_GW2pJcHVPSYwb1K3CBTtz27F81Am`, [Ready deployment](https://mba-site-bsxm7i3sk-martindubreuil13-bytes-projects.vercel.app), retained |
+| Required evidence | Head push [47769952805](https://github.com/martindubreuil13-byte/mba-landing/actions/runs/47769952805), PR [47771361139](https://github.com/martindubreuil13-byte/mba-landing/actions/runs/47771361139) and merge [47771839207](https://github.com/martindubreuil13-byte/mba-landing/actions/runs/47771839207): Release checks passed. Both candidate Vercel previews passed; `mba-site` production build passed. Claude's 1,727 passing / 110 skipped tests, types, lint, build and release guard reused; no manual full-suite repeat |
+| Safeguards | `autoAssignCustomDomains=false` before merge, after staging and after promotion/restoration. Prior deployment stayed Current until promotion; new build was Ready / Staged. Exactly one promotion; no secret, database or unrelated configuration changes |
+
+Consolidated targeted validation was performed once against the production-target staged build, at 1440×900 and 390×844:
+
+- `/answers#pick-my-brain` lands on the invitation at both widths; its contextual link opens `/knowledge#pick-my-brain` with the central search visible. One search input on the hub, none in the footer invitations.
+- `/answers`, `/thinking`, the consulting-after-corporate answer, `/thinking/business-ai-agent-readiness-security`, `/resources` and `/work`: one invitation, correct hub destination, one question action and one dialog per page, no horizontal overflow. Answers and Thinking retain their own action; their footer invitation adds none. Article, essay, Library and commercial pages have footer direct-question access.
+- Existing private dialog opens on the article at mobile width and the commercial page at desktop width, with the existing privacy wording; closes normally. Desktop/mobile screenshots reviewed; central search, invitation and dialog presentation clean after page reveal. No browser console errors observed.
+- No search executed, no question submitted, no email or production data write. Unchanged search ranking/discovery, submission/storage/admin and access-control behavior use retained evidence; this release did not independently retest them. Only identity/Ready/Current and safeguard confirmation followed promotion, without duplicated application validation.
+
+Limitations: no physical devices, real Safari or screen-reader validation by the agent; owner personal review pending. Effects on article-origin searches/questions remain observational, not guaranteed; admin reporting may show them. The unused PickMyBrain site layout remains deferred. Existing submission limitation (provider acceptance established earlier, inbox delivery not independently verified) remains. The duplicate `mba-landing` merged production build again failed its existing `SCHEDULING_OPERATIONS_ENABLED=true` guard; both candidate previews and the actual `mba-site` production build passed. Duplicate-project configuration was not changed.
+
+Documentation-only closure PR prepared separately; await explicit owner acceptance before finalizing closure/merging it. Preserve the streamlined policy, documented limitations, rollback, safeguards, unrelated branches and untracked folders. No further promotion is required for documentation closure. Phase 04.06 remains unauthorized.
