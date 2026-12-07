@@ -117,6 +117,50 @@ describe("Knowledge Hub", () => {
     expect(renderToStaticMarkup(<Footer />)).toContain('id="pick-my-brain"');
   });
 
+  it("elsewhere, invites visitors to the Knowledge Hub's search instead of repeating it, and old anchors still land there", () => {
+    for (const pathname of ["/answers", "/thinking", "/answers/what-is-business-architecture", "/resources"]) {
+      route.pathname = pathname;
+      const footer = renderToStaticMarkup(<Footer />);
+      expect(footer, pathname).toContain('<section id="pick-my-brain"');
+      expect(footer).toContain('href="/knowledge#pick-my-brain"');
+      expect(footer).toContain("Search the Knowledge Hub");
+      expect(footer).not.toContain("pick-my-brain-query");
+      // The invitation itself has no search box; a page without its own question dialog also gets the footer's (see below).
+      expect(footer.match(/<section id="pick-my-brain"[\s\S]*?<\/section>/)![0]).not.toMatch(/<input|<form/);
+    }
+    const hub = render();
+    expect(hub).toContain('id="pick-my-brain-query"');
+    expect(hub).not.toContain("Search the Knowledge Hub");
+    expect(hub).toMatch(/<section id="pick-my-brain"[^>]*scroll-mt-/);
+  });
+
+  it("offers one way to ask a question on every page: the page's own where it has one, otherwise the footer's", async () => {
+    const own = (pathname: string) => { route.pathname = pathname; return renderToStaticMarkup(<Footer />); };
+    for (const pathname of ["/answers", "/thinking"]) {
+      const footer = own(pathname);
+      expect(footer, pathname).not.toContain('href="#ask"');
+      expect(footer).not.toContain('id="ask"');
+    }
+    for (const pathname of ["/answers/what-is-business-architecture", "/thinking/architecting-intelligence", "/resources", "/work", "/martin"]) {
+      const footer = own(pathname);
+      expect(footer.match(/href="#ask"/g), pathname).toHaveLength(1);
+      expect(footer.match(/<dialog[^>]* id="ask"/g)).toHaveLength(1);
+      expect(footer).toContain("Ask me directly");
+    }
+    // The list of pages with their own dialog is exactly the pages that mount one.
+    const { PAGES_WITH_OWN_ASK } = await import("@/app/components/Footer");
+    const mounting: string[] = [];
+    const walk = (dir: string) => {
+      for (const name of fs.readdirSync(dir)) {
+        const full = path.join(dir, name);
+        if (fs.statSync(full).isDirectory()) walk(full);
+        else if (name === "page.tsx" && fs.readFileSync(full, "utf8").includes("<AskDialog")) mounting.push("/" + path.relative(APP, dir).split(path.sep).join("/"));
+      }
+    };
+    walk(APP);
+    expect(mounting.sort()).toEqual([...PAGES_WITH_OWN_ASK].sort());
+  });
+
   it("never offers a button that cannot work yet, and keeps ids unique", () => {
     const html = main();
     expect(html).toMatch(/<button type="submit" disabled=""[^>]*>Send it/);

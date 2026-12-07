@@ -2,7 +2,11 @@
 
 import { usePathname } from "next/navigation";
 import Link from "next/link";
-import PickMyBrain from "@/app/components/PickMyBrain";
+import PickMyBrainInvitation from "@/app/components/pick-my-brain/PickMyBrainInvitation";
+import AskDialog from "@/app/components/knowledge/AskDialog";
+
+/** Pages that mount their own Ask a Question dialog and link to it ("Ask me directly"). Elsewhere the footer offers it. */
+export const PAGES_WITH_OWN_ASK = new Set(["/knowledge", "/answers", "/thinking"]);
 import ConsentPreferencesLink from "@/app/components/ConsentPreferencesLink";
 
 export default function Footer() {
@@ -27,8 +31,10 @@ export default function Footer() {
 
   return (
     <>
-    {/* The Knowledge Hub presents Pick My Brain itself, in the body of the page. */}
-    {pathname !== "/knowledge" && <PickMyBrain />}
+    {/* Pick My Brain lives on the Knowledge Hub; every other page invites visitors there, and, where the page has no question
+        action of its own, also offers the same private question dialog. */}
+    {pathname !== "/knowledge" && <PickMyBrainInvitation withAsk={!PAGES_WITH_OWN_ASK.has(pathname)} />}
+    {!PAGES_WITH_OWN_ASK.has(pathname) && <AskDialog />}
     <footer className="w-full bg-[#f5f1ed] text-[#1a1816]">
       <div className="px-6 md:px-12 lg:px-16 py-6 md:py-5">
         <div className="max-w-6xl mx-auto">
