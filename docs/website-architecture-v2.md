@@ -27,9 +27,9 @@ Applies to this and subsequent website architecture releases; supersedes repeate
 |---|---|
 | Last accepted release | Phase 04.04-C/D, live at `184a292`; owner personally accepted desktop and mobile, December 7, 2026. **CLOSED — LIVE — OWNER ACCEPTED** |
 | Current release | Phase 04.04-C/D, content identity and homepage clearance, live at `184a292`: **CLOSED — LIVE — OWNER ACCEPTED** |
-| In progress | None. Phase 04.04-C/D formally closed following owner desktop and mobile acceptance, December 7, 2026 |
+| In progress | [Phase 04.05, Pick My Brain centralization](#phase-0405-pick-my-brain-centralization): owner-approved 2026-12-07; on `feat/pick-my-brain-centralization` (from `main` `d05ca63`), release handover for Codex written; **not merged or deployed** |
 | State | Phase 03A formally closed following explicit owner production acceptance, 2026-12-03. Phase 04 Library audit accepted. |
-| Next authorized assignment | None. Documentation-only closure through PR #31 authorized; no additional production testing or deployment. **Phase 04.05 is not authorized.** |
+| Next authorized assignment | Phase 04.05: Codex release decision using the [handover](website-architecture-v2/phase-04-05-release-handover.md); merge and deployment need the owner's explicit approval. **Phase 04.06 is not authorized.** |
 
 ## Roadmap
 
@@ -46,7 +46,8 @@ Applies to this and subsequent website architecture releases; supersedes repeate
 | 04.02-E01 | Library: independent addition, [The Monday Experiment](#independent-addition-0402-e01-the-monday-experiment) | **CLOSED — LIVE — OWNER ACCEPTED** |
 | 04.03 | Library: [resource presentation](#phase-0403-library-resource-presentation) | **ACCEPTED — CLOSED** |
 | 04.04 | Library: [discoverability](#phase-0404-library-discoverability). A, audit delivered; B closed; C content identity and D consolidated validation deployed together | C/D: **CLOSED — LIVE — OWNER ACCEPTED** |
-| 04.05 onwards | Library: later steps, including Pick My Brain centralization | Not authorized |
+| 04.05 | [Pick My Brain centralization](#phase-0405-pick-my-brain-centralization): one search, on the Knowledge Hub | Owner-approved; release prepared |
+| 04.06 onwards | Library: later steps | Not authorized |
 | 05 | Academy | Not authorized |
 | 06 | Business Architecture and commercial journey | Not authorized |
 | 07 | Visual harmonization and homepage alignment | Not authorized |
@@ -195,7 +196,7 @@ No existing URL changed. `/knowledge` is in the sitemap, `llms.txt`, the release
 ### Owner decisions (2026-12-03)
 
 - Typography, proportions, responsive adjustments and entrance animation are retained as built.
-- **Pick My Brain stays on `/answers` and `/thinking`** (the site-wide block above the footer): visitors arriving from search engines or AI recommendations must reach it without going to the hub. Existing anchors, notably `/answers#pick-my-brain`, are preserved.
+- **Superseded by Phase 04.05 (owner brief, 2026-12-07):** the full search now lives only on the Knowledge Hub; other pages carry a short invitation to it, which keeps the `#pick-my-brain` anchor. Original decision: **Pick My Brain stays on `/answers` and `/thinking`** (the site-wide block above the footer): visitors arriving from search engines or AI recommendations must reach it without going to the hub. Existing anchors, notably `/answers#pick-my-brain`, are preserved.
 - Question submission wording, in the dialog and in the site-wide block: "Your question is sent privately. I may contact you about answering it publicly, but nothing will be published without your permission." No personal reply is promised. The privacy line and the submission itself are unchanged.
 - **Knowledge is a direct link to `/knowledge` in every form of the menu**, including without JavaScript (`direct: true` in [navigation-structure.ts](../app/components/navigation-structure.ts)). Other categories are unchanged. `/answers/what-is-business-architecture` still highlights Architecture.
 - Editorial content, metadata, author attribution, structured data and article URLs are preserved. The index presentation may lead with the latest piece without removing underlying editorial information.
@@ -451,6 +452,44 @@ The fixed navigation bar (4rem) slightly overlapped the top of "You've got an id
 - 17 new tests ([content-identity.test.tsx](../app/lib/resources/content-identity.test.tsx)) on an in-memory database: metadata (title, description, canonical, Open Graph and X image) of the six resources, three books and three tools; versioned image address; unpublished resources give no metadata and a 404 image; structured data entity by entity (one `CreativeWork`/`Book`/`WebApplication`, linked `WebPage`, no Library index entity, no price, rating, review, date or ISBN); a future resource with and without a cover and a future book; the share image for a portrait, a landscape and a small square cover, a missing cover and an unreadable one, each a 1200×630 PNG. One Step B test now also accepts a `PATH` constant for a tool's address.
 - Rendered previews: [share-image-previews.jpg](website-architecture-v2/phase-04-04-c/share-image-previews.jpg) (contact sheet; full-size 1200×630 images beside it in [phase-04-04-c/](website-architecture-v2/phase-04-04-c/)) shows the real covers of Architect Your Consulting Practice and The Second Act (portrait), The Customer Architecture Map (worksheet), You Want to Start a Business. Now Find One., a synthetic wide cover (no published landscape cover exists) and the missing-cover card. All six real covers render in 40 to 200 ms to 30 to 410 KB PNGs.
 - `SCHEDULING_DB_TESTS=0 npm test` 1,725 passed, 110 skipped; `npx tsc --noEmit` clean; `npm run lint` 0 errors, 37 warnings, none in changed files; `npm run build` passed (`/resources/[slug]/og` listed, `opengraph-image` gone). No browser audit: nothing visual changed.
+
+## Phase 04.05: Pick My Brain centralization
+
+**Built on `feat/pick-my-brain-centralization` (from `main` `d05ca63`, after PR #31 closed Phase 04.04-C/D) on 2026-12-07. Owner approval, 2026-12-07:** visual direction approved from the desktop and mobile screenshots, with one refinement (below), then release preparation authorized. Not merged or deployed. Objective: the Knowledge Hub is the one place to search; access, presentation and navigation only, no change to search.
+
+#### Where the duplicate was
+
+One component, rendered in two places. The Knowledge Hub shows Pick My Brain as its search line (`variant="hub"`). Every other page with the site footer (Answers, Thinking, every answer and essay, the Library, Publications, Work, Cases, About, Let's Talk and the rest) also rendered the full search block above the footer ("PICK MY BRAIN.", input, results and the Ask form), from [Footer.tsx](../app/components/Footer.tsx). The homepage and `/life` show no footer block; `/knowledge` already omitted it. No other page embeds the search.
+
+#### What changed
+
+- The footer's full block is replaced by a compact invitation, [PickMyBrainInvitation.tsx](../app/components/pick-my-brain/PickMyBrainInvitation.tsx): the hub's small oxblood "Pick My Brain" label, "Something specific on your mind?" and the block's own line "The answer may already be here. If it isn't, challenge accepted.", and one link, "Search the Knowledge Hub →", to `/knowledge#pick-my-brain`. Existing wording and type styles only; about half the height of the old block, no input.
+- Unchanged: the Knowledge Hub and its search (component, wording, results, logging, click tracking, Ask Martin after a search, the "Ask me directly" dialog), the search engine and index, Library discovery, every API, the database and admin, navigation, URLs and all editorial pages.
+- The component's unused "site" layout is left in `PickMyBrain.tsx` (deleting it would touch the protected search component for no visible gain); it can be removed in a later clean-up.
+
+#### Refinement: Ask me directly where the page has none (owner, 2026-12-07)
+
+`/answers` and `/thinking` (and the hub) mount their own Ask a Question dialog and offer "Ask me directly." in the page; their invitation is unchanged. Every other page with the footer now also gets a secondary "Ask me directly" link under "Search the Knowledge Hub →" (beside it on desktop, below on mobile), in the same small uppercase type, muted. It is a link to `#ask`, and the footer mounts the existing [AskDialog](../app/components/knowledge/AskDialog.tsx) on those pages only, so it opens the same private dialog, consent wording and submission (`/api/pick-my-brain/ask`) over the page being read, with that page recorded as the question's page. No new API, form or wording. The pages that mount their own dialog are listed once in `Footer.tsx` (`PAGES_WITH_OWN_ASK`); a test fails if that list and the pages that actually mount one disagree, so no page gets two question actions or none.
+
+#### Historical links
+
+- The invitation keeps `id="pick-my-brain"`, so `/answers#pick-my-brain` (and the same anchor on any page) still scrolls to a way into the search, one click away. `/knowledge#pick-my-brain` lands on the search itself. No redirect was needed.
+- No internal link pointed at `#pick-my-brain`; answers that mention Pick My Brain in their text have no link and are unchanged. The navigation already sends Knowledge to `/knowledge`. Previous handovers list `/answers#pick-my-brain` as a deep link: it still resolves.
+- Ask: on other pages a visitor now asks after searching on the hub, or with the hub's "Ask me directly." The submission itself is unchanged.
+
+#### Validation
+
+- Ask refinement, Chrome, 1440×900 and 390×844: `/answers` and `/thinking` have one `#ask` link and one dialog (their own; none in the invitation); an answer, the Napkin Principle and `/work` have one `#ask` link (the invitation's) and one dialog; clicking it opens "Ask me directly." with the privacy wording; no sideways scroll, no console errors. Screenshots `desktop-` and `mobile-article-invitation-ask.png`, `-article-ask-dialog.png`. Nothing was submitted.
+- Tests: two added to [knowledge.test.tsx](../app/knowledge/knowledge.test.tsx): on `/answers`, `/thinking`, an answer and `/resources`, the footer shows the invitation with the `pick-my-brain` id and the hub link, and no form or input; the hub still has its search with the anchor. Existing tests (one Pick My Brain on the hub, the anchor's scroll margin) pass unchanged.
+- Local production build, Chrome, 1440×900 and 390×844: `/answers#pick-my-brain` lands with the invitation in view and no input; its link opens `/knowledge#pick-my-brain` with the search visible; `/thinking` shows the invitation, no sideways scroll, no console errors. Screenshots: [phase-04-05/](website-architecture-v2/phase-04-05/) (`desktop-` and `mobile-answers-anchor.png`, `desktop-` and `mobile-knowledge-search.png`).
+- `SCHEDULING_DB_TESTS=0 npm test` 1,727 passed, 110 skipped; `npx tsc --noEmit` clean; lint clean on changed files; production build passed.
+- Reused, logic unchanged: Step B's ranking, caching, access-control and discovery evidence and the 04.04-C/D production validation. No search was run (searches are logged; the search code is untouched).
+
+#### Decisions and limitations
+
+- This reverses the Phase 03A decision that kept the full block on `/answers` and `/thinking` for visitors arriving from search engines and AI recommendations (marked superseded above). They now reach the search in one click.
+- Fewer searches and fewer Ask submissions may come from article pages; the Pick My Brain admin report shows the effect after release.
+- Not verified: real Safari, physical devices, screen readers; production search behaviour (unchanged code).
 
 ## Production baseline
 
