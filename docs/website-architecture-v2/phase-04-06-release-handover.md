@@ -40,3 +40,13 @@ Recorded after Phase 04.05: live `222c26a` / `dpl_HgBozaoEZ5z4pFSFUxEbvEkwLjE9`;
 
 - No real Safari, physical devices or screen readers. Empty, single-title and missing-cover states not viewed in a browser.
 - Phone covers are about 117px wide (was 144px).
+
+## Release checks (tip `d5876d3`, application `d3a9754`)
+
+| Check | Result |
+|---|---|
+| `npm run release:check`, clean local clone of the pushed tip (`origin/main` `cb2ec1f`) | passed: 224 production route files, three admin tabs |
+| GitHub `Release checks` | passed, [run 48950868685](https://github.com/martindubreuil13-byte/mba-landing/actions/runs/48950868685) |
+| Vercel previews | `mba-site` success; `mba-landing` (duplicate project) success when recorded |
+
+This record is a later documentation-only commit; confirm its own `Release checks` run is green.
