@@ -19,7 +19,9 @@ Applies to this and subsequent website architecture releases; supersedes repeate
 
 ## Status
 
-**Phase 04.06 (2026-12-12): DEPLOYED — PENDING OWNER ACCEPTANCE.** Books & Publications harmonization is live at `530c5a0` after PR #34 and one controlled promotion. Consolidated staged real-data validation passed; see the [release record](#phase-0406-production-release--2026-12-12).
+**Overall Phase 04 — Library: CLOSED — LIVE — OWNER ACCEPTED, December 12, 2026.** Martin confirmed visual acceptance of the live Phase 04.06 implementation and authorized formal closure of both Phase 04.06 and overall Phase 04. Technical limitations and deferred work remain recorded; they do not authorize further implementation. **Do not start Phase 05.**
+
+**Phase 04.06 (2026-12-12): CLOSED — LIVE — OWNER ACCEPTED.** Books & Publications harmonization is live at `530c5a0` after PR #34 and one controlled promotion. Consolidated staged real-data validation passed; see the [release record](#phase-0406-production-release--2026-12-12).
 
 **Phase 04.05 (2026-12-07): CLOSED — LIVE — OWNER ACCEPTED.** Pick My Brain centralization is live at `222c26a` following PR #32 and one controlled promotion. Targeted staged validation passed; see the [release record](#phase-0405-production-release--2026-12-07).
 
@@ -29,11 +31,11 @@ Applies to this and subsequent website architecture releases; supersedes repeate
 
 | | |
 |---|---|
-| Last accepted release | Phase 04.05, live at `222c26a`; owner accepted December 7, 2026 after reviewing the live interface, contextual invitation and private question dialog in desktop Safari. **CLOSED — LIVE — OWNER ACCEPTED** |
-| Current release | Phase 04.06, Books & Publications harmonization, live at `530c5a0`: **DEPLOYED — PENDING OWNER ACCEPTANCE** |
-| In progress | Phase 04.06: consolidated validation passed; awaiting owner personal desktop and mobile review |
-| State | Phase 03A formally closed following explicit owner production acceptance, 2026-12-03. Phase 04 Library audit accepted. |
-| Next authorized assignment | Await owner acceptance of Phase 04.06, then documentation-only closure through its PR. No further promotion or repeated production validation. **Phase 05 is not authorized.** |
+| Last accepted release | Phase 04.06, live at `530c5a0`; Martin confirmed visual acceptance December 12, 2026. Phase 04.06 and overall Phase 04: **CLOSED — LIVE — OWNER ACCEPTED** |
+| Current release | Phase 04.06, Books & Publications harmonization, live at `530c5a0`: **CLOSED — LIVE — OWNER ACCEPTED** |
+| In progress | None. Phase 04.06 and overall Phase 04 formally closed following owner acceptance, December 12, 2026 |
+| State | Phase 03A remains closed. Overall Phase 04 — Library: **CLOSED — LIVE — OWNER ACCEPTED**, December 12, 2026 |
+| Next authorized assignment | None. Documentation-only closure through PR #35 authorized; no additional production testing, deployment or unrelated audits. **Phase 05 is not authorized.** |
 
 ## Roadmap
 
@@ -44,14 +46,14 @@ Applies to this and subsequent website architecture releases; supersedes repeate
 | 02 | Navigation interaction and information clustering | Live; personally accepted by the owner; formally closed 2026-12-03 |
 | 03A | Knowledge Hub | Live; personally tested and accepted by the owner; formally closed 2026-12-03 |
 | 03B onwards | Knowledge Hub, later steps, including [adaptive knowledge organization](#knowledge-organization-principle) | Not authorized |
-| 04 | [Library](#phase-04-library): audit | Accepted |
+| 04 | [Library](#phase-04-library): overall phase | **CLOSED — LIVE — OWNER ACCEPTED**, December 12, 2026 |
 | 04.01 | Library: resource classification | Live; owner acceptance confirmed; formally closed 2026-12-04 |
 | 04.02 | Library: collection selector | Live at `33f6664`; owner accepted; formally closed 2026-12-04 |
 | 04.02-E01 | Library: independent addition, [The Monday Experiment](#independent-addition-0402-e01-the-monday-experiment) | **CLOSED — LIVE — OWNER ACCEPTED** |
 | 04.03 | Library: [resource presentation](#phase-0403-library-resource-presentation) | **ACCEPTED — CLOSED** |
 | 04.04 | Library: [discoverability](#phase-0404-library-discoverability). A, audit delivered; B closed; C content identity and D consolidated validation deployed together | C/D: **CLOSED — LIVE — OWNER ACCEPTED** |
 | 04.05 | [Pick My Brain centralization](#phase-0405-pick-my-brain-centralization): one search, on the Knowledge Hub | **CLOSED — LIVE — OWNER ACCEPTED** |
-| 04.06 | [Books & Publications harmonization](#phase-0406-books--publications-harmonization) | **DEPLOYED — PENDING OWNER ACCEPTANCE** |
+| 04.06 | [Books & Publications harmonization](#phase-0406-books--publications-harmonization) | **CLOSED — LIVE — OWNER ACCEPTED** |
 | 04.07 onwards | Library: later steps | Not authorized |
 | 05 | Academy | Not authorized |
 | 06 | Business Architecture and commercial journey | Not authorized |
@@ -258,6 +260,8 @@ More views: [mobile full page](website-architecture-v2/phase-03a/art-direction/h
 | Final art direction | approved; above |
 
 ## Phase 04: Library
+
+**Overall phase CLOSED — LIVE — OWNER ACCEPTED, December 12, 2026.** Martin accepted the live Phase 04.06 implementation and expressly authorized closure of Phase 04.06 and overall Phase 04. Retain all documented technical limitations, deferred work, rollback information and deployment safeguards. No further implementation is authorized; Phase 05 remains pending authorization.
 
 The read-only audit of the existing Library (baseline `2bf2523`) is accepted. The owner approved **Option A: one resource collection, with filters to be introduced in a subsequent micro-task.**
 
@@ -522,7 +526,7 @@ One component, rendered in two places. The Knowledge Hub shows Pick My Brain as 
 Recorded after the Phase 04.06 promotion, 2026-12-12; confirm in Vercel before any later release. Documentation-only main commits do not require promotion.
 
 - **Repository baseline:** `main` at `530c5a02e543793d22aa898e8b8ac7f816ae8610`, PR #34; release documentation on a separate documentation-only branch.
-- **Live application:** Phase 04.06, `530c5a02e543793d22aa898e8b8ac7f816ae8610`, deployment `dpl_BTxQRp4ymTYCyiVMZan8WSC2FJ1L`, [deployment](https://mba-site-i51w1pqm3-martindubreuil13-bytes-projects.vercel.app). Ready / Current on modernbusinessarchitect.com; **DEPLOYED — PENDING OWNER ACCEPTANCE**. `autoAssignCustomDomains=false` confirmed after promotion/restoration.
+- **Live application:** Phase 04.06, `530c5a02e543793d22aa898e8b8ac7f816ae8610`, deployment `dpl_BTxQRp4ymTYCyiVMZan8WSC2FJ1L`, [deployment](https://mba-site-i51w1pqm3-martindubreuil13-bytes-projects.vercel.app). Ready / Current on modernbusinessarchitect.com; **CLOSED — LIVE — OWNER ACCEPTED**. `autoAssignCustomDomains=false` confirmed after promotion/restoration.
 - **Rollback:** Phase 04.05, `222c26a8831f8bc4bb629dc9f5095bc26830ae42` / `dpl_HgBozaoEZ5z4pFSFUxEbvEkwLjE9`, [retained Ready deployment](https://mba-site-iiquif8io-martindubreuil13-bytes-projects.vercel.app). No schema/data/environment change; rollback restores the prior Publications presentation.
 - Earlier: Phase 02, merge `671d848cd72ddef2f0322bbd0c4187384f9c8295` ([PR #16](https://github.com/martindubreuil13-byte/mba-landing/pull/16)), deployment `dpl_8f4QrSF2kymCEh1b3aATdDuhr1Ne`, [deployment URL](https://mba-site-jqcx561e0-martindubreuil13-bytes-projects.vercel.app).
 - Phase 02 safeguards: `autoAssignCustomDomains=false` confirmed before merge, on the Ready staged build and after promotion/restoration. Phase 01 stayed live until the separately approved promotion. No other saved configuration or flags were changed.
@@ -881,7 +885,7 @@ Limitations: no physical devices, real Safari or screen-reader validation by the
 
 ## Phase 04.06 production release — 2026-12-12
 
-**DEPLOYED — PENDING OWNER ACCEPTANCE.** The owner approved the visual implementation and authorized merge and one controlled promotion subject to required release gates. No design changes or Phase 05 work.
+**CLOSED — LIVE — OWNER ACCEPTED.** The owner approved the visual implementation and authorized merge and one controlled promotion subject to required release gates. No design changes or Phase 05 work.
 
 | Item | Result |
 |---|---|
@@ -900,6 +904,6 @@ One consolidated targeted pass against the staged production-target build with r
 - Library menu opens and its Books & Publications destination works; footer Free Resources link works, commercial CTA and other navigation/footer destinations remain present. No material navigation/footer regression or browser console error observed. No logged search or form submission, and no unrelated regression audit.
 - Only Ready/Current, deployment identity, rollback and safeguard status were confirmed after promotion; application validation was not repeated.
 
-Limitations retained: agent validation did not cover real Safari, physical devices, screen readers or browser views of empty, single-title and missing-cover states. Smaller phone covers and four-line introduction truncation remain approved behavior. Owner desktop/mobile acceptance remains pending. The duplicate `mba-landing` merged production build failed its existing `SCHEDULING_OPERATIONS_ENABLED=true` guard; both candidate previews and the real `mba-site` production build passed. No duplicate-project configuration changes were made.
+Limitations retained: agent validation did not cover real Safari, physical devices, screen readers or browser views of empty, single-title and missing-cover states. Smaller phone covers and four-line introduction truncation remain approved behavior. Martin confirmed visual acceptance of the live implementation on December 12, 2026; this owner acceptance does not change the agent verification limitations above. The duplicate `mba-landing` merged production build failed its existing `SCHEDULING_OPERATIONS_ENABLED=true` guard; both candidate previews and the real `mba-site` production build passed. No duplicate-project configuration changes were made.
 
-Documentation-only closure PR prepared separately; await explicit owner acceptance before final closure/merge. Preserve the standing streamlined policy, limitations, rollback, safeguards, unrelated branches and untracked folders. Documentation closure requires no further promotion or repeated production validation. Phase 05 remains unauthorized.
+**Owner acceptance and formal closure — December 12, 2026.** Martin confirmed visual acceptance of the live Phase 04.06 implementation and directed that **Phase 04.06 and overall Phase 04 be recorded CLOSED — LIVE — OWNER ACCEPTED**. Owner authorized updating/merging documentation-only PR #35 after required checks and synchronizing local main with a clean working tree. Preserve the standing streamlined policy, all technical limitations, production `530c5a0` / `dpl_BTxQRp4ymTYCyiVMZan8WSC2FJ1L`, rollback `222c26a` / `dpl_HgBozaoEZ5z4pFSFUxEbvEkwLjE9`, `autoAssignCustomDomains=false`, unrelated branches and untracked folders. No additional production testing, deployment, application changes or unrelated audits. Phase 05 remains unauthorized. End the session.

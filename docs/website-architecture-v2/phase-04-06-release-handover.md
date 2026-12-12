@@ -4,7 +4,7 @@ For Codex. Prepared by Claude Code on 2026-12-12. Read [AGENTS.md](../../AGENTS.
 
 ## Release outcome — 2026-12-12
 
-**DEPLOYED — PENDING OWNER ACCEPTANCE.** [PR #34](https://github.com/martindubreuil13-byte/mba-landing/pull/34) merged at `530c5a02e543793d22aa898e8b8ac7f816ae8610`. One controlled promotion of `dpl_BTxQRp4ymTYCyiVMZan8WSC2FJ1L` ([deployment](https://mba-site-i51w1pqm3-martindubreuil13-bytes-projects.vercel.app)) is Ready / Current on [modernbusinessarchitect.com](https://modernbusinessarchitect.com). Rollback `222c26a` / `dpl_HgBozaoEZ5z4pFSFUxEbvEkwLjE9` remains Ready. `autoAssignCustomDomains=false` confirmed before merge, after staging and after promotion/restoration.
+**CLOSED — LIVE — OWNER ACCEPTED.** [PR #34](https://github.com/martindubreuil13-byte/mba-landing/pull/34) merged at `530c5a02e543793d22aa898e8b8ac7f816ae8610`. One controlled promotion of `dpl_BTxQRp4ymTYCyiVMZan8WSC2FJ1L` ([deployment](https://mba-site-i51w1pqm3-martindubreuil13-bytes-projects.vercel.app)) is Ready / Current on [modernbusinessarchitect.com](https://modernbusinessarchitect.com). Rollback `222c26a` / `dpl_HgBozaoEZ5z4pFSFUxEbvEkwLjE9` remains Ready. `autoAssignCustomDomains=false` confirmed before merge, after staging and after promotion/restoration.
 
 Exact supplied tip `47bd642`, application `d3a9754`, baseline `cb2ec1f` and approved two-file application scope confirmed; later changes documentation only. Head, PR and merged-commit Release checks passed; both candidate Vercel previews and the actual `mba-site` production build passed. Claude's 1,727 passing tests and build/type/lint/release-guard evidence reused.
 
@@ -12,7 +12,7 @@ One consolidated staged real-data check passed at 1440×900 and 390×844: all th
 
 The duplicate `mba-landing` production build failed its existing scheduling-flag guard; the actual production project passed. No configuration workaround. Only identity/Ready/Current, rollback and safeguard confirmation followed promotion; no repeat application validation. Detailed CI links and limitations: [shared release record](../website-architecture-v2.md#phase-0406-production-release--2026-12-12).
 
-Documentation-only closure PR awaits explicit owner acceptance. Existing limitations below remain. No Phase 05. Preparation/checklist below is retained as historical handover context.
+**Owner acceptance and formal closure — December 12, 2026.** Martin confirmed visual acceptance of the live Phase 04.06 implementation and authorized closure of **Phase 04.06 and overall Phase 04: CLOSED — LIVE — OWNER ACCEPTED**. Documentation-only PR #35 is authorized for update/merge after required checks and local main synchronization. Preserve production, rollback, safeguards and all technical limitations recorded above/below. No additional production testing, deployment, application changes or unrelated audits. Do not start Phase 05. Preparation/checklist below is retained as historical handover context.
 
 ## Assignment
 
