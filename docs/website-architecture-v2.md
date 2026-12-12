@@ -29,9 +29,9 @@ Applies to this and subsequent website architecture releases; supersedes repeate
 |---|---|
 | Last accepted release | Phase 04.05, live at `222c26a`; owner accepted December 7, 2026 after reviewing the live interface, contextual invitation and private question dialog in desktop Safari. **CLOSED — LIVE — OWNER ACCEPTED** |
 | Current release | Phase 04.05, Pick My Brain centralization, live at `222c26a`: **CLOSED — LIVE — OWNER ACCEPTED** |
-| In progress | None. Phase 04.05 formally closed following explicit owner acceptance, December 7, 2026 |
+| In progress | Phase 04.06, [Books & Publications harmonization](#phase-0406-books--publications-harmonization): visual design approved December 12, 2026; on `feat/books-publications-harmonization`, handed to Codex. **Not merged or deployed** |
 | State | Phase 03A formally closed following explicit owner production acceptance, 2026-12-03. Phase 04 Library audit accepted. |
-| Next authorized assignment | None. Documentation-only closure through PR #33 authorized; no additional production testing or deployment. **Phase 04.06 is not authorized.** |
+| Next authorized assignment | Phase 04.06 release preparation only ([handover](website-architecture-v2/phase-04-06-release-handover.md)). Merge and promotion each need the owner's explicit approval. **Phase 05 is not authorized.** |
 
 ## Roadmap
 
@@ -49,7 +49,8 @@ Applies to this and subsequent website architecture releases; supersedes repeate
 | 04.03 | Library: [resource presentation](#phase-0403-library-resource-presentation) | **ACCEPTED — CLOSED** |
 | 04.04 | Library: [discoverability](#phase-0404-library-discoverability). A, audit delivered; B closed; C content identity and D consolidated validation deployed together | C/D: **CLOSED — LIVE — OWNER ACCEPTED** |
 | 04.05 | [Pick My Brain centralization](#phase-0405-pick-my-brain-centralization): one search, on the Knowledge Hub | **CLOSED — LIVE — OWNER ACCEPTED** |
-| 04.06 onwards | Library: later steps | Not authorized |
+| 04.06 | [Books & Publications harmonization](#phase-0406-books--publications-harmonization) | **Design approved; awaiting release** |
+| 04.07 onwards | Library: later steps | Not authorized |
 | 05 | Academy | Not authorized |
 | 06 | Business Architecture and commercial journey | Not authorized |
 | 07 | Visual harmonization and homepage alignment | Not authorized |
@@ -492,6 +493,27 @@ One component, rendered in two places. The Knowledge Hub shows Pick My Brain as 
 - This reverses the Phase 03A decision that kept the full block on `/answers` and `/thinking` for visitors arriving from search engines and AI recommendations (marked superseded above). They now reach the search in one click.
 - Fewer searches and fewer Ask submissions may come from article pages; the Pick My Brain admin report shows the effect after release.
 - Not verified: real Safari, physical devices, screen readers; production search behaviour (unchanged code).
+
+## Phase 04.06: Books & Publications harmonization
+
+**Built on `feat/books-publications-harmonization` (from `main` `cb2ec1f`) on 2026-12-12. Owner approval, 2026-12-12:** proposal approved with one refinement (retain the serif introductions: "coherence, not uniformity", books as flagship intellectual property within the Library), then the desktop and mobile screenshots approved with no further design changes, and release preparation authorized. Not merged or deployed. Objective: `/publications` and `/resources` read as two departments of the same publishing house; presentation only.
+
+#### What changed
+
+- [Publications page](../app/publications/page.tsx): compact masthead built like the Resources one (imprint line, title, the existing description as standfirst, ink rule above the catalogue).
+- [PublicationCatalogue.tsx](../app/components/publications/PublicationCatalogue.tsx): one book per row. Covers stand whole and uncropped, in their own proportions, on stone display panels with a shelf line. On phones the cover sits beside availability and title, with the introduction below. Serif titles, subtitles and introductions retained; stronger "About the publication" link; tighter vertical spacing.
+- Unchanged: content, order, publication status, retailer links, individual book pages, the homepage feature, the admin and its preview, `PublicationCover`, database, APIs, URLs, metadata, structured data, sitemap, search and discovery, dependencies.
+
+#### Validation
+
+- `SCHEDULING_DB_TESTS=0 npm test` 1,727 passed, 110 skipped; `npx tsc --noEmit` clean; lint clean on the publications folders; `npm run build` passed.
+- Local production build in Chrome (1440×900, 390×844, 320 and 768 wide), against a read-only stand-in database holding the three publications' live public content: three books, no sideways scroll, clipped titles or console errors; every cover loaded and whole. Screenshots: [desktop](website-architecture-v2/phase-04-06/desktop-publications.png), [mobile](website-architecture-v2/phase-04-06/mobile-publications.png).
+
+#### Limitations
+
+- Phone covers are smaller than before (about 117px wide, was 144px) because they share the first line with the title; the page is shorter (2,737px, was 3,325px). Desktop is slightly longer (2,468px, was 2,324px) with larger covers.
+- Introductions are still cut off after four lines, as before.
+- Not verified: real Safari, physical devices, screen readers; the empty, single-title and missing-cover states in a browser.
 
 ## Production baseline
 
