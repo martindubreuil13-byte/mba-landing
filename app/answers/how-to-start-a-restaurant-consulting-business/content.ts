@@ -358,7 +358,9 @@ If it costs you more time and money to acquire a client than you can reasonably 
 
 Your go-to-market strategy isn't something you add after building the business.
 
-It's part of the business architecture itself.`,
+It's part of the business architecture itself.
+
+Discovery is only the first step. What happens after the first contact is [the part that is easiest to overlook](/answers/how-to-reach-more-potential-customers).`,
   },
   {
     heading: "How I would approach building this consulting business.",

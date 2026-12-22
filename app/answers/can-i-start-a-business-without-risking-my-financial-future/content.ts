@@ -372,7 +372,7 @@ In my [Business Architecture](/answers/what-is-business-architecture) work, I lo
 
 **2. Value creation and delivery.** How will you consistently deliver what you've promised, and what capabilities, resources, and processes will that require?
 
-**3. Go-to-market.** How will customers discover you, trust you, and eventually buy from you?
+**3. Go-to-market.** How will customers discover you, trust you, and eventually buy from you? I look at the reach side of that question in [How do I reach more potential customers?](/answers/how-to-reach-more-potential-customers)
 
 **4. The financial model.** How does the business make money? What are the costs, margins, cash requirements, and conditions necessary for it to become sustainable?
 

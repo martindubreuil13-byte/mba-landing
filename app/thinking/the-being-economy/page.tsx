@@ -739,8 +739,15 @@ export default function ArticlePage() {
                 That takes time.
               </p>
 
-              <p style={{ marginBottom: "3.5rem" }}>
+              <p style={{ marginBottom: "1.75rem" }}>
                 Which is precisely why it has value.
+              </p>
+
+              <p style={{ marginBottom: "3.5rem" }}>
+                I look at the commercial side of this, turning temporary visibility into reach you can return to, in{" "}
+                <Link href="/answers/how-to-reach-more-potential-customers" className="text-[#6b1f1f] border-b border-[#6b1f1f] hover:text-[#6b1f1f]/80 hover:border-[#6b1f1f]/80 transition-colors">
+                  How do I reach more potential customers?
+                </Link>
               </p>
 
               <h2 style={{ fontSize: "1.5rem", fontWeight: "300", marginTop: "3rem", marginBottom: "1.75rem", lineHeight: "1.4", color: "#1a1816" }}>There is a catch</h2>

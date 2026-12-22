@@ -212,6 +212,11 @@ export default function AnswerPage() {
                       title: "What Is Business Architecture?",
                       summary: "How a business connects customer, offer, economics and execution into one coherent system.",
                     },
+                    {
+                      href: "/answers/how-to-reach-more-potential-customers",
+                      title: "How Do I Reach More Potential Customers?",
+                      summary: "Why reaching more people takes more than posting more content: attention, interest and relationships you can return to.",
+                    },
                   ].map((item, i) => (
                     <Link key={item.href} href={item.href} className="group block">
                       <motion.div

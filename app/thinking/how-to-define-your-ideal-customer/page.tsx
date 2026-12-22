@@ -427,7 +427,9 @@ export default function ArticlePage() {
 
 <p style={{ marginBottom: "2.5rem" }}>I've written before that <Link href="/answers/how-do-i-know-if-my-business-idea-is-actually-viable" className={LINK_CLASS}>a business with willing customers you cannot economically reach is a very frustrating hobby</Link>, and I stand by it.</p>
 
-<p style={{ marginBottom: "3.5rem" }}>This is where customer architecture turns directly into go-to-market strategy. Your channels should follow the customer, not your preferences. If your customers live in private WhatsApp groups and industry dinners, your beautifully optimised Instagram strategy is a diary.</p>
+<p style={{ marginBottom: "2.5rem" }}>This is where customer architecture turns directly into go-to-market strategy. Your channels should follow the customer, not your preferences. If your customers live in private WhatsApp groups and industry dinners, your beautifully optimised Instagram strategy is a diary.</p>
+
+<p style={{ marginBottom: "3.5rem" }}>Finding them once is not the same as being able to reach them again. That second problem, and why it is more architectural than it looks, is the subject of <Link href="/answers/how-to-reach-more-potential-customers" className={LINK_CLASS}>How do I reach more potential customers?</Link></p>
 
 <h2 id="who-is-not-your-customer" style={H2_STYLE}>Who is not your customer?</h2>
 
