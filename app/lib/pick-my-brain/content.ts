@@ -41,6 +41,27 @@ export type DiscoveryRecord = {
 export const STATIC_DISCOVERY_RECORDS: DiscoveryRecord[] = [
   // ANSWERS
   {
+    href: "/answers/how-to-reach-more-potential-customers",
+    type: "Answer",
+    title: "How do I reach more potential customers?",
+    description: "Why reaching more potential customers takes more than posting more content: attention, interest and the permission-based relationships that make reach resilient.",
+    intents: [
+      "How do I reach more potential customers?",
+      "How do I reach more people?",
+      "How do I increase my social media reach?",
+      "Why is my social media reach declining?",
+      "Why are fewer people seeing my posts?",
+      "How can I get more visibility for my business?",
+      "How can I attract customers without spending more on advertising?",
+      "How can I reach customers without relying on social media?",
+      "How can I reach customers without relying entirely on social media?",
+      "How can I reduce my dependence on social media algorithms?",
+      "How do I build an audience before launching my business?",
+      "How can I improve my customer acquisition strategy?",
+    ],
+    topics: ["customer acquisition", "reach", "audience development", "social media algorithms", "platform dependency", "economy of attention", "economy of interest", "go-to-market", "permission-based relationships", "commercial resilience", "Business Architecture"],
+  },
+  {
     href: "/answers/how-to-start-a-consulting-business-after-corporate",
     type: "Answer",
     title: "How do I start a consulting business after years in corporate?",

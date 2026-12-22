@@ -9,11 +9,18 @@ export type AnswerEntry = {
 
 export const ANSWERS: AnswerEntry[] = [
   {
+    href: "/answers/how-to-reach-more-potential-customers",
+    number: "019",
+    title: "How do I reach more potential customers?",
+    date: "December 22, 2026",
+    featured: true,
+  },
+  {
     href: "/answers/how-to-start-a-consulting-business-after-corporate",
     number: "018",
     title: "How do I start a consulting business after years in corporate?",
     date: "December 3, 2026",
-    featured: true,
+    featured: false,
   },
   {
     href: "/answers/can-i-start-a-business-without-risking-my-financial-future",
