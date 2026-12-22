@@ -1,0 +1,79 @@
+# Release handover: Answer 019, "How do I reach more potential customers?"
+
+For Codex. Prepared by Claude Code on 2026-12-22. Read [AGENTS.md](../../AGENTS.md), [WORKFLOW.md](../WORKFLOW.md) and the [V2.0 record](../website-architecture-v2.md#independent-knowledge-enrichment-answer-019-how-do-i-reach-more-potential-customers). Standing risk-proportionate protocol applies.
+
+## Assignment
+
+Independent review of an independent knowledge-enrichment article (outside the Phase 05 roadmap; Phase 04 is closed). The owner approved the article, the framework, the final readability and diagram pass, and release preparation. **Do not start Phase 05.** This document authorizes nothing: get Martin's explicit approval in your own session for the merge, promotion, any rollback and any production write.
+
+**Please focus on:** regressions on the five edited existing pages and the Answers, Knowledge and Library lists; rendered HTML (one H1, heading order, the framework and all diagram text present as HTML); metadata and structured data; internal and reciprocal links; responsive behaviour (320 to 1920px); and preservation of the approved intellectual content (the integrity test).
+
+## Release candidate
+
+| | |
+|---|---|
+| Repository / branch | `martindubreuil13-byte/mba-landing`, `feat/answer-019-reach` |
+| Application commit | `483cb52c77b79140a518c0322d99ff6771b4a891`; later commits are documentation only: confirm `git diff <application commit> origin/feat/answer-019-reach -- . ':!docs'` is empty |
+| Baseline | `origin/main` `1cf2bd5` (Phase 04.06 closed); the branch is exactly one application commit ahead of it, with no merge commits |
+| Recommended PR title | `feat: Answer 019, how do I reach more potential customers?` |
+| Pull request | not opened |
+
+## What changes
+
+- **New Answer** at `/answers/how-to-reach-more-potential-customers`, built on the Answer 018 pattern: `content.ts`, `layout.tsx`, server-rendered `page.tsx`, `approved-article.md`, `content.test.tsx`, `CopyLinkButton.tsx` (a copy of 018's), plus `diagrams.tsx`.
+- **Three diagrams** in plain HTML and CSS with fine SVG lines hidden from assistive technology: distribution (follower-based versus interest-based), connected touchpoints (an illustrative journey), and The Three Dimensions of Reach (three equal circles joined to a centre, with the full text in a list beneath).
+- **Readability:** 19px body on a laptop (18px on phones), 1.7 line height, 736px column, regular-weight section headings, contrast of at least 7.8:1 for every text colour, short paragraphs closer together than longer ones, 44px touch areas on the share and "Explore / About" links.
+- **Registrations:** `app/lib/knowledge/answers.ts` (019 featured, 018 no longer featured), `app/sitemap-data.ts`, `app/lib/pick-my-brain/content.ts` (twelve natural-language questions), `app/llms.txt/route.ts` (one line), `app/lib/publications/related-index.ts` (guarded by its own test).
+- **Five reciprocal links** (one sentence or card each): `/thinking/how-to-define-your-ideal-customer`, `/answers/how-do-i-define-my-ideal-customer-profile` (a Related card), `/answers/how-to-start-a-restaurant-consulting-business`, `/answers/can-i-start-a-business-without-risking-my-financial-future`, `/thinking/the-being-economy`. None of these has an approved-text test.
+- **Documentation:** the V2.0 record, this handover, two screenshots in [answer-019/](answer-019/).
+- **Not changed:** `robots.txt` and every crawler policy, dependencies, database, APIs, admin, navigation, other pages.
+
+## Files
+
+Created, in `app/answers/how-to-reach-more-potential-customers/`: `approved-article.md`, `content.ts`, `content.test.tsx`, `CopyLinkButton.tsx`, `diagrams.tsx`, `layout.tsx`, `page.tsx`.
+
+Modified: the five reciprocal pages above (`can-i-start…/content.ts`, `how-do-i-define…/page.tsx`, `how-to-start-a-restaurant…/content.ts`, `how-to-define-your-ideal-customer/page.tsx`, `the-being-economy/page.tsx`), `app/lib/knowledge/answers.ts`, `app/lib/pick-my-brain/content.ts`, `app/lib/publications/related-index.ts`, `app/llms.txt/route.ts`, `app/sitemap-data.ts`, `docs/website-architecture-v2.md`.
+
+## Editorial integrity
+
+`content.test.tsx` rebuilds the article from `content.ts` and fails if it differs from `approved-article.md` by one character (link markup aside; the framework and the two diagram lists are serialized as their own words). After approval, only diagram lists and captions were added to the approved text; the lead-in sentences of the distribution diagram are the approved sentences, verbatim. The "economy of interest" sentence has no disclaimer after it, as instructed; the end note covers the conceptual nature of the framework.
+
+## SEO, AEO and GEO
+
+- Title "How do I reach more potential customers?" (absolute, no site suffix, as 018); the supplied meta description; canonical `https://modernbusinessarchitect.com/answers/how-to-reach-more-potential-customers`; Open Graph `article` with published and modified 2026-12-22 and the shared site image.
+- `Article` (the abstract is the opening sentence) and `BreadcrumbList`, using the existing Martin Dubreuil person and business entities; `PageStructuredData` as 018. No new entity, no experimental markup.
+- One H1; H2 per section; H3 for the framework and the illustration; H4 for the three dimension names. The framework, both other diagrams and the pull quotes are text in the server HTML.
+- Platform behaviour is described only as far as official sources support it (checked 2026-12-22: TikTok, Instagram, YouTube, a 2016 LinkedIn Engineering post, Meta's 2023 newsroom page). No platform percentages are quoted.
+
+## Validation (local)
+
+| Check | Result |
+|---|---|
+| `SCHEDULING_DB_TESTS=0 npm test` | 147 files passed, 5 skipped; 1,733 tests passed, 110 skipped |
+| `npx tsc --noEmit` | clean |
+| `npm run lint` | 0 errors, 37 warnings (same count as `main`) |
+| `npm run build` | passed, new route listed |
+| Rendered HTML (local production build) | one H1, metadata and JSON-LD as above, all links resolve (local 200; the resource and external sources checked on the live web), no `noindex` beyond the standard non-production tag |
+| Browser, 320 / 375 / 390 / 430 / 768 / 1280 / 1440 / 1920 | no horizontal scroll, no clipped or sub-13px diagram text, no console errors |
+| Release checks | recorded at the end of this file |
+
+Screenshots: [desktop framework](answer-019/desktop-framework.png), [mobile framework](answer-019/mobile-framework.png).
+
+## Production baseline and rollback
+
+Recorded after Phase 04.06: live `530c5a0` / `dpl_BTxQRp4ymTYCyiVMZan8WSC2FJ1L`; this is also the rollback. No schema, data or environment change. Claude Code had no Vercel access: confirm what is live and `autoAssignCustomDomains=false` before merging.
+
+## Production-backed checks still required (one pass on the staged build)
+
+- [ ] The article URL: one H1, canonical, structured data, no unintended `noindex`, desktop and phone rendering, the three diagrams.
+- [ ] `/answers` lists 019 first, featured; 018 listed, not featured.
+- [ ] All links in the article, and the five reciprocal links on their pages.
+- [ ] The sitemap contains the new URL and `llms.txt` lists it. No Pick My Brain search is needed (a logged search needs Martin's approval); the record is unit-tested.
+
+## Limitations
+
+- LinkedIn's source is dated 2016 and Instagram's 2023; the TikTok, YouTube and Meta pages show no publication date. The article says platforms differ and change.
+- The publication date is 2026-12-22: update `PUBLISHED`, `MODIFIED`, the label and the registry date if release slips.
+- No real Safari, physical devices or screen readers; not every section was inspected on every device.
+- `/resources/build-the-bridge-first` is database-driven: confirmed public and in the production sitemap on 2026-12-22.
+- No unrelated changes: the diff against `origin/main` contains only the files listed above.

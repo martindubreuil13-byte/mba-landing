@@ -33,9 +33,9 @@ Applies to this and subsequent website architecture releases; supersedes repeate
 |---|---|
 | Last accepted release | Phase 04.06, live at `530c5a0`; Martin confirmed visual acceptance December 12, 2026. Phase 04.06 and overall Phase 04: **CLOSED — LIVE — OWNER ACCEPTED** |
 | Current release | Phase 04.06, Books & Publications harmonization, live at `530c5a0`: **CLOSED — LIVE — OWNER ACCEPTED** |
-| In progress | None. Phase 04.06 and overall Phase 04 formally closed following owner acceptance, December 12, 2026 |
+| In progress | Independent knowledge enrichment, [Answer 019](#independent-knowledge-enrichment-answer-019-how-do-i-reach-more-potential-customers): owner approved, pushed on `feat/answer-019-reach`, handed to Codex for independent review ([handover](website-architecture-v2/answer-019-release-handover.md)). **Not merged or deployed.** Phase 04 remains closed |
 | State | Phase 03A remains closed. Overall Phase 04 — Library: **CLOSED — LIVE — OWNER ACCEPTED**, December 12, 2026 |
-| Next authorized assignment | None. Documentation-only closure through PR #35 authorized; no additional production testing, deployment or unrelated audits. **Phase 05 is not authorized.** |
+| Next authorized assignment | Answer 019 release preparation and independent review only. Merge and deployment each need the owner's explicit approval. **Phase 05 is not authorized.** |
 
 ## Roadmap
 
@@ -54,6 +54,7 @@ Applies to this and subsequent website architecture releases; supersedes repeate
 | 04.04 | Library: [discoverability](#phase-0404-library-discoverability). A, audit delivered; B closed; C content identity and D consolidated validation deployed together | C/D: **CLOSED — LIVE — OWNER ACCEPTED** |
 | 04.05 | [Pick My Brain centralization](#phase-0405-pick-my-brain-centralization): one search, on the Knowledge Hub | **CLOSED — LIVE — OWNER ACCEPTED** |
 | 04.06 | [Books & Publications harmonization](#phase-0406-books--publications-harmonization) | **CLOSED — LIVE — OWNER ACCEPTED** |
+| K-019 | Independent knowledge enrichment: [Answer 019](#independent-knowledge-enrichment-answer-019-how-do-i-reach-more-potential-customers), outside the roadmap phases | Owner approved; pushed; awaiting independent review |
 | 04.07 onwards | Library: later steps | Not authorized |
 | 05 | Academy | Not authorized |
 | 06 | Business Architecture and commercial journey | Not authorized |
@@ -520,6 +521,39 @@ One component, rendered in two places. The Knowledge Hub shows Pick My Brain as 
 - Phone covers are smaller than before (about 117px wide, was 144px) because they share the first line with the title; the page is shorter (2,737px, was 3,325px). Desktop is slightly longer (2,468px, was 2,324px) with larger covers.
 - Introductions are still cut off after four lines, as before.
 - Not verified: real Safari, physical devices, screen readers; the empty, single-title and missing-cover states in a browser.
+
+## Independent knowledge enrichment: Answer 019, "How do I reach more potential customers?"
+
+**Built on `feat/answer-019-reach` (from `main` `1cf2bd5`) on 2026-12-22; application commit `483cb52`. The owner approved the implementation and the final readability and diagram pass, and authorized release preparation. Not merged or deployed.** An independent content initiative, outside the Phase 05 roadmap: the owner approved placing the article, its structure, the framework design and the final editorial adjustments in three review stages (repository inspection, editorial and design proposal, implementation).
+
+#### What was added
+
+- The Answer, [`/answers/how-to-reach-more-potential-customers`](../app/answers/how-to-reach-more-potential-customers/page.tsx), built exactly like Answer 018: `content.ts`, `layout.tsx`, a server-rendered `page.tsx`, `approved-article.md` and `content.test.tsx`, which fails if the published text differs from the approved text by one character (links aside) and checks that the framework, pull quotes, links and registrations are present.
+- **The Three Dimensions of Reach**, Martin Dubreuil's conceptual framework, as a native HTML figure (an ordered list in three columns from a wide screen up, stacked below), with no image. The caption names it a business architecture framework by Martin Dubreuil; the end note says it is a conceptual framework, not validated research.
+- Registration: Answers catalogue (019, featured; 018 no longer featured), the publications related-reading index (guarded by its own test), sitemap, Pick My Brain (twelve natural-language questions and topics) and `llms.txt` (one line). `robots.txt` and every crawler policy are unchanged.
+- Metadata and structured data as Answer 018: exact title without the site suffix, `Article` and `BreadcrumbList`, the existing Martin Dubreuil person and business entities.
+- Five reciprocal links, one sentence or card each: the ideal-customer essay, the ideal-customer-profile answer (a Related card), the restaurant consulting answer, the financial-risk answer and The Being Economy. None of these pages has a protected approved-text test.
+
+#### Readability and diagrams (final pass, 2026-12-22)
+
+Body text 19px on a laptop (18px on phones) at 1.7 line height, in a 736px column; section headings 30px (26px on phones) at regular weight; closing and muted text raised to at least 7:1 contrast; consecutive one-line paragraphs sit closer (14px) than longer ones (24px). Three diagrams, in plain HTML and CSS with fine SVG lines hidden from assistive technology, each with its words as a real list: the evolution of distribution, the architecture of connected touchpoints (an illustrative journey, not a fixed sequence) and The Three Dimensions of Reach (three equal circles joined to one centre, no overlap, order or proportion implied). The approved fixture changed only by those diagram lists and captions; the article wording is untouched. The diagram file sits beside the article; lift it to a shared component only when a second article needs it.
+
+#### Facts and sources
+
+Checked against official documentation on 2026-12-22: TikTok's recommendation page and 2020 newsroom post (interest prediction; follower count is not a direct factor), Instagram Ranking Explained (2023; Feed mixes followed and recommended content, Stories are followed accounts, Explore and Reels mostly accounts not followed), YouTube's help page (watch history primary, subscriptions one signal), LinkedIn Engineering (2016; relevance ranking by predicted interaction) and Meta's 2023 newsroom page (systems recommending "unconnected" content from accounts people do not follow). No percentages are quoted. A figure for LinkedIn network share that appeared in a search summary is **not** on the cited page and is not used. The follower counts and the consultant example are labelled hypothetical; "the economy of interest" is Martin's own term.
+
+#### Future improvements (recorded only, not part of this release)
+
+- **Long-form editorial readability:** evaluate whether the typography and paragraph rhythm introduced in Answer 019 should become the standard across existing Answers and Thinking articles.
+- **Intellectual visualization:** use Answer 019 as the first reference for architectural diagrams, conceptual frameworks, methodologies and visual representations of Martin Dubreuil's professional intelligence. Extract reusable components only when later articles show a genuine need.
+
+Neither initiative is authorized or started.
+
+#### Limitations
+
+- LinkedIn's source is dated 2016 and Instagram's 2023; the article says platforms differ and change. TikTok, YouTube and Meta pages show no publication date.
+- The article's publication date (2026-12-22) must be updated if release slips.
+- Resource `/resources/build-the-bridge-first` is database-driven: confirmed public and in the production sitemap on 2026-12-22.
 
 ## Production baseline
 
