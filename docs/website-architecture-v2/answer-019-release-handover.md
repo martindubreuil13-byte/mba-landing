@@ -1,12 +1,12 @@
 # Release handover: Answer 019, "How do I reach more potential customers?"
 
-For Codex. Prepared by Claude Code on 2026-12-22. Read [AGENTS.md](../../AGENTS.md), [WORKFLOW.md](../WORKFLOW.md) and the [V2.0 record](../website-architecture-v2.md#independent-knowledge-enrichment-answer-019-how-do-i-reach-more-potential-customers). Standing risk-proportionate protocol applies.
+Prepared by Claude Code on 2026-12-22. **The independent Codex review was intentionally waived by the owner on 2026-12-22**, on the basis of the limited risk profile (an editorial and presentation addition, no backend, database, dependency or crawler-policy change) and the completed validation below. This file remains the record for whoever releases it. Read [AGENTS.md](../../AGENTS.md), [WORKFLOW.md](../WORKFLOW.md) and the [V2.0 record](../website-architecture-v2.md#independent-knowledge-enrichment-answer-019-how-do-i-reach-more-potential-customers). Standing risk-proportionate protocol applies.
 
 ## Assignment
 
-Independent review of an independent knowledge-enrichment article (outside the Phase 05 roadmap; Phase 04 is closed). The owner approved the article, the framework, the final readability and diagram pass, and release preparation. **Do not start Phase 05.** This document authorizes nothing: get Martin's explicit approval in your own session for the merge, promotion, any rollback and any production write.
+Release of an independent knowledge-enrichment article (outside the Phase 05 roadmap; Phase 04 is closed). The owner approved the article, the framework, the final readability and diagram pass, and release preparation, and authorized merging through GitHub by the owner personally. Claude Code does not merge or deploy: this session's rules deny those commands. **Do not start Phase 05.** This document authorizes nothing: get Martin's explicit approval in your own session for the merge, promotion, any rollback and any production write.
 
-**Please focus on:** regressions on the five edited existing pages and the Answers, Knowledge and Library lists; rendered HTML (one H1, heading order, the framework and all diagram text present as HTML); metadata and structured data; internal and reciprocal links; responsive behaviour (320 to 1920px); and preservation of the approved intellectual content (the integrity test).
+**Review focus, had a review been run (waived):** regressions on the five edited existing pages and the Answers, Knowledge and Library lists; rendered HTML (one H1, heading order, the framework and all diagram text present as HTML); metadata and structured data; internal and reciprocal links; responsive behaviour (320 to 1920px); and preservation of the approved intellectual content (the integrity test).
 
 ## Release candidate
 
@@ -77,3 +77,17 @@ Recorded after Phase 04.06: live `530c5a0` / `dpl_BTxQRp4ymTYCyiVMZan8WSC2FJ1L`;
 - No real Safari, physical devices or screen readers; not every section was inspected on every device.
 - `/resources/build-the-bridge-first` is database-driven: confirmed public and in the production sitemap on 2026-12-22.
 - No unrelated changes: the diff against `origin/main` contains only the files listed above.
+
+## Release checks (branch tip before this record, `545b4af`; application `483cb52`)
+
+| Check | Result |
+|---|---|
+| `npm run release:check`, clean local clone of the committed branch (`origin/main` set to `1cf2bd5`) | passed: 224 production route files, three admin tabs |
+| GitHub `Release checks` on the pushed branch | passed, [run 50981829919](https://github.com/martindubreuil13-byte/mba-landing/actions/runs/50981829919) |
+| Vercel previews | `mba-site` and `mba-landing` both success (sign-in required) |
+
+This record is a later documentation-only commit. The pull request's final commit carries its own `Release checks` run, recorded in the pull request.
+
+## Merge and promotion
+
+The owner merges the pull request manually through GitHub. A push to `main` creates a production-target Vercel build that stays **staged** only while the project setting `autoAssignCustomDomains` is `false` ([WORKFLOW.md](../WORKFLOW.md#6-staged-vercel-deployments-and-explicit-promotion)); it was recorded `false` after the Phase 04.06 promotion, but Claude Code has no Vercel access and could not re-confirm it. Check it before and after the merge, then promote only the verified deployment. After promotion, run the production-backed checks above and record the outcome here.

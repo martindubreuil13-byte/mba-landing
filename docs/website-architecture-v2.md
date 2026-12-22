@@ -33,9 +33,9 @@ Applies to this and subsequent website architecture releases; supersedes repeate
 |---|---|
 | Last accepted release | Phase 04.06, live at `530c5a0`; Martin confirmed visual acceptance December 12, 2026. Phase 04.06 and overall Phase 04: **CLOSED — LIVE — OWNER ACCEPTED** |
 | Current release | Phase 04.06, Books & Publications harmonization, live at `530c5a0`: **CLOSED — LIVE — OWNER ACCEPTED** |
-| In progress | Independent knowledge enrichment, [Answer 019](#independent-knowledge-enrichment-answer-019-how-do-i-reach-more-potential-customers): owner approved, pushed on `feat/answer-019-reach`, handed to Codex for independent review ([handover](website-architecture-v2/answer-019-release-handover.md)). **Not merged or deployed.** Phase 04 remains closed |
+| In progress | Independent knowledge enrichment, [Answer 019](#independent-knowledge-enrichment-answer-019-how-do-i-reach-more-potential-customers): owner approved, pushed on `feat/answer-019-reach`; the independent Codex review was intentionally waived by the owner on 2026-12-22 (limited risk profile, validation complete); pull request open, merge and promotion by the owner ([handover](website-architecture-v2/answer-019-release-handover.md)). **Not merged or deployed.** Phase 04 remains closed |
 | State | Phase 03A remains closed. Overall Phase 04 — Library: **CLOSED — LIVE — OWNER ACCEPTED**, December 12, 2026 |
-| Next authorized assignment | Answer 019 release preparation and independent review only. Merge and deployment each need the owner's explicit approval. **Phase 05 is not authorized.** |
+| Next authorized assignment | Answer 019 pull request, merge and promotion by the owner only; no independent review (waived). Each production action needs the owner's explicit approval. **Phase 05 is not authorized.** |
 
 ## Roadmap
 
@@ -54,7 +54,7 @@ Applies to this and subsequent website architecture releases; supersedes repeate
 | 04.04 | Library: [discoverability](#phase-0404-library-discoverability). A, audit delivered; B closed; C content identity and D consolidated validation deployed together | C/D: **CLOSED — LIVE — OWNER ACCEPTED** |
 | 04.05 | [Pick My Brain centralization](#phase-0405-pick-my-brain-centralization): one search, on the Knowledge Hub | **CLOSED — LIVE — OWNER ACCEPTED** |
 | 04.06 | [Books & Publications harmonization](#phase-0406-books--publications-harmonization) | **CLOSED — LIVE — OWNER ACCEPTED** |
-| K-019 | Independent knowledge enrichment: [Answer 019](#independent-knowledge-enrichment-answer-019-how-do-i-reach-more-potential-customers), outside the roadmap phases | Owner approved; pushed; awaiting independent review |
+| K-019 | Independent knowledge enrichment: [Answer 019](#independent-knowledge-enrichment-answer-019-how-do-i-reach-more-potential-customers), outside the roadmap phases | Owner approved; pushed; Codex review waived; pull request open |
 | 04.07 onwards | Library: later steps | Not authorized |
 | 05 | Academy | Not authorized |
 | 06 | Business Architecture and commercial journey | Not authorized |
