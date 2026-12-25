@@ -74,7 +74,7 @@ export async function processCoverImage(input: Buffer): Promise<ProcessedCover> 
   const format = sniffImageFormat(input);
   if (!format) throw new CoverError("Cover images must be JPEG, PNG or WebP.");
 
-  let meta: sharp.Metadata;
+  let meta: Awaited<ReturnType<ReturnType<typeof sharp>["metadata"]>>;
   try {
     meta = await base(input).metadata();
   } catch {
