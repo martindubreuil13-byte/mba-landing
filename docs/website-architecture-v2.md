@@ -954,3 +954,13 @@ Local preview only; not pushed, not released. Preserves URLs, the minimalist des
 - **Not included until the owner confirms:** certification and its body, degree, years of experience, named ventures, location, any AI-coaching offer, any MINDRA relationship. Existing wording on `/martin` that mentions some of these is unchanged.
 - Phase 02B (knowledge architecture), 03A, 03B and 04 of the Authority program are not authorized.
 
+## Independent knowledge enrichment: Answer 020, "How can I bring property buyers and sellers together?"
+
+**Built on `feat/answer-020-property-buyers-sellers` (from `main` `1571043`) on 2026-12-25, as a local preview, subsequently approved for publication by Martin on 2026-12-25.** An independent content initiative, outside the Website Architecture phases and separate from Authority Architecture Phase 02A.
+
+- The Answer, [`/answers/how-to-bring-property-buyers-and-sellers-together`](../app/answers/how-to-bring-property-buyers-and-sellers-together/page.tsx), built like Answers 018 and 019: `content.ts`, `layout.tsx`, a server-rendered `page.tsx`, `approved-article.md` and `content.test.tsx`, which fails if the published text differs from the approved article by anything other than link markup.
+- Two additions outside the original article, both approved by the owner for publication: a one-sentence direct-answer standfirst under the headline, and a short "A practical next step" note after the signature (Business Idea Reality Check and `/lets-talk`).
+- The question as it was submitted, and the identity of the person who asked it, are not in the repository (public) and not on the page. A test guards this. The owner confirmed the publication consent requirement on 2026-12-25; the private submission and submitter details remain excluded.
+- Link map, inside the article: viability (Answer 003), target audience (Answer 008), delivery of value (Answer 001), economics (the Napkin Principle tool), go-to-market (Answer 019) and Architected Intelligence (Answer 011). Two reciprocal links, one sentence each: Answer 009 ("an intermediary") and Answer 011 ("understand what the business itself should do").
+- Registration: Answers catalogue (020, featured; 019 no longer featured), publications related-reading index, sitemap, Pick My Brain, `llms.txt`. `robots.txt` and every crawler policy are unchanged.
+- The publication date is set to 2026-12-25 for the planned release; update it if the release date changes.

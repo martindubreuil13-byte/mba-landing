@@ -41,6 +41,7 @@ const THINKING: ReadonlyArray<readonly [string, string]> = [
 ];
 
 const ANSWERS: ReadonlyArray<readonly [string, string]> = [
+  ["/answers/how-to-bring-property-buyers-and-sellers-together", "How can I bring property buyers and sellers together?"],
   ["/answers/how-to-reach-more-potential-customers", "How do I reach more potential customers?"],
   ["/answers/how-to-start-a-consulting-business-after-corporate", "How do I start a consulting business after years in corporate?"],
   ["/answers/can-i-start-a-business-without-risking-my-financial-future", "Can I Start a Business Without Risking My Financial Future?"],

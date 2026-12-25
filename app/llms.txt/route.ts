@@ -25,6 +25,7 @@ Principal: Martin Dubreuil
 - [Answers to common business questions](${SITE_URL}/answers)
 - [How do I start a consulting business after years in corporate? Choosing what to consult on, designing a first offer and building a business that fits](${SITE_URL}/answers/how-to-start-a-consulting-business-after-corporate)
 - [How do I reach more potential customers? Why reaching more people takes more than posting more content: attention, interest and permission-based relationships](${SITE_URL}/answers/how-to-reach-more-potential-customers)
+- [How can I bring property buyers and sellers together? Why to start with the problem that keeps them apart, how to find the gap worth solving, and how to test a small real version before building a platform](${SITE_URL}/answers/how-to-bring-property-buyers-and-sellers-together)
 - [Start a conversation](${SITE_URL}/lets-talk)
 - [Business Re-Architecture: AI and business redesign for established manufacturing and retail businesses](${SITE_URL}/business-rearchitecture)`;
 

@@ -41,6 +41,23 @@ export type DiscoveryRecord = {
 export const STATIC_DISCOVERY_RECORDS: DiscoveryRecord[] = [
   // ANSWERS
   {
+    href: "/answers/how-to-bring-property-buyers-and-sellers-together",
+    type: "Answer",
+    title: "How can I bring property buyers and sellers together?",
+    description: "Before building a platform to connect property buyers and sellers, find the problem that keeps them apart, who would pay to solve it, and how to test a small real version of the service.",
+    intents: [
+      "How can I bring property buyers and sellers together?",
+      "How do I build a platform that connects buyers and sellers?",
+      "How do I start a real estate marketplace?",
+      "How do I start a property matching business?",
+      "How do I validate a marketplace idea?",
+      "How do I connect buyers and sellers in real estate?",
+      "How do I test a platform idea before building it?",
+      "Is a property platform a viable business?",
+    ],
+    topics: ["real estate", "property", "marketplace", "two-sided platform", "business idea validation", "problem validation", "business model", "Business Architecture", "Architecting Intelligence"],
+  },
+  {
     href: "/answers/how-to-reach-more-potential-customers",
     type: "Answer",
     title: "How do I reach more potential customers?",

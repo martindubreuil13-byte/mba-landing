@@ -226,7 +226,7 @@ export default function AnswerPage() {
 
 <p style={{ marginBottom: "2.5rem", fontStyle: "italic" }}>What business should I build?</p>
 
-<p style={{ marginBottom: "2.5rem" }}>Those sound similar. They aren't. One underlying problem can support many possible solutions, and many different business models. It might be solved by a service, software, a physical product, a marketplace, a subscription, a specialist consultancy, education, an intermediary, a technology-enabled service, or simply a better process that someone will pay you to run.</p>
+<p style={{ marginBottom: "2.5rem" }}>Those sound similar. They aren't. One underlying problem can support many possible solutions, and many different business models. It might be solved by a service, software, a physical product, a marketplace, a subscription, a specialist consultancy, education, <Link href="/answers/how-to-bring-property-buyers-and-sellers-together" className={LINK_CLASS}>an intermediary</Link>, a technology-enabled service, or simply a better process that someone will pay you to run.</p>
 
 <p style={{ marginBottom: "2.5rem" }}>Don't fall in love with the first solution. It's usually the most obvious one, which often means other people have already tried it. Committing to it before you've explored the alternatives is, in my experience, <Link href="/thinking/the-fastest-way-to-build-the-wrong-business" className={LINK_CLASS}>the fastest way to build the wrong business</Link>.</p>
 
