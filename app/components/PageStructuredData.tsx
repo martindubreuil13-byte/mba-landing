@@ -6,8 +6,8 @@ type PageStructuredDataProps = {
   path: string;
   includeAuthor?: boolean;
   emit?: boolean;
-  /** "CollectionPage" for a page that lists things (the Library). Default "WebPage". */
-  pageType?: "WebPage" | "CollectionPage";
+  /** "CollectionPage" for a page that lists things (the Library); "ProfilePage" for the page about a person. Default "WebPage". */
+  pageType?: "WebPage" | "CollectionPage" | "ProfilePage";
   /**
    * The one thing this page is about, by its @id (a tool, a resource, a book). When given it replaces the default
    * "about the business" statement, so a page is never said to be about two different things.
