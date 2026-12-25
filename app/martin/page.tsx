@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
 import Navigation from "@/app/components/Navigation";
+import { DISCIPLINE_SUMMARY, IDENTITY_STATEMENT, WHO_HE_WORKS_WITH } from "@/app/lib/identity";
 
 export default function MartinPage() {
   return (
@@ -89,6 +90,31 @@ export default function MartinPage() {
               </motion.p>
             </div>
 
+          </div>
+        </section>
+
+        {/* ============================================================
+            AT A GLANCE — who this is, in plain words (same source as the structured data)
+        */}
+
+        <section aria-labelledby="martin-at-a-glance" className="w-full px-6 md:px-12 lg:px-16 py-12 md:py-16">
+          <div className="max-w-6xl">
+            <div className="max-w-3xl border-l-2 border-[#6b1f1f] pl-6 md:pl-10">
+              <p className="text-xs tracking-widest uppercase text-[#6b1f1f] font-semibold mb-6">At a glance</p>
+              <h2 id="martin-at-a-glance" className="text-2xl md:text-4xl font-light leading-tight tracking-tight">
+                {IDENTITY_STATEMENT}
+              </h2>
+              <p className="mt-6 text-lg leading-relaxed text-[#1a1816]/75">{DISCIPLINE_SUMMARY}</p>
+              <p className="mt-3 text-lg leading-relaxed text-[#1a1816]/75">{WHO_HE_WORKS_WITH}</p>
+              <p className="mt-3 text-lg leading-relaxed text-[#1a1816]/75">
+                He writes about business architecture, entrepreneurship and artificial intelligence in business, and has published books on business architecture, AI and business development.
+              </p>
+              <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3 text-sm font-semibold uppercase tracking-widest text-[#6b1f1f]">
+                <Link href="/knowledge" className="border-b-2 border-[#6b1f1f] pb-1 hover:border-[#6b1f1f]/60">Questions &amp; essays →</Link>
+                <Link href="/publications" className="border-b-2 border-[#6b1f1f] pb-1 hover:border-[#6b1f1f]/60">Books →</Link>
+                <Link href="/work" className="border-b-2 border-[#6b1f1f] pb-1 hover:border-[#6b1f1f]/60">Ways to work together →</Link>
+              </div>
+            </div>
           </div>
         </section>
 

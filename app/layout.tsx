@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { PRINCIPAL_NAME, SITE_NAME, SITE_URL, serializeJsonLd } from "@/app/lib/seo";
+import { siteStructuredData } from "@/app/site-structured-data";
 import Footer from "@/app/components/Footer";
 import AnalyticsPageview from "@/app/components/AnalyticsPageview";
 import ConsentManager from "@/app/components/ConsentManager";
@@ -45,46 +46,6 @@ export const metadata: Metadata = {
       "Business Architecture for entrepreneurs: test what's worth building, architect how the business will work, and make it exist.",
     images: ["/og/modern-business-architect.png"],
   },
-};
-
-const siteStructuredData = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebSite",
-      "@id": `${SITE_URL}/#website`,
-      url: `${SITE_URL}/`,
-      name: SITE_NAME,
-      description:
-        "Business architecture for turning ideas into structured, executable and viable businesses.",
-      publisher: { "@id": `${SITE_URL}/#business` },
-      inLanguage: "en",
-    },
-    {
-      "@type": "Person",
-      "@id": `${SITE_URL}/#martin`,
-      name: PRINCIPAL_NAME,
-      url: `${SITE_URL}/martin`,
-      image: `${SITE_URL}/images/martin-dubreuil-brand-portrait-primary.png`,
-      sameAs: ["https://www.linkedin.com/in/martin-dubreuil-ba643724/"],
-    },
-    {
-      "@type": "ProfessionalService",
-      "@id": `${SITE_URL}/#business`,
-      name: SITE_NAME,
-      url: `${SITE_URL}/`,
-      founder: { "@id": `${SITE_URL}/#martin` },
-    },
-    {
-      "@type": "Service",
-      "@id": `${SITE_URL}/#business-architecture-service`,
-      name: "Business Architecture",
-      serviceType: "Business Architecture",
-      description: "Validation, structure, and execution support for new business ventures—testing what's worth building, architecting how the business will work, and making it exist.",
-      provider: { "@id": `${SITE_URL}/#business` },
-      url: `${SITE_URL}/work`,
-    },
-  ],
 };
 
 export default function RootLayout({

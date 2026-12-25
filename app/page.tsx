@@ -1,4 +1,5 @@
 import HomeHero from "@/app/components/home/HomeHero";
+import HomeIdentity from "@/app/components/home/HomeIdentity";
 import Navigation from "@/app/components/Navigation";
 import { PageStructuredData } from "@/app/components/PageStructuredData";
 import FeaturedPublication from "@/app/components/publications/FeaturedPublication";
@@ -34,6 +35,7 @@ export default async function Home() {
           while this block is on screen, and the feature scrolls up over it. */}
       <main>
         <HomeHero />
+        <HomeIdentity />
         {featured ? <FeaturedPublication publication={featured} /> : null}
       </main>
     </>

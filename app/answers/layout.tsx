@@ -1,5 +1,6 @@
-import { PageStructuredData } from "@/app/components/PageStructuredData";
-import { SITE_URL, SITE_NAME, serializeJsonLd } from "@/app/lib/seo";
+import ArticleOnly from "@/app/components/identity/ArticleOnly";
+import AuthorAttribution from "@/app/components/identity/AuthorAttribution";
+import { SITE_URL, SITE_NAME } from "@/app/lib/seo";
 import type { Metadata } from "next";
 
 const title = "Answers | Martin Dubreuil";
@@ -28,27 +29,14 @@ export const metadata: Metadata = {
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {
-  const pageStructuredData = {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    "@id": `${SITE_URL}${path}#webpage`,
-    name: title,
-    description: description,
-    url: `${SITE_URL}${path}`,
-    inLanguage: "en",
-    isPartOf: {
-      "@id": `${SITE_URL}/#website`,
-    },
-  };
-
+  // The /answers WebPage node belongs to the index page only (app/answers/page.tsx). Emitting it here put it,
+  // twice, on every Answer, each of which describes itself in its own layout.
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(pageStructuredData) }}
-      />
-      <PageStructuredData name={title} description={description} path={path} />
       {children}
+      <ArticleOnly base="/answers">
+        <AuthorAttribution />
+      </ArticleOnly>
     </>
   );
 }

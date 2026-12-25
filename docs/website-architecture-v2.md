@@ -33,9 +33,9 @@ Applies to this and subsequent website architecture releases; supersedes repeate
 |---|---|
 | Last accepted release | Phase 04.06, live at `530c5a0`; Martin confirmed visual acceptance December 12, 2026. Phase 04.06 and overall Phase 04: **CLOSED — LIVE — OWNER ACCEPTED** |
 | Current release | Phase 04.06, Books & Publications harmonization, live at `530c5a0`: **CLOSED — LIVE — OWNER ACCEPTED** |
-| In progress | Independent knowledge enrichment, [Answer 019](#independent-knowledge-enrichment-answer-019-how-do-i-reach-more-potential-customers): owner approved, pushed on `feat/answer-019-reach`; the independent Codex review was intentionally waived by the owner on 2026-12-22 (limited risk profile, validation complete); pull request open, merge and promotion by the owner ([handover](website-architecture-v2/answer-019-release-handover.md)). **Not merged or deployed.** Phase 04 remains closed |
+| In progress | Authority Architecture 2027, [Phase 02A](#authority-architecture-2027-phase-02a-identity-and-authority) (professional identity and authority): built locally on `feat/authority-02a-identity`, awaiting the owner's review. Not pushed |
 | State | Phase 03A remains closed. Overall Phase 04 — Library: **CLOSED — LIVE — OWNER ACCEPTED**, December 12, 2026 |
-| Next authorized assignment | Answer 019 pull request, merge and promotion by the owner only; no independent review (waived). Each production action needs the owner's explicit approval. **Phase 05 is not authorized.** |
+| Next authorized assignment | Authority Architecture 2027 Phase 02A review by the owner. Phase 02B and later are not authorized, and neither is Phase 05. Each production action needs the owner's explicit approval. Answer 019 (K-019) is merged and live at `1571043`; its formal live-verification record is still owed |
 
 ## Roadmap
 
@@ -941,3 +941,16 @@ One consolidated targeted pass against the staged production-target build with r
 Limitations retained: agent validation did not cover real Safari, physical devices, screen readers or browser views of empty, single-title and missing-cover states. Smaller phone covers and four-line introduction truncation remain approved behavior. Martin confirmed visual acceptance of the live implementation on December 12, 2026; this owner acceptance does not change the agent verification limitations above. The duplicate `mba-landing` merged production build failed its existing `SCHEDULING_OPERATIONS_ENABLED=true` guard; both candidate previews and the real `mba-site` production build passed. No duplicate-project configuration changes were made.
 
 **Owner acceptance and formal closure — December 12, 2026.** Martin confirmed visual acceptance of the live Phase 04.06 implementation and directed that **Phase 04.06 and overall Phase 04 be recorded CLOSED — LIVE — OWNER ACCEPTED**. Owner authorized updating/merging documentation-only PR #35 after required checks and synchronizing local main with a clean working tree. Preserve the standing streamlined policy, all technical limitations, production `530c5a0` / `dpl_BTxQRp4ymTYCyiVMZan8WSC2FJ1L`, rollback `222c26a` / `dpl_HgBozaoEZ5z4pFSFUxEbvEkwLjE9`, `autoAssignCustomDomains=false`, unrelated branches and untracked folders. No additional production testing, deployment, application changes or unrelated audits. Phase 05 remains unauthorized. End the session.
+
+## Authority Architecture 2027, Phase 02A: identity and authority
+
+Local preview only; not pushed, not released. Preserves URLs, the minimalist design and the admin; uses only facts the site already substantiates.
+
+- **Positioning, stated once** in `app/lib/identity.ts`: Business Architect & Business Coach, specializing in entrepreneurship and AI-enabled businesses. Visible copy and structured data both read from it.
+- **Homepage:** a short identity section below the hero (`HomeIdentity`). The hero is unchanged.
+- **About (`/martin`):** an "At a glance" section, a profile-page structured-data type with the person as main entity, and a new title and description.
+- **Author attribution** on every Answer and essay (`AuthorAttribution`, shown by the section layouts only on article pages).
+- **Structured data:** the site-wide Person and ProfessionalService nodes are richer (job title, description, topics, employer link, LinkedIn and Substack). The `/answers` page node is now emitted once, by the Answers index only; before, a hand-written copy and a component copy sat in the section layout and landed on every Answer.
+- **Not included until the owner confirms:** certification and its body, degree, years of experience, named ventures, location, any AI-coaching offer, any MINDRA relationship. Existing wording on `/martin` that mentions some of these is unchanged.
+- Phase 02B (knowledge architecture), 03A, 03B and 04 of the Authority program are not authorized.
+
