@@ -75,7 +75,7 @@ Congratulations. It is now bad much faster.
 
 This is one reason I believe **[Business Architecture](/answers/what-is-business-architecture) becomes more important as AI becomes more capable**, not less.
 
-Before deciding what AI should do, you need to understand what the business itself should do.`,
+Before deciding what AI should do, you need to [understand what the business itself should do](/answers/how-to-bring-property-buyers-and-sellers-together).`,
   },
   {
     heading: "How do I identify where AI belongs in my business?",

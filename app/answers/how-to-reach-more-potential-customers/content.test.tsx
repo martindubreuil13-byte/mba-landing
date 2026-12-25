@@ -68,11 +68,12 @@ describe("answer: how do I reach more potential customers?", () => {
     assert.equal(CTA_HREF, "/lets-talk");
   });
 
-  it("is discoverable: index page (featured), sitemap, llms.txt, site search and the reciprocal links", () => {
-    assert.equal(ANSWERS[0].href, PATH);
-    assert.equal(ANSWERS[0].featured, true);
+  it("is discoverable: index page, sitemap, llms.txt, site search and the reciprocal links", () => {
+    const entry = ANSWERS.find((answer) => answer.href === PATH);
+    assert.ok(entry);
+    assert.equal(entry.featured, false);
     assert.equal(ANSWERS.filter((answer) => answer.featured).length, 1);
-    assert.equal(ANSWERS[0].title, HEADLINE);
+    assert.equal(entry.title, HEADLINE);
     assert.ok(read("app/sitemap-data.ts").includes(`"${PATH}"`));
     assert.ok(read("app/llms.txt/route.ts").includes(PATH));
     const record = STATIC_DISCOVERY_RECORDS.find((candidate) => candidate.href === PATH);

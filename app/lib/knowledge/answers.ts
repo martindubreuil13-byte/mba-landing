@@ -9,11 +9,18 @@ export type AnswerEntry = {
 
 export const ANSWERS: AnswerEntry[] = [
   {
+    href: "/answers/how-to-bring-property-buyers-and-sellers-together",
+    number: "020",
+    title: "How can I bring property buyers and sellers together?",
+    date: "December 25, 2026",
+    featured: true,
+  },
+  {
     href: "/answers/how-to-reach-more-potential-customers",
     number: "019",
     title: "How do I reach more potential customers?",
     date: "December 22, 2026",
-    featured: true,
+    featured: false,
   },
   {
     href: "/answers/how-to-start-a-consulting-business-after-corporate",
