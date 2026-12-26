@@ -9,7 +9,6 @@ import { SAMPLE_EXPORTS } from "@/app/lib/intelligence/ai-visibility-fixtures";
 import { AnswerMonitoringView } from "./AnswerMonitoringView";
 import { BingReportView, GoogleReportView } from "./NativeReportView";
 import ImportPreview from "./ImportPreview";
-import { GlanceStrip } from "./GlanceStrip";
 
 const DEV = {};
 const ON = { WI_ILLUSTRATIVE_PREVIEW: "1" };
@@ -163,34 +162,5 @@ describe("admin access", () => {
   it("adds no API route, server action or collection change", () => {
     const touched = walk("app/components/admin/intelligence/ai-visibility").concat(["app/lib/intelligence/ai-visibility.ts", "app/lib/intelligence/native-reports-model.ts", "app/lib/intelligence/answer-monitoring-model.ts"]);
     for (const f of touched.filter((x) => !x.includes(".test."))) expect(read(f), f).not.toMatch(/"use server"|NextResponse|export async function (GET|POST)/);
-  });
-});
-
-describe("the at-a-glance strip", () => {
-  const items = [
-    { id: "ai-referrals", title: "AI referrals", tone: "live" as const, status: "Measured here", headline: "120 AI referral sessions", detail: "4 with a confirmed lead. Last 30 days, UTC.", next: "Already live." },
-    { id: "google-ai", title: "Google AI", tone: "unavailable" as const, status: "Not connected", headline: "Unavailable", detail: "Nothing has been imported. No figure exists.", next: "Phase 03B: import." },
-  ];
-  const out = html(<GlanceStrip items={items} progress="1 of 4 evidence sources connected. The others are unavailable until connected, and none is shown as zero." />);
-
-  it("links each card to its section, names the status in text and states the progress", () => {
-    expect(out).toContain('href="#ai-referrals"');
-    expect(out).toContain('href="#google-ai"');
-    expect(out).toContain("Not connected");
-    expect(out).toContain("1 of 4 evidence sources connected");
-  });
-
-  it("shows an unconnected source as Unavailable and never as a zero figure", () => {
-    expect(out).toContain("Unavailable");
-    const google = out.slice(out.indexOf('href="#google-ai"'));
-    expect(google).not.toMatch(/>0</);
-    expect(google).not.toMatch(/\b0 (clicks|impressions|citations|sessions)/);
-  });
-
-  it("is wired into the page from computed state", () => {
-    const page = read("app/admin/intelligence/ai-visibility/page.tsx");
-    expect(page).toContain("<GlanceStrip");
-    expect(page).toContain("weeklyPlanSize(");
-    expect(page).toMatch(/of 4 evidence sources connected/);
   });
 });

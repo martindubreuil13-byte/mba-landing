@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import type { SourceMeta } from "@/app/lib/intelligence/ai-visibility";
+import { ExplorePanel } from "./Explore";
 
 /** Text-labelled status chips. Colour never carries the meaning alone. */
 const TONES = {
@@ -14,19 +15,34 @@ export function Badge({ tone, children }: { tone: Tone; children: ReactNode }) {
   return <span className={`inline-block border px-2 py-1 text-[11px] font-semibold uppercase tracking-widest ${TONES[tone]}`}>{children}</span>;
 }
 
-/** One of the four numbered sections of the AI Visibility panel. */
+/**
+ * One of the four numbered sections of the AI Visibility panel, as a per-source disclosure panel. Collapsed by default:
+ * the summary row stays calm (number, title, status) and everything the section used to show sits inside, unchanged.
+ */
 export function AiSection({ id, number, title, intro, badges, children }: { id: string; number: number; title: string; intro: string; badges: ReactNode; children: ReactNode }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="mt-12 scroll-mt-6">
-      <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2 border-t border-[#b19d90] pt-4">
-        <h2 id={`${id}-title`} className="font-serif text-3xl">
-          <span aria-hidden="true" className="mr-3 text-[#6b1f1f]">{number}</span>{title}
-        </h2>
-        <div className="flex flex-wrap gap-2">{badges}</div>
-      </div>
+    <ExplorePanel
+      id={id}
+      summary={
+        <>
+          <span className="min-w-0">
+            <span className="flex items-baseline gap-4">
+              <span aria-hidden="true" className="font-serif text-2xl text-[#6b1f1f]">{number}</span>
+              <h2 id={`${id}-title`} className="font-serif text-2xl sm:text-3xl">{title}</h2>
+            </span>
+            <span className="mt-2 flex flex-wrap gap-2 pl-9">{badges}</span>
+          </span>
+          <span className="mt-1 flex shrink-0 items-center gap-2 text-xs uppercase tracking-widest text-[#6b1f1f]">
+            <span className="group-open:hidden">Show details</span>
+            <span className="hidden group-open:inline">Hide details</span>
+            <span aria-hidden="true" className="inline-block text-base transition-transform group-open:rotate-180">⌄</span>
+          </span>
+        </>
+      }
+    >
       <p className="max-w-3xl text-sm text-[#1a1816]/65">{intro}</p>
       <div className="mt-5 space-y-6">{children}</div>
-    </section>
+    </ExplorePanel>
   );
 }
 
