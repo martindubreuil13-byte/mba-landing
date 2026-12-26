@@ -12,8 +12,9 @@ import { AiReferralsSection, referralsMeta } from "@/app/components/admin/intell
 import { AnswerMonitoringView } from "@/app/components/admin/intelligence/ai-visibility/AnswerMonitoringView";
 import { BingReportView, GoogleReportView } from "@/app/components/admin/intelligence/ai-visibility/NativeReportView";
 import { AiSection, Badge, IllustrativeNote } from "@/app/components/admin/intelligence/ai-visibility/parts";
-import { GlanceStrip, type GlanceItem } from "@/app/components/admin/intelligence/ai-visibility/GlanceStrip";
-import { weeklyPlanSize } from "@/app/lib/intelligence/answer-monitoring-model";
+import { ExecutiveCockpit } from "@/app/components/admin/intelligence/ai-visibility/ExecutiveCockpit";
+import { ExplorePanel, ExploreLink } from "@/app/components/admin/intelligence/ai-visibility/Explore";
+import { buildExecutiveModel } from "@/app/lib/intelligence/executive-summary";
 
 export const metadata: Metadata = { robots: { index: false, follow: false }, title: "AI Visibility | Website Intelligence" };
 export const dynamic = "force-dynamic";
@@ -43,49 +44,33 @@ export default async function IntelligenceAiVisibilityPage({ searchParams }: { s
   const state = (s: { status: "available" | "unavailable"; illustrative?: boolean }) =>
     s.status === "unavailable" ? <Badge tone="unavailable">Unavailable: not connected</Badge> : s.illustrative ? <Badge tone="illustrative">Illustrative</Badge> : <Badge tone="live">Connected</Badge>;
 
-  const aiLeads = c.platforms.reduce((a, x) => a + x.conversions, 0);
-  const size = weeklyPlanSize(monitoring.plan.questions, monitoring.plan.platforms);
-  const platformGlance = (id: string, title: string, s: { status: "available" | "unavailable"; illustrative?: boolean }, next: string): GlanceItem =>
-    s.status === "unavailable"
-      ? { id, title, tone: "unavailable", status: "Not connected", headline: "Unavailable", detail: "Nothing has been imported. No figure exists.", next }
-      : { id, title, tone: "illustrative", status: "Illustrative", headline: "Illustrative data only", detail: "Synthetic figures that describe nothing real.", next };
-  const glance: GlanceItem[] = [
-    {
-      id: "ai-referrals", title: "AI referrals", tone: illustrative ? "illustrative" : "live", status: illustrative ? "Test data" : "Measured here",
-      headline: `${c.ai_sessions} AI referral ${c.ai_sessions === 1 ? "session" : "sessions"}`,
-      detail: `${aiLeads} with a confirmed lead. ${range.label}, UTC.`,
-      next: "Already live. Use the date range above to compare periods.",
-    },
-    platformGlance("google-ai", "Google AI", google, "Phase 03B: import a Search Console export, checked in the import preview first."),
-    platformGlance("bing-ai", "Bing AI", bing, "Phase 03B: import a Bing Webmaster Tools AI Performance export, checked first."),
-    monitoring.history
-      ? { id: "answer-monitoring", title: "Answer monitoring", tone: "illustrative", status: "Illustrative", headline: "Illustrative data only", detail: "Synthetic weekly history.", next: "Approve the question set, then start the weekly manual runs." }
-      : { id: "answer-monitoring", title: "Answer monitoring", tone: "unavailable", status: "No history", headline: "No run recorded", detail: `${monitoring.plan.questions.length} questions proposed; a full week is ${size.total} responses (${size.unbranded} unbranded, ${size.branded} branded).`, next: "Approve the question set, then start the weekly manual runs." },
-  ];
-  const connected = illustrative ? 0 : 1 + [google, bing].filter((x) => x.status === "available").length + (monitoring.history ? 1 : 0);
-  const progress = illustrative
-    ? "Illustrative preview: nothing on this page is real."
-    : `${connected} of 4 evidence sources connected. The others are unavailable until connected, and none is shown as zero.`;
+  const model = buildExecutiveModel({ illustrative, rangeLabel: range.label, current: c, previous: p, google, bing, monitoring });
 
   return (
-    <IntelligenceFrame active="ai" range={range} params={params} collectionStart={collectionStart}>
+    <IntelligenceFrame variant="executive" active="ai" range={range} params={params} collectionStart={collectionStart}>
       {illustrative ? (
         <div className="mb-6">
           <IllustrativeNote>This is an illustrative preview. Every figure on this page, including the referral figures in section 1, comes from synthetic or isolated test data and describes nothing real.</IllustrativeNote>
         </div>
       ) : null}
-      <GlanceStrip items={glance} progress={progress} />
-      <p className="mt-8 max-w-3xl text-sm text-[#1a1816]/60">
-        Four kinds of evidence, kept apart on purpose. Each has its own source, period and limits. None is added to, converted into or combined with another, and there is no overall visibility score.
-        Where a figure is not available it says so; it is never shown as zero.
-      </p>
-      <nav aria-label="AI Visibility sections" className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
-        {SECTIONS.map(([id, label], i) => (
-          <a key={id} href={`#${id}`} className="text-[#6b1f1f] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6b1f1f]"><span aria-hidden="true">{i + 1} · </span>{label}</a>
-        ))}
-        <Link href="/admin/intelligence/ai-visibility/import-preview" className="ml-auto text-xs uppercase tracking-widest text-[#6b1f1f]">Check an export (preview) →</Link>
-      </nav>
+      <ExecutiveCockpit model={model} />
 
+      <section aria-labelledby="details-title" className="mt-16 border-t-4 border-[#6b1f1f] pt-10">
+        <h2 id="details-title" className="font-serif text-4xl tracking-tight">Details by source</h2>
+        <p className="mt-3 max-w-3xl text-base leading-relaxed text-[#1a1816]/70">
+          Open a source for its charts, tables, questions, definitions and limitations. Each panel starts closed.
+        </p>
+        <p className="mt-3 max-w-3xl text-sm text-[#1a1816]/60">
+          Four kinds of evidence, kept apart on purpose. Each has its own source, period and limits. None is added to, converted into or combined with another, and there is no overall visibility score.
+          Where a figure is not available it says so; it is never shown as zero.
+        </p>
+        <nav aria-label="AI Visibility sections" className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
+          {SECTIONS.map(([id, label], i) => (
+            <ExploreLink key={id} id={id} className="text-[#6b1f1f] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6b1f1f]"><span aria-hidden="true">{i + 1} · </span>{label}</ExploreLink>
+          ))}
+          <Link href="/admin/intelligence/ai-visibility/import-preview" className="text-xs uppercase tracking-widest text-[#6b1f1f] sm:ml-auto">Check an export (preview) →</Link>
+        </nav>
+        <div className="mt-6 border-b border-[#b19d90]">
       <AiSection
         id="ai-referrals" number={1} title="AI referrals"
         intro="Visitors who arrived from an identifiable AI assistant, with their landing pages and the confirmed conversions that followed. Measured by this site."
@@ -133,22 +118,38 @@ export default async function IntelligenceAiVisibilityPage({ searchParams }: { s
         </Panel>
       </AiSection>
 
-      <section className="mt-12" aria-labelledby="crawler-title">
-        <h2 id="crawler-title" className="mb-4 border-t border-[#b19d90] pt-4 font-serif text-3xl">Also not measured: AI crawler activity</h2>
+      <ExplorePanel
+        id="crawler-activity"
+        summary={
+          <>
+            <span className="min-w-0">
+              <h2 id="crawler-title" className="font-serif text-2xl sm:text-3xl">Also not measured: AI crawler activity</h2>
+              <span className="mt-2 block text-sm text-[#5a5049]">Not available. No figure is shown because none is collected.</span>
+            </span>
+            <span className="mt-1 flex shrink-0 items-center gap-2 text-xs uppercase tracking-widest text-[#6b1f1f]">
+              <span className="group-open:hidden">Show details</span>
+              <span className="hidden group-open:inline">Hide details</span>
+              <span aria-hidden="true" className="inline-block text-base transition-transform group-open:rotate-180">⌄</span>
+            </span>
+          </>
+        }
+      >
         <div className="border border-dashed border-[#1a1816]/25 bg-white/60 p-5">
-          <p className="text-sm font-semibold uppercase tracking-widest text-[#1a1816]/70">Not available</p>
-          <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[#1a1816]/65">
-            No crawler figure is shown because none is being collected, and none will be estimated. Crawlers (GPTBot, ClaudeBot, PerplexityBot and
-            others) do not run JavaScript, so the page tracker never sees them; they can only be seen in server request logs, and this hosting setup
-            does not give the application those logs.
-          </p>
-          <p className="mt-3 text-xs font-semibold uppercase tracking-widest text-[#5a5049]">What would make it measurable (awaiting your decision)</p>
-          <ul className="mt-2 max-w-3xl list-disc space-y-1 pl-5 text-sm text-[#1a1816]/65">
-            <li>Intercepting every public request in <code>proxy.ts</code> and logging crawler hits: adds latency and a database write per request. Not approved.</li>
-            <li>Vercel Log Drains or an equivalent log export: a paid-plan feature at the time of writing (verify current plans before relying on it). Not approved.</li>
-            <li>Verification: user-agent strings can be faked, so counts should be confirmed against providers&apos; published IP ranges where they exist, and shown as verified / unverified.</li>
-          </ul>
-          <p className="mt-3 max-w-3xl text-xs text-[#5a5049]">Even once measured, crawler access is not a recommendation or a citation: it only shows that a bot fetched a page.</p>
+            <p className="text-sm font-semibold uppercase tracking-widest text-[#1a1816]/70">Not available</p>
+            <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[#1a1816]/65">
+              No crawler figure is shown because none is being collected, and none will be estimated. Crawlers (GPTBot, ClaudeBot, PerplexityBot and
+              others) do not run JavaScript, so the page tracker never sees them; they can only be seen in server request logs, and this hosting setup
+              does not give the application those logs.
+            </p>
+            <p className="mt-3 text-xs font-semibold uppercase tracking-widest text-[#5a5049]">What would make it measurable (awaiting your decision)</p>
+            <ul className="mt-2 max-w-3xl list-disc space-y-1 pl-5 text-sm text-[#1a1816]/65">
+              <li>Intercepting every public request in <code>proxy.ts</code> and logging crawler hits: adds latency and a database write per request. Not approved.</li>
+              <li>Vercel Log Drains or an equivalent log export: a paid-plan feature at the time of writing (verify current plans before relying on it). Not approved.</li>
+              <li>Verification: user-agent strings can be faked, so counts should be confirmed against providers&apos; published IP ranges where they exist, and shown as verified / unverified.</li>
+            </ul>
+            <p className="mt-3 max-w-3xl text-xs text-[#5a5049]">Even once measured, crawler access is not a recommendation or a citation: it only shows that a bot fetched a page.</p>
+          </div>
+      </ExplorePanel>
         </div>
       </section>
     </IntelligenceFrame>

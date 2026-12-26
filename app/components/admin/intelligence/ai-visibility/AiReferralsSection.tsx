@@ -3,7 +3,7 @@ import { BarList, ComparisonBar, DayBars, Empty, Panel, ReportTable } from "@/ap
 import type { AiReferrals } from "@/app/lib/intelligence/reports";
 import type { SourceMeta } from "@/app/lib/intelligence/ai-visibility";
 import { formatDuration, formatRate } from "@/app/lib/intelligence/ranges";
-import { SourceStrip } from "./parts";
+import { HowWeMeasure, SourceFacts } from "./parts";
 
 export const REFERRALS_DEFINITIONS = [
   { term: "AI referral session", text: "A session whose referrer or UTM source identifies a known AI assistant." },
@@ -37,13 +37,14 @@ export function AiReferralsSection({ c, p, domains, meta }: { c: AiReferrals; p:
   const aiMs = c.platforms.reduce((a, x) => a + x.engaged_ms, 0);
   return (
     <>
-      <SourceStrip meta={meta} periodNote="Follows the date range selector above." />
       <dl className="grid gap-5 bg-[#faf5eb] p-5 sm:grid-cols-2 xl:grid-cols-4">
         <MetricSummary label="AI referral sessions" value={String(c.ai_sessions)} current={c.ai_sessions} previous={p.ai_sessions}>Sessions whose referrer or UTM identifies a known AI assistant.</MetricSummary>
         <MetricSummary label="Share of sessions" value={formatRate(c.ai_sessions, c.total_sessions)}>A floor: many assistants and apps send no referrer, and those visits appear as direct.</MetricSummary>
         <MetricSummary label="Engaged" value={formatRate(aiEngaged, c.ai_sessions)}>Of AI referral sessions: 10+ s, 2+ pages, or a confirmed lead.</MetricSummary>
         <MetricSummary label="Confirmed leads" value={String(aiConverting)}>Server-confirmed leads in AI referral sessions (association, not proof of cause).</MetricSummary>
       </dl>
+      <SourceFacts meta={meta} periodNote="Follows the date range selector above." />
+      <HowWeMeasure meta={meta} />
 
       {c.ai_sessions === 0 ? (
         <Empty>No sessions arrived from an identifiable AI assistant in this range. That does not mean none were influenced by one: many assistants strip referrers, and those visits are counted as direct / unknown.</Empty>
