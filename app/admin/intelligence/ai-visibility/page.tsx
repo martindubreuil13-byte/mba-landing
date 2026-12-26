@@ -1,13 +1,19 @@
-import { MetricSummary } from "@/app/components/admin/intelligence/EditorialReport";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { requireAdmin } from "@/app/lib/supabase/admin-session";
 import { getAiReferrals, getCollectionStart } from "@/app/lib/intelligence/reports";
 import { getAiDomains, listResults } from "@/app/lib/intelligence/benchmarks";
 import { formatRate as benchRate, summarize } from "@/app/lib/intelligence/benchmarks-model";
-import { formatDuration, formatRate, resolveRange } from "@/app/lib/intelligence/ranges";
+import { illustrativePreviewEnabled, loadAnswerMonitoring, loadBingAi, loadGoogleAi } from "@/app/lib/intelligence/ai-visibility";
+import { isoDay, resolveRange } from "@/app/lib/intelligence/ranges";
 import IntelligenceFrame from "@/app/components/admin/intelligence/IntelligenceFrame";
-import { BarList, ComparisonBar, DayBars, Empty, Panel, ReportTable } from "@/app/components/admin/intelligence/parts";
+import { Empty, Panel, ReportTable } from "@/app/components/admin/intelligence/parts";
+import { AiReferralsSection, referralsMeta } from "@/app/components/admin/intelligence/ai-visibility/AiReferralsSection";
+import { AnswerMonitoringView } from "@/app/components/admin/intelligence/ai-visibility/AnswerMonitoringView";
+import { BingReportView, GoogleReportView } from "@/app/components/admin/intelligence/ai-visibility/NativeReportView";
+import { AiSection, Badge, IllustrativeNote } from "@/app/components/admin/intelligence/ai-visibility/parts";
+import { GlanceStrip, type GlanceItem } from "@/app/components/admin/intelligence/ai-visibility/GlanceStrip";
+import { weeklyPlanSize } from "@/app/lib/intelligence/answer-monitoring-model";
 
 export const metadata: Metadata = { robots: { index: false, follow: false }, title: "AI Visibility | Website Intelligence" };
 export const dynamic = "force-dynamic";
@@ -15,12 +21,12 @@ export const dynamic = "force-dynamic";
 type Params = Record<string, string | string[] | undefined>;
 const one = (p: Params, k: string) => (typeof p[k] === "string" ? (p[k] as string) : undefined);
 
-const Layer = ({ title, children }: { title: string; children: React.ReactNode }) => (
-  <section className="mt-10">
-    <h2 className="mb-4 border-t border-[#b19d90] pt-4 font-serif text-3xl">{title}</h2>
-    <div className="space-y-6">{children}</div>
-  </section>
-);
+const SECTIONS = [
+  ["ai-referrals", "AI referrals"],
+  ["google-ai", "Google AI visibility"],
+  ["bing-ai", "Bing AI visibility"],
+  ["answer-monitoring", "AI answer monitoring"],
+] as const;
 
 export default async function IntelligenceAiVisibilityPage({ searchParams }: { searchParams: Promise<Params> }) {
   await requireAdmin();
@@ -30,59 +36,105 @@ export default async function IntelligenceAiVisibilityPage({ searchParams }: { s
     getAiReferrals(range), getCollectionStart(), getAiDomains(), listResults(500),
   ]);
   const bench = summarize(results);
-  const aiEngaged = c.platforms.reduce((a, x) => a + x.engaged, 0);
-  const aiConverting = c.platforms.reduce((a, x) => a + x.conversions, 0);
-  const assistantPeak = Math.max(0, ...c.platforms.map((assistant) => assistant.sessions));
-  const aiMs = c.platforms.reduce((a, x) => a + x.engaged_ms, 0);
+  const illustrative = illustrativePreviewEnabled();
+  const google = loadGoogleAi();
+  const bing = loadBingAi();
+  const monitoring = loadAnswerMonitoring();
+  const state = (s: { status: "available" | "unavailable"; illustrative?: boolean }) =>
+    s.status === "unavailable" ? <Badge tone="unavailable">Unavailable: not connected</Badge> : s.illustrative ? <Badge tone="illustrative">Illustrative</Badge> : <Badge tone="live">Connected</Badge>;
+
+  const aiLeads = c.platforms.reduce((a, x) => a + x.conversions, 0);
+  const size = weeklyPlanSize(monitoring.plan.questions, monitoring.plan.platforms);
+  const platformGlance = (id: string, title: string, s: { status: "available" | "unavailable"; illustrative?: boolean }, next: string): GlanceItem =>
+    s.status === "unavailable"
+      ? { id, title, tone: "unavailable", status: "Not connected", headline: "Unavailable", detail: "Nothing has been imported. No figure exists.", next }
+      : { id, title, tone: "illustrative", status: "Illustrative", headline: "Illustrative data only", detail: "Synthetic figures that describe nothing real.", next };
+  const glance: GlanceItem[] = [
+    {
+      id: "ai-referrals", title: "AI referrals", tone: illustrative ? "illustrative" : "live", status: illustrative ? "Test data" : "Measured here",
+      headline: `${c.ai_sessions} AI referral ${c.ai_sessions === 1 ? "session" : "sessions"}`,
+      detail: `${aiLeads} with a confirmed lead. ${range.label}, UTC.`,
+      next: "Already live. Use the date range above to compare periods.",
+    },
+    platformGlance("google-ai", "Google AI", google, "Phase 03B: import a Search Console export, checked in the import preview first."),
+    platformGlance("bing-ai", "Bing AI", bing, "Phase 03B: import a Bing Webmaster Tools AI Performance export, checked first."),
+    monitoring.history
+      ? { id: "answer-monitoring", title: "Answer monitoring", tone: "illustrative", status: "Illustrative", headline: "Illustrative data only", detail: "Synthetic weekly history.", next: "Approve the question set, then start the weekly manual runs." }
+      : { id: "answer-monitoring", title: "Answer monitoring", tone: "unavailable", status: "No history", headline: "No run recorded", detail: `${monitoring.plan.questions.length} questions proposed; a full week is ${size.total} responses (${size.unbranded} unbranded, ${size.branded} branded).`, next: "Approve the question set, then start the weekly manual runs." },
+  ];
+  const connected = illustrative ? 0 : 1 + [google, bing].filter((x) => x.status === "available").length + (monitoring.history ? 1 : 0);
+  const progress = illustrative
+    ? "Illustrative preview: nothing on this page is real."
+    : `${connected} of 4 evidence sources connected. The others are unavailable until connected, and none is shown as zero.`;
 
   return (
     <IntelligenceFrame active="ai" range={range} params={params} collectionStart={collectionStart}>
-      <p className="max-w-3xl text-sm text-[#1a1816]/60">
-        Three separate questions, three separate kinds of evidence. Visitors who arrived <em>from</em> an assistant (measured), requests from AI
-        crawlers (not measured yet), and what assistants <em>say</em> when asked (manually recorded). None of them is evidence of the others.
+      {illustrative ? (
+        <div className="mb-6">
+          <IllustrativeNote>This is an illustrative preview. Every figure on this page, including the referral figures in section 1, comes from synthetic or isolated test data and describes nothing real.</IllustrativeNote>
+        </div>
+      ) : null}
+      <GlanceStrip items={glance} progress={progress} />
+      <p className="mt-8 max-w-3xl text-sm text-[#1a1816]/60">
+        Four kinds of evidence, kept apart on purpose. Each has its own source, period and limits. None is added to, converted into or combined with another, and there is no overall visibility score.
+        Where a figure is not available it says so; it is never shown as zero.
       </p>
+      <nav aria-label="AI Visibility sections" className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+        {SECTIONS.map(([id, label], i) => (
+          <a key={id} href={`#${id}`} className="text-[#6b1f1f] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6b1f1f]"><span aria-hidden="true">{i + 1} · </span>{label}</a>
+        ))}
+        <Link href="/admin/intelligence/ai-visibility/import-preview" className="ml-auto text-xs uppercase tracking-widest text-[#6b1f1f]">Check an export (preview) →</Link>
+      </nav>
 
-      <Layer title="AI referral traffic">
-        <dl className="grid gap-5 bg-[#faf5eb] p-5 sm:grid-cols-2 xl:grid-cols-4">
-          <MetricSummary label="AI referral sessions" value={String(c.ai_sessions)} current={c.ai_sessions} previous={p.ai_sessions}>Sessions whose referrer or UTM identifies a known AI assistant.</MetricSummary>
-          <MetricSummary label="Share of sessions" value={formatRate(c.ai_sessions, c.total_sessions)}>A floor: many assistants and apps send no referrer, and those visits appear as direct.</MetricSummary>
-          <MetricSummary label="Engaged" value={formatRate(aiEngaged, c.ai_sessions)}>Of AI referral sessions: 10+ s, 2+ pages, or a confirmed lead.</MetricSummary>
-          <MetricSummary label="Confirmed leads" value={String(aiConverting)}>Server-confirmed leads in AI referral sessions (association, not proof of cause).</MetricSummary>
-        </dl>
+      <AiSection
+        id="ai-referrals" number={1} title="AI referrals"
+        intro="Visitors who arrived from an identifiable AI assistant, with their landing pages and the confirmed conversions that followed. Measured by this site."
+        badges={<><Badge tone="live">Measured here</Badge>{illustrative ? <Badge tone="illustrative">Test data</Badge> : null}</>}
+      >
+        <AiReferralsSection
+          c={c} p={p} domains={domains}
+          meta={referralsMeta(`${range.label}: ${isoDay(range.from)} to ${isoDay(new Date(range.to.getTime() - 86_400_000))} (UTC)`, collectionStart ? isoDay(new Date(collectionStart)) : null)}
+        />
+      </AiSection>
 
-        {c.ai_sessions === 0 ? (
-          <Empty>No sessions arrived from an identifiable AI assistant in this range. That does not mean none were influenced by one: many assistants strip referrers, and those visits are counted as direct / unknown.</Empty>
-        ) : (
-          <>
-            <Panel nested title="Referral trend" note="AI referral sessions per day, UTC."><DayBars points={c.trend} label="AI referral sessions" /></Panel>
-            <Panel nested title="By assistant" note="Platform is taken from the referrer host or UTM source. Bars compare session counts with the largest assistant shown.">
-              <ReportTable label="Assistant referral comparison">
-                <table className="w-full min-w-[520px] text-left text-sm tabular-nums">
-                  <thead className="text-xs uppercase tracking-widest text-[#5a5049]"><tr><th className="py-2 pr-4 font-normal">Assistant</th><th className="pr-4 text-right font-normal">Sessions</th><th className="pr-4 text-right font-normal">Engaged</th><th className="pr-4 text-right font-normal">Avg time</th><th className="text-right font-normal">Leads</th></tr></thead>
-                  <tbody>{c.platforms.map((x) => (
-                    <tr key={x.key} className="border-t border-[#1a1816]/10"><th scope="row" className="min-w-36 py-3 pr-4 font-medium">{x.key}<ComparisonBar value={x.sessions} max={assistantPeak} /></th><td className="pr-4 text-right">{x.sessions}</td><td className="pr-4 text-right">{formatRate(x.engaged, x.sessions)}</td><td className="pr-4 text-right">{formatDuration(x.engaged_ms / Math.max(x.sessions, 1))}</td><td className="text-right">{x.conversions}</td></tr>
-                  ))}</tbody>
-                </table>
-              </ReportTable>
-              <p className="mt-3 text-xs text-[#5a5049]">Overall average time in AI referral sessions: {formatDuration(aiMs / Math.max(c.ai_sessions, 1))}.</p>
-            </Panel>
-            <div className="space-y-6">
-              <Panel nested title="Landing pages from AI referrals"><BarList wrap total={c.ai_sessions} rows={c.landing.map((l) => ({ key: l.key, value: l.sessions, sub: l.conversions ? `${l.conversions} with a confirmed lead` : undefined }))} /></Panel>
-            </div>
-            <Panel nested title="Classification evidence" note="Exactly what each classification was based on.">
-              <ul className="space-y-1 text-sm">{c.evidence.map((e, i) => <li key={i} className="flex justify-between gap-3"><span>{e.platform} <span className="text-xs text-[#5a5049]">· {e.evidence ?? "—"}</span></span><span className="tabular-nums text-[#1a1816]/70">{e.sessions}</span></li>)}</ul>
-            </Panel>
-          </>
-        )}
+      <AiSection
+        id="google-ai" number={2} title="Google AI visibility"
+        intro="What Google itself reports for its generative AI features in Search: impressions, clicks and click-through rate. Native platform data, not something this site measures."
+        badges={<><Badge tone="manual">Platform report</Badge>{state(google)}</>}
+      >
+        <GoogleReportView state={google} />
+      </AiSection>
 
-        <Panel nested title="Known AI referral domains" note="Editable list used to classify referrers (table wi_ai_referral_domains). A change applies to new sessions within about 5 minutes; stored sessions keep their original classification and raw referrer.">
-          <ul className="grid gap-x-6 gap-y-1 text-sm sm:grid-cols-2 lg:grid-cols-3">
-            {domains.map((d) => <li key={d.domain} className={d.active ? "" : "text-[#5a5049] line-through"}>{d.domain} <span className="text-xs text-[#5a5049]">→ {d.platform}</span></li>)}
-          </ul>
+      <AiSection
+        id="bing-ai" number={3} title="Bing AI visibility"
+        intro="What Microsoft Bing reports: how often pages of this site were cited as sources in AI-generated answers, and which pages. Citations only."
+        badges={<><Badge tone="manual">Platform report</Badge>{state(bing)}</>}
+      >
+        <BingReportView state={bing} />
+      </AiSection>
+
+      <AiSection
+        id="answer-monitoring" number={4} title="AI answer monitoring"
+        intro="A weekly history of a small, fixed set of questions asked on named platforms: is the business mentioned, cited or recommended, and who else is named? Branded and unbranded questions are kept apart."
+        badges={<><Badge tone="manual">Manual, weekly</Badge>{monitoring.history ? <Badge tone="illustrative">Illustrative</Badge> : <Badge tone="unavailable">Unavailable: no history</Badge>}</>}
+      >
+        <AnswerMonitoringView state={monitoring} />
+        <Panel nested title="Ad-hoc recorded answers (existing manual log)" note="Manually recorded observations from the existing benchmark tool, kept apart from visitor analytics and from the fixed weekly set above. Each is one answer from one assistant on one date; it does not describe every answer an assistant gives.">
+          {bench.length === 0 ? <Empty>No benchmark results recorded yet. Add your question universe and record what assistants say.</Empty> : (
+            <ReportTable label="Manual benchmark summary">
+              <table className="w-full min-w-[560px] text-left text-sm tabular-nums">
+                <thead className="text-xs uppercase tracking-widest text-[#5a5049]"><tr><th className="py-2 pr-4 font-normal">Assistant</th><th className="px-2 text-right font-normal">Answers</th><th className="px-2 text-right font-normal">Names business</th><th className="px-2 text-right font-normal">Cites site</th><th className="px-2 text-right font-normal">Recommends</th></tr></thead>
+                <tbody>{bench.map((s) => <tr key={s.platform} className="border-t border-[#1a1816]/10"><td className="py-2 pr-4">{s.platform}</td><td className="px-2 text-right">{s.answers}</td><td className="px-2 text-right">{benchRate(s.mentions_business)}</td><td className="px-2 text-right">{benchRate(s.cites_site)}</td><td className="px-2 text-right">{benchRate(s.recommends_business)}</td></tr>)}</tbody>
+              </table>
+            </ReportTable>
+          )}
+          <Link href="/admin/intelligence/ai-visibility/benchmarks" className="mt-4 inline-block text-xs uppercase tracking-widest text-[#6b1f1f]">Manage questions and record results →</Link>
+          <p className="mt-3 text-xs text-[#5a5049]">No automated or recurring benchmarking runs. That would need your approval of providers, method and budget.</p>
         </Panel>
-      </Layer>
+      </AiSection>
 
-      <Layer title="AI crawler activity">
+      <section className="mt-12" aria-labelledby="crawler-title">
+        <h2 id="crawler-title" className="mb-4 border-t border-[#b19d90] pt-4 font-serif text-3xl">Also not measured: AI crawler activity</h2>
         <div className="border border-dashed border-[#1a1816]/25 bg-white/60 p-5">
           <p className="text-sm font-semibold uppercase tracking-widest text-[#1a1816]/70">Not available</p>
           <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[#1a1816]/65">
@@ -98,22 +150,7 @@ export default async function IntelligenceAiVisibilityPage({ searchParams }: { s
           </ul>
           <p className="mt-3 max-w-3xl text-xs text-[#5a5049]">Even once measured, crawler access is not a recommendation or a citation: it only shows that a bot fetched a page.</p>
         </div>
-      </Layer>
-
-      <Layer title="Manual recommendation and citation benchmarks">
-        <Panel nested title="Recorded answers" note="Manually recorded observations, kept apart from visitor analytics. Each is one answer from one assistant on one date; it does not describe every answer an assistant gives.">
-          {bench.length === 0 ? <Empty>No benchmark results recorded yet. Add your question universe and record what assistants say.</Empty> : (
-            <ReportTable label="Manual benchmark summary">
-              <table className="w-full min-w-[560px] text-left text-sm tabular-nums">
-                <thead className="text-xs uppercase tracking-widest text-[#5a5049]"><tr><th className="py-2 pr-4 font-normal">Assistant</th><th className="px-2 text-right font-normal">Answers</th><th className="px-2 text-right font-normal">Names business</th><th className="px-2 text-right font-normal">Cites site</th><th className="px-2 text-right font-normal">Recommends</th></tr></thead>
-                <tbody>{bench.map((s) => <tr key={s.platform} className="border-t border-[#1a1816]/10"><td className="py-2 pr-4">{s.platform}</td><td className="px-2 text-right">{s.answers}</td><td className="px-2 text-right">{benchRate(s.mentions_business)}</td><td className="px-2 text-right">{benchRate(s.cites_site)}</td><td className="px-2 text-right">{benchRate(s.recommends_business)}</td></tr>)}</tbody>
-              </table>
-              </ReportTable>
-          )}
-          <Link href="/admin/intelligence/ai-visibility/benchmarks" className="mt-4 inline-block text-xs uppercase tracking-widest text-[#6b1f1f]">Manage questions and record results →</Link>
-          <p className="mt-3 text-xs text-[#5a5049]">No automated or recurring benchmarking runs. That would need your approval of providers, method and budget.</p>
-        </Panel>
-      </Layer>
+      </section>
     </IntelligenceFrame>
   );
 }
