@@ -35,7 +35,7 @@ function SourceCard({ card }: { card: ExecutiveCard }) {
   const tone = CARD_TONE[card.state];
   const muted = card.state === "not_connected" || card.state === "no_history";
   return (
-    <article aria-labelledby={`card-${card.id}`} className={`flex h-full flex-col border p-6 sm:p-7 ${tone.frame}`}>
+    <article aria-labelledby={`card-${card.id}`} className={`flex h-full flex-col border p-5 sm:p-7 ${tone.frame}`}>
       <header className="flex items-start justify-between gap-3">
         <h3 id={`card-${card.id}`} className="min-w-0 text-xs font-semibold uppercase tracking-[0.14em] text-[#5a5049]">{card.title}</h3>
         <Badge tone={tone.chip}>{muted ? "Unavailable" : card.statusLabel}</Badge>
@@ -78,11 +78,11 @@ export function ExecutiveCockpit({ model }: { model: ExecutiveModel }) {
           </span>
           {model.progress}
         </p>
-        <h2 id="exec-headline" className="mt-4 max-w-4xl font-serif text-4xl leading-[1.1] tracking-tight sm:text-5xl">{model.headline}</h2>
-        <p className="mt-3 max-w-2xl text-lg leading-relaxed text-[#1a1816]/70">{model.subline}</p>
+        <h2 id="exec-headline" className="mt-3 max-w-4xl font-serif text-3xl leading-[1.1] tracking-tight sm:mt-4 sm:text-5xl">{model.headline}</h2>
+        <p className="mt-2 max-w-2xl text-base leading-relaxed text-[#1a1816]/70 sm:mt-3 sm:text-lg">{model.subline}</p>
       </section>
 
-      <ol aria-label="The four sources" className="mt-7 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+      <ol aria-label="The four sources" className="mt-5 grid gap-5 sm:mt-7 sm:grid-cols-2 xl:grid-cols-4">
         {model.cards.map((card) => <li key={card.id}><SourceCard card={card} /></li>)}
       </ol>
 

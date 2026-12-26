@@ -7,7 +7,9 @@ import { loadAnswerMonitoring, loadBingAi, loadGoogleAi } from "@/app/lib/intell
 import { buildExecutiveModel, type ExecutiveInput } from "@/app/lib/intelligence/executive-summary";
 import type { AiReferrals } from "@/app/lib/intelligence/reports";
 import { ExecutiveCockpit, Sparkline } from "./ExecutiveCockpit";
-import { GoogleReportView } from "./NativeReportView";
+import { AiReferralsSection, referralsMeta } from "./AiReferralsSection";
+import { AnswerMonitoringView } from "./AnswerMonitoringView";
+import { BingReportView, GoogleReportView } from "./NativeReportView";
 import { AiSection, Badge } from "./parts";
 
 const html = (el: React.ReactElement) => renderToStaticMarkup(el);
@@ -193,5 +195,47 @@ describe("page wiring", () => {
   it("changes no backend: the page still loads the same data and the model adds no request", () => {
     for (const fn of ["getAiReferrals", "getCollectionStart", "getAiDomains", "listResults", "loadGoogleAi", "loadBingAi", "loadAnswerMonitoring"]) expect(page).toContain(fn);
     expect(read("app/lib/intelligence/executive-summary.ts")).not.toMatch(/fetch\(|getServiceClient|process\.env|"use server"/);
+  });
+});
+
+describe("expanded panels: figures or next step first, method collapsed", () => {
+  const referrals = html(<AiReferralsSection c={refs()} p={refs({ ai_sessions: 100 })} domains={[{ domain: "chatgpt.com", platform: "ChatGPT", active: true, note: null }]} meta={referralsMeta("Last 30 days: 2026-11-27 to 2026-12-26 (UTC)", "2026-11-02")} />);
+  const cases: [string, string, string][] = [
+    ["AI referrals", referrals, "AI referral sessions"],
+    ["Google, not connected", html(<GoogleReportView state={loadGoogleAi({})} />), "What would connect it"],
+    ["Bing, not connected", html(<BingReportView state={loadBingAi({})} />), "What would connect it"],
+    ["Monitoring, no history", html(<AnswerMonitoringView state={loadAnswerMonitoring({})} />), "What would connect it"],
+    ["Google, illustrative", html(<GoogleReportView state={loadGoogleAi(ON)} />), "AI impressions"],
+    ["Bing, illustrative", html(<BingReportView state={loadBingAi(ON)} />), "AI citations"],
+    ["Monitoring, illustrative", html(<AnswerMonitoringView state={loadAnswerMonitoring(ON)} />), "Unbranded questions"],
+  ];
+
+  for (const [name, out, first] of cases) {
+    it(`${name}: leads with its content, then source and period, then a closed How we measure this`, () => {
+      const lead = out.indexOf(first);
+      const source = out.indexOf("Last update");
+      const how = out.indexOf("How we measure this");
+      expect(lead).toBeGreaterThanOrEqual(0);
+      expect(source).toBeGreaterThan(lead);
+      expect(out.indexOf("Period")).toBeGreaterThan(-1);
+      expect(how).toBeGreaterThan(source);
+      const open = out.lastIndexOf("<details", how);
+      expect(out.slice(open, out.indexOf(">", open))).not.toMatch(/\sopen(=|\s|$)/);
+    });
+
+    it(`${name}: keeps every definition and limitation inside the disclosure, not before it`, () => {
+      const how = out.indexOf("How we measure this");
+      expect(out.indexOf("Metric definitions")).toBeGreaterThan(how);
+      expect(out.indexOf("Limitations")).toBeGreaterThan(how);
+      expect(out.slice(0, how)).not.toContain("Metric definitions");
+      expect(out.slice(0, how)).not.toContain("Limitations");
+    });
+  }
+
+  it("keeps the source, last update and period outside the collapsed part", () => {
+    const g = html(<GoogleReportView state={loadGoogleAi({})} />);
+    const before = g.slice(0, g.indexOf("How we measure this"));
+    expect(before).toContain("Google Search Console, Generative AI performance report");
+    expect(before).toContain("Never imported");
   });
 });

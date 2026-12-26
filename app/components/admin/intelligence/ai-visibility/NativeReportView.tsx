@@ -1,7 +1,7 @@
 import { BarList, ComparisonBar, DayBars, Panel, ReportTable } from "@/app/components/admin/intelligence/parts";
 import type { BingAiData, GoogleAiData, SectionState } from "@/app/lib/intelligence/ai-visibility";
 import { formatPercent, type Coverage } from "@/app/lib/intelligence/native-reports-model";
-import { IllustrativeNote, Metric, SourceStrip, UnavailableState } from "./parts";
+import { HowWeMeasure, IllustrativeNote, Metric, SourceFacts, UnavailableState } from "./parts";
 
 const PERIOD_NOTE = "The date range selector above applies to AI referrals only. This period is fixed by the export.";
 const num = (n: number) => n.toLocaleString("en-CA");
@@ -82,7 +82,6 @@ export function BingFigures({ data }: { data: BingAiData }) {
 export function GoogleReportView({ state }: { state: SectionState<GoogleAiData> }) {
   return (
     <>
-      <SourceStrip meta={state.meta} periodNote={PERIOD_NOTE} />
       {state.status === "unavailable" ? (
         <UnavailableState reason={state.reason} toConnect={state.to_connect} metrics={["AI impressions", "AI clicks", "CTR", "Days reported"]} />
       ) : (
@@ -91,6 +90,8 @@ export function GoogleReportView({ state }: { state: SectionState<GoogleAiData> 
           <GoogleFigures data={state.data} />
         </>
       )}
+      <SourceFacts meta={state.meta} periodNote={PERIOD_NOTE} />
+      <HowWeMeasure meta={state.meta} />
     </>
   );
 }
@@ -98,7 +99,6 @@ export function GoogleReportView({ state }: { state: SectionState<GoogleAiData> 
 export function BingReportView({ state }: { state: SectionState<BingAiData> }) {
   return (
     <>
-      <SourceStrip meta={state.meta} periodNote={PERIOD_NOTE} />
       {state.status === "unavailable" ? (
         <UnavailableState reason={state.reason} toConnect={state.to_connect} metrics={["AI citations", "Average cited pages per day", "Days reported"]} />
       ) : (
@@ -107,6 +107,8 @@ export function BingReportView({ state }: { state: SectionState<BingAiData> }) {
           <BingFigures data={state.data} />
         </>
       )}
+      <SourceFacts meta={state.meta} periodNote={PERIOD_NOTE} />
+      <HowWeMeasure meta={state.meta} />
     </>
   );
 }

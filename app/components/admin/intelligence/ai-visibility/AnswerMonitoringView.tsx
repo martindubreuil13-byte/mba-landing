@@ -1,7 +1,7 @@
 import { Panel, ReportTable } from "@/app/components/admin/intelligence/parts";
 import type { MonitoringHistory, MonitoringState } from "@/app/lib/intelligence/ai-visibility";
 import { cell, rateText, weeklyPlanSize, type KindSummary, type MonitoringQuestion, type Observation, type QuestionKind } from "@/app/lib/intelligence/answer-monitoring-model";
-import { IllustrativeNote, SourceStrip, UnavailableState, weekLabel } from "./parts";
+import { HowWeMeasure, IllustrativeNote, SourceFacts, UnavailableState, weekLabel } from "./parts";
 
 const KIND_COPY: Record<QuestionKind, { title: string; note: string }> = {
   unbranded: {
@@ -124,18 +124,22 @@ export function AnswerMonitoringView({ state }: { state: MonitoringState }) {
   const h = state.history;
   return (
     <>
-      <SourceStrip meta={state.meta} periodNote="The date range selector above applies to AI referrals only. Weeks start on Monday." />
-      <QuestionSet state={state} />
       {!h ? (
-        <UnavailableState reason={state.reason ?? "No weekly history exists."} toConnect={state.to_connect} metrics={["Mentioned", "Cited", "Recommended", "Competitors named"]} />
+        <>
+          <UnavailableState reason={state.reason ?? "No weekly history exists."} toConnect={state.to_connect} metrics={["Mentioned", "Cited", "Recommended", "Competitors named"]} />
+          <QuestionSet state={state} />
+        </>
       ) : (
         <>
           {h.illustrative ? <IllustrativeNote>Synthetic weekly answers with fictional competitor names. Nothing was asked of any assistant.</IllustrativeNote> : null}
           <WeeklyTable summary={h.data.summary.unbranded} />
           <WeeklyTable summary={h.data.summary.branded} />
           <LatestRun plan={state.plan} questions={state.plan.questions} history={h.data} />
+          <QuestionSet state={state} />
         </>
       )}
+      <SourceFacts meta={state.meta} periodNote="The date range selector above applies to AI referrals only. Weeks start on Monday." />
+      <HowWeMeasure meta={state.meta} />
     </>
   );
 }
