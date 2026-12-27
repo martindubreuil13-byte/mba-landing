@@ -19,6 +19,10 @@ export default async function AiVisibilityImportPreviewPage() {
         </p>
       </header>
       <Link href="/admin/intelligence/ai-visibility#google-ai" className="mb-6 inline-block text-xs uppercase tracking-widest text-[#6b1f1f]">← Back to AI Visibility</Link>
+      <p className="mb-6 max-w-3xl text-sm text-[#5a5049]">
+        This page never saves anything. To keep a Google &ldquo;Generative AI features&rdquo; export as the dashboard snapshot, use{" "}
+        <Link href="/admin/intelligence/ai-visibility/google-snapshot" className="font-semibold text-[#6b1f1f] underline underline-offset-4">Save a Google snapshot</Link>.
+      </p>
       <ImportPreview />
     </AdminShell>
   );

@@ -59,3 +59,7 @@ APP_ENV=development WI_ILLUSTRATIVE_PREVIEW=1 npx next dev --webpack -p 3128
 ## Where things stand (summary strip)
 
 A strip above the four sections shows, per source: status, one headline fact, its period, and the next step. The progress line counts connected sources ("1 of 4"); it is a count, not a score, and the four sources are never combined. An unconnected source reads "Unavailable", never zero. One complete weekly assessment is computed from the question set: 9 questions x 3 platforms = 27 responses (18 unbranded, 9 branded). Nothing has been run.
+
+## Google snapshot (Phase 03B, first release)
+
+The Google AI card can show a saved Search Console "Generative AI features" export (admin-only page `/admin/intelligence/ai-visibility/google-snapshot`, one additive table, nothing read from Google). The export checker on this page is still browser-only and never saves. Design, verified Google facts, rules, rollback, the next phases and what is unverified: [google-native-intelligence.md](google-native-intelligence.md).

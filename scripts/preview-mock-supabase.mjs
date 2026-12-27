@@ -5,7 +5,8 @@
  *
  *   - binds to 127.0.0.1 only; never imported by the app or the build
  *   - accepts ONE synthetic admin login (ADMIN_EMAIL + the fixed password below), nothing else
- *   - answers only the handful of endpoints the AI Visibility page reads, with SYNTHETIC numbers
+ *   - answers only the handful of endpoints the AI Visibility page reads, with SYNTHETIC numbers (and an in-memory
+ *     stand-in for the saved Google snapshot table)
  *   - everything is invented; none of it describes this site's real traffic
  *
  * Run:   node scripts/preview-mock-supabase.mjs
@@ -57,6 +58,32 @@ const send = (res, status, body, extra = {}) => {
   res.end(body === undefined ? undefined : JSON.stringify(body));
 };
 
+// wi_google_ai_snapshots: an in-memory stand-in for the new table, SYNTHETIC rows only. Modes let the preview show the honest
+// states: "present" (default), "missing" (the migration is not applied: PostgREST says the table is not in its schema cache)
+// and "error" (the database fails). Switch with POST /__mock/snapshot-mode?mode=..., clear with POST /__mock/snapshot-reset.
+const snapshots = new Map();
+let snapshotMode = process.env.MOCK_SNAPSHOT_MODE ?? "present";
+const eqFilters = (url) => [...url.searchParams].filter(([, v]) => v.startsWith("eq.")).map(([k, v]) => [k, v.slice(3)]);
+const matches = (row, filters) => filters.every(([k, v]) => String(row[k]) === v);
+function snapshotsEndpoint(req, url, body, res) {
+  if (snapshotMode === "missing") return send(res, 404, { code: "PGRST205", message: "Could not find the table 'public.wi_google_ai_snapshots' in the schema cache" });
+  if (snapshotMode === "error") return send(res, 500, { code: "XX000", message: "mock database failure" });
+  const filters = eqFilters(url);
+  if (req.method === "GET") return send(res, 200, [...snapshots.values()].filter((r) => matches(r, filters)));
+  if (req.method === "POST") {
+    const key = `${body.property}|${body.series}`;
+    if (snapshots.has(key)) return send(res, 409, { code: "23505", message: "duplicate key value violates unique constraint" });
+    snapshots.set(key, body);
+    return send(res, 201);
+  }
+  if (req.method === "PATCH") {
+    const hit = [...snapshots.entries()].filter(([, r]) => matches(r, filters));
+    for (const [k, r] of hit) snapshots.set(k, { ...r, ...body });
+    return send(res, 200, hit.map(([, r]) => ({ revision: body.revision ?? r.revision })));
+  }
+  return send(res, 405, { message: "not supported by the mock" });
+}
+
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url ?? "/", `http://127.0.0.1:${PORT}`);
   console.log(`${new Date().toISOString()} ${req.method} ${url.pathname}`);
@@ -80,6 +107,9 @@ const server = http.createServer(async (req, res) => {
     const isPrevious = Date.parse(body.p_to) <= Date.now() - span;
     return send(res, 200, referrals(body.p_from, body.p_to, isPrevious ? 0.7 : 1));
   }
+  if (url.pathname === "/__mock/snapshot-mode" && req.method === "POST") { snapshotMode = url.searchParams.get("mode") ?? "present"; return send(res, 200, { mode: snapshotMode }); }
+  if (url.pathname === "/__mock/snapshot-reset" && req.method === "POST") { snapshots.clear(); return send(res, 200, { cleared: true }); }
+  if (url.pathname === "/rest/v1/wi_google_ai_snapshots") return snapshotsEndpoint(req, url, body, res);
   if (url.pathname === "/rest/v1/wi_sessions") return send(res, 200, [{ started_at: "2026-11-02T08:00:00Z" }]);
   if (url.pathname === "/rest/v1/wi_ai_referral_domains") return send(res, 200, DOMAINS);
   if (url.pathname === "/rest/v1/wi_benchmark_results" || url.pathname === "/rest/v1/wi_benchmark_questions") return send(res, 200, []);

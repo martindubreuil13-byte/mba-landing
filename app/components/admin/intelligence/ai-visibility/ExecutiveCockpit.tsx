@@ -12,6 +12,9 @@ import { Badge, type Tone } from "./parts";
 const CARD_TONE: Record<ExecutiveCard["state"], { chip: Tone; frame: string }> = {
   measured: { chip: "live", frame: "border-[#1a1816]/12 border-t-2 border-t-[#6b1f1f] bg-[#fffdf8]" },
   illustrative: { chip: "illustrative", frame: "border-dashed border-[#8a5a00]/60 bg-[#fffdf8]" },
+  snapshot: { chip: "manual", frame: "border-[#1a1816]/12 border-t-2 border-t-[#6b1f1f] bg-[#fffdf8]" },
+  stale: { chip: "stale", frame: "border-[#8a5a00]/50 border-t-2 border-t-[#8a5a00] bg-[#fffdf8]" },
+  error: { chip: "unavailable", frame: "border-dashed border-[#1a1816]/25 bg-white/50" },
   not_connected: { chip: "unavailable", frame: "border-dashed border-[#1a1816]/25 bg-white/50" },
   no_history: { chip: "unavailable", frame: "border-dashed border-[#1a1816]/25 bg-white/50" },
 };
@@ -33,7 +36,7 @@ export function Sparkline({ points, label, caption }: { points: number[]; label:
 
 function SourceCard({ card }: { card: ExecutiveCard }) {
   const tone = CARD_TONE[card.state];
-  const muted = card.state === "not_connected" || card.state === "no_history";
+  const muted = card.state === "not_connected" || card.state === "no_history" || card.state === "error";
   return (
     <article aria-labelledby={`card-${card.id}`} className={`flex h-full flex-col border p-5 sm:p-7 ${tone.frame}`}>
       <header className="flex items-start justify-between gap-3">

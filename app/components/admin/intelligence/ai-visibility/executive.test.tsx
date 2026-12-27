@@ -63,8 +63,10 @@ describe("executive model: the honest current state", () => {
   });
 
   it("recommends the next steps from state, without inventing any", () => {
-    expect(m.nextSteps.map((s) => s.href)).toEqual(["/admin/intelligence/ai-visibility/import-preview", "#answer-monitoring"]);
-    expect(m.nextSteps[1].text).toContain("Approve the 9 proposed questions");
+    expect(m.nextSteps.map((s) => s.href)).toEqual(["/admin/intelligence/ai-visibility/google-snapshot", "/admin/intelligence/ai-visibility/import-preview", "#answer-monitoring"]);
+    expect(m.nextSteps[0].text).toContain("Save a Google AI features export");
+    expect(m.nextSteps[1].text).toContain("Connect Bing data in Phase 03B");
+    expect(m.nextSteps[2].text).toContain("Approve the 9 proposed questions");
   });
 });
 
