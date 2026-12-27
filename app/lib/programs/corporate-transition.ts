@@ -63,6 +63,31 @@ export function validateApplication(value: unknown): { data?: TransitionAnswers;
   return Object.keys(errors).length ? { errors } : { data };
 }
 
+/** The three questionnaire screens, each listing its fields in the order they appear. Every field of TransitionAnswers is on exactly one. */
+export const APPLICATION_STEPS = [
+  ["employment", "employmentOther", "experience", "stage", "timing"],
+  ["motivation", "help"],
+  ["country", "firstName", "lastName", "email", "linkedin"],
+] as const satisfies readonly (readonly (keyof TransitionAnswers)[])[];
+
+/**
+ * Tidies what a visitor typed, without loosening any rule: surrounding spaces go, and a LinkedIn address typed without its
+ * scheme ("www.linkedin.com/in/name") gets https://. Anything else is left alone so validateApplication can reject it.
+ */
+export function normalizeAnswers(a: TransitionAnswers): TransitionAnswers {
+  const linkedin = (a.linkedin || "").trim();
+  return { ...a, email: a.email.trim(), linkedin: /^(?:[a-z]{2,3}\.)?linkedin\.com\//i.test(linkedin) ? `https://${linkedin}` : linkedin };
+}
+
+/** The first screen holding any of these errors, and the first such field on it. */
+export function firstError(errors: Record<string, string>): { step: number; field: string } | null {
+  for (const [step, fields] of APPLICATION_STEPS.entries()) {
+    const field = fields.find((f) => errors[f]);
+    if (field) return { step, field };
+  }
+  return null;
+}
+
 /**
  * There is no screening: every valid application is saved and offered the booking link immediately. The three-way
  * INVITE / REVIEW / NOT_FIT decision, the AI assessment and the TRANSITION_AUTO_QUALIFICATION switch no longer exist for

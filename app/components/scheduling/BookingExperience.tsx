@@ -5,7 +5,7 @@ import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import SlotPicker, { type PickerSlot } from "./SlotPicker";
 import TimeZoneSelect from "./TimeZoneSelect";
-import { btnPrimary, eyebrow, field, focusRing, label } from "./ui";
+import { btnPrimary, eyebrow, field, focusRing, label, textLink } from "./ui";
 import type { PublicMeetingType } from "@/app/lib/scheduling/service";
 import { formatDateLong, formatTime, isValidTimeZone, zoneOffsetLabel } from "@/app/lib/scheduling/timezone";
 
@@ -139,6 +139,9 @@ export default function BookingExperience({ type, invite, source, preview = fals
               {step === "pick" ? (
                 <motion.div key="pick" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.25, ease: "easeOut" }}>
                   <SlotPicker key={`${pickerKey}-${tz}`} load={load} timeZone={tz} value={selected} onChange={setSelected} hour12={hour12} />
+                  {type.slug === "complementary-session" && !invite && (
+                    <p className="mt-8 text-sm leading-relaxed text-[#1a1816]/65">No time that works for you? <a href="/lets-talk#write" className={textLink}>Send a message instead</a>.</p>
+                  )}
                   <div className="mt-12 flex flex-wrap items-end justify-between gap-x-8 gap-y-6 border-t border-[#1a1816]/[.12] pt-6">
                     <div className="flex flex-wrap items-baseline gap-x-8 gap-y-2">
                       <TimeZoneSelect value={tz} onChange={(z) => { setTz(z); setSelected(null); }} />

@@ -964,3 +964,7 @@ Local preview only; not pushed, not released. Preserves URLs, the minimalist des
 - Link map, inside the article: viability (Answer 003), target audience (Answer 008), delivery of value (Answer 001), economics (the Napkin Principle tool), go-to-market (Answer 019) and Architected Intelligence (Answer 011). Two reciprocal links, one sentence each: Answer 009 ("an intermediary") and Answer 011 ("understand what the business itself should do").
 - Registration: Answers catalogue (020, featured; 019 no longer featured), publications related-reading index, sitemap, Pick My Brain, `llms.txt`. `robots.txt` and every crawler policy are unchanged.
 - The publication date is set to 2026-12-25 for the planned release; update it if the release date changes.
+
+## Independent improvement: conversation entry points (`/lets-talk`, `/transition`)
+
+Approved by Martin and built 2026-12-27 on `feat/customer-journey-design` (from `main` `27de116`). **Local only: not pushed, merged or deployed; release needs separate approval.** Outside the numbered phases; it authorizes none of them. Details: [implemented handover](design/customer-journey/IMPLEMENTED-HANDOVER.md).
