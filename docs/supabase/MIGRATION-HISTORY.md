@@ -40,6 +40,10 @@ Production recorded 37 applied migrations; `main` tracked 35 files. The differen
    - The Vault entry `mba_scheduling_recovery`. It holds a secret, so it is intentionally not in git; it is provisioned and rotated per `docs/mba-scheduling/STAGE-G-CREDENTIALS-RUNBOOK.md`. The recovered migration above only created the one-off function that stored it, so replaying the files into an empty database produces neither the secret nor the two jobs.
    - The cron job commands were read from production, not compared with the SQL in those docs.
 
+## Later additions
+
+- **2026-12-27: `20261227101641_wi_google_ai_snapshots` and `20261227101705_wi_google_ai_snapshots_minimal_grants`** (the saved Google AI snapshot table, applied with Martin's approval through the Supabase MCP, then a grants trim). Files and records are in git; byte-identical SQL, hashes and the checks made are in [GOOGLE-AI-SNAPSHOTS-MIGRATION.md](GOOGLE-AI-SNAPSHOTS-MIGRATION.md). Lesson for new tables: hosted default privileges grant `service_role` more than a migration's own `grant`, so check the table's grants after applying and revoke the extras in a recorded follow-up.
+
 ## Limits of what has been verified
 
 - The comparison checks **recorded SQL text** against the files (layout and semicolons ignored; whitespace inside string literals is also ignored). It does not read the live schema.

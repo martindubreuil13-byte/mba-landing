@@ -1,5 +1,6 @@
 {
-  "capturedAt": "2026-11-24T07:43:28.375915+00:00",
+  "capturedAt": "2026-12-27T10:17:05+00:00",
+  "lastAppended": "2026-12-27: the two wi_google_ai_snapshots records (20261227101641, 20261227101705), from the applying session's report of the hosted rows; version numbers and names re-read with a read-only list of the hosted migrations. The 39 earlier records are unchanged from the 2026-11-24 read.",
   "source": "supabase_migrations.schema_migrations of the production Supabase project, read with a SELECT (see docs/supabase/MIGRATION-HISTORY.md for the exact query). Names, counts and hashes only: no SQL text and no data are stored here.",
   "normalization": "md5 of the recorded statements concatenated, with every ';' and every whitespace character removed. Case, quoting and all other characters are compared exactly. Layout is ignored, which includes whitespace inside string literals.",
   "acknowledged": {
@@ -248,6 +249,18 @@
       "name": "individual_outreach",
       "statementCount": 1,
       "normalizedMd5": "1d78c9c4015f1a55b0490e7e824ebe78"
+    },
+    {
+      "version": "20261227101641",
+      "name": "wi_google_ai_snapshots",
+      "statementCount": 1,
+      "normalizedMd5": "1a6316337db790b297b7d604721ce031"
+    },
+    {
+      "version": "20261227101705",
+      "name": "wi_google_ai_snapshots_minimal_grants",
+      "statementCount": 1,
+      "normalizedMd5": "dc11fd2a777ce8cf5f42ed6c0d024087"
     }
   ]
 }
