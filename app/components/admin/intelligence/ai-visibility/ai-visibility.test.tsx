@@ -69,7 +69,7 @@ describe("unavailable is never rendered as zero", () => {
       expect(out, name).not.toMatch(/>\s*0\s*</);
       expect(out, name).not.toMatch(/Illustrative data/);
     }
-    expect(sections.google).toContain("No Search Console data is connected");
+    expect(sections.google).toContain("No Google snapshot has been saved");
     expect(sections.bing).toContain("No Bing Webmaster data is connected");
     expect(sections.monitoring).toContain("No weekly history exists");
   });

@@ -1,6 +1,9 @@
 import { BarList, ComparisonBar, DayBars, Panel, ReportTable } from "@/app/components/admin/intelligence/parts";
 import type { BingAiData, GoogleAiData, SectionState } from "@/app/lib/intelligence/ai-visibility";
 import { formatPercent, type Coverage } from "@/app/lib/intelligence/native-reports-model";
+import { GOOGLE_SNAPSHOT_PAGE } from "@/app/lib/intelligence/google-ai-section";
+import Link from "next/link";
+import { SnapshotBreakdowns, SnapshotProvenance, SnapshotStale, ZeroAsExported } from "./GoogleSnapshotView";
 import { HowWeMeasure, IllustrativeNote, Metric, SourceFacts, UnavailableState } from "./parts";
 
 const PERIOD_NOTE = "The date range selector above applies to AI referrals only. This period is fixed by the export.";
@@ -80,17 +83,27 @@ export function BingFigures({ data }: { data: BingAiData }) {
 }
 
 export function GoogleReportView({ state }: { state: SectionState<GoogleAiData> }) {
+  if (state.status === "unavailable") {
+    const failed = state.kind === "read_failed";
+    return (
+      <>
+        <UnavailableState reason={state.reason} toConnect={state.to_connect} metrics={["AI impressions", "AI clicks", "CTR", "Days reported"]} connectLabel={failed ? "What to try" : "What would connect it"} />
+        {failed ? null : <p className="text-sm"><Link href={GOOGLE_SNAPSHOT_PAGE} className="font-semibold uppercase tracking-widest text-[#6b1f1f] underline underline-offset-4">Save a Google export →</Link></p>}
+        <SourceFacts meta={state.meta} periodNote={PERIOD_NOTE} />
+        <HowWeMeasure meta={state.meta} />
+      </>
+    );
+  }
+  const info = state.snapshot;
   return (
     <>
-      {state.status === "unavailable" ? (
-        <UnavailableState reason={state.reason} toConnect={state.to_connect} metrics={["AI impressions", "AI clicks", "CTR", "Days reported"]} />
-      ) : (
-        <>
-          {state.illustrative ? <IllustrativeNote /> : null}
-          <GoogleFigures data={state.data} />
-        </>
-      )}
-      <SourceFacts meta={state.meta} periodNote={PERIOD_NOTE} />
+      {state.illustrative ? <IllustrativeNote /> : null}
+      {info?.freshness.stale ? <SnapshotStale info={info} /> : null}
+      <GoogleFigures data={state.data} />
+      {info ? <ZeroAsExported missingDays={state.data.summary.coverage?.missing_days.length ?? 0} /> : null}
+      {info ? <SnapshotBreakdowns info={info} /> : null}
+      <SourceFacts meta={state.meta} periodNote={info ? "Fixed by the saved export. The date range selector above applies to AI referrals only." : PERIOD_NOTE} />
+      {info ? <SnapshotProvenance info={info} /> : null}
       <HowWeMeasure meta={state.meta} />
     </>
   );

@@ -31,19 +31,38 @@ export type SourceMeta = {
   limitations: string[];
 };
 
+/** Provenance of a saved (imported) snapshot. Present only when the figures come from a saved export, never for fixtures. */
+export type SnapshotInfo = {
+  property: string;
+  revision: number;
+  imported_at: string;
+  exported_on: string | null;
+  period_from: string;
+  period_to: string;
+  search_type: string;
+  filters: { filter: string; value: string }[];
+  countries: { name: string; clicks: number; impressions: number }[];
+  devices: { name: string; clicks: number; impressions: number }[];
+  freshness: { stale: boolean; days_old: number };
+  ref: string; // first 8 characters of the content hash
+  zero_impression_days: number;
+  notes: string[];
+};
+
 export type SectionState<T> =
-  | { status: "available"; illustrative: boolean; meta: SourceMeta; data: T }
-  | { status: "unavailable"; meta: SourceMeta; reason: string; to_connect: string[] };
+  | { status: "available"; illustrative: boolean; meta: SourceMeta; data: T; snapshot?: SnapshotInfo }
+  /** kind: nothing was imported ("not_imported", the default), or the saved data could not be read ("read_failed"): never a zero. */
+  | { status: "unavailable"; meta: SourceMeta; reason: string; to_connect: string[]; kind?: "not_imported" | "read_failed" };
 
 export type GoogleAiData = { summary: GoogleSummary; days: GoogleDay[]; pages: GooglePage[]; warnings: string[] };
 export type BingAiData = { summary: BingSummary; days: BingDay[]; pages: BingPage[]; warnings: string[] };
 
-const GOOGLE_DEFINITIONS = [
+export const GOOGLE_DEFINITIONS = [
   { term: "Clicks", text: "Clicks on a result shown inside Google's generative AI features (AI Overviews and AI Mode, combined)." },
   { term: "Impressions", text: "Times such a result was shown to a searcher." },
   { term: "CTR", text: "Clicks ÷ impressions over the period, calculated here. Unavailable when there are no impressions." },
 ];
-const GOOGLE_LIMITS = [
+export const GOOGLE_LIMITS = [
   "A subset of Web search results, so it is never added to Web search totals and never presented as extra traffic.",
   "AI Overviews and AI Mode cannot be separated. The Gemini app and Search Labs are excluded. No position is reported.",
   "Clicks and impressions only: not citations, not recommendations, and not what the answer said.",
@@ -76,11 +95,12 @@ const MONITORING_LIMITS = [
   "Results vary with location, account and time, and cannot show how many people saw an answer.",
 ];
 
-const UNAVAILABLE_GOOGLE: SectionState<GoogleAiData> = {
+export const UNAVAILABLE_GOOGLE: Extract<SectionState<GoogleAiData>, { status: "unavailable" }> = {
   status: "unavailable",
-  reason: "No Search Console data is connected. Nothing has been imported and no credential exists, so no figure is shown.",
+  kind: "not_imported",
+  reason: "No Google snapshot has been saved. Nothing has been imported and no credential exists, so no figure is shown.",
   to_connect: [
-    "A manual export of the Generative AI performance report (Dates and Pages tabs), checked with the import preview. Needs an owner of the Search Console property to run it.",
+    "Export the Generative AI features report from Search Console (Performance, Generative AI features, Export), check it with the export checker, then save it on the Google snapshot page. Needs a user of the Search Console property to run the export.",
     "Later, with a separate approval: a read-only Search Console API pull (scope generativeAi) run on a schedule.",
   ],
   meta: { source: "Google Search Console, Generative AI performance report", last_update: "Never imported", period: "None", definitions: GOOGLE_DEFINITIONS, limitations: GOOGLE_LIMITS },

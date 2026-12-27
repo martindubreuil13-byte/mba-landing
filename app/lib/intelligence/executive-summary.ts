@@ -11,7 +11,7 @@ import type { AiReferrals } from "./reports";
  */
 
 export type SourceId = "ai-referrals" | "google-ai" | "bing-ai" | "answer-monitoring";
-export type CardState = "measured" | "illustrative" | "not_connected" | "no_history";
+export type CardState = "measured" | "illustrative" | "snapshot" | "stale" | "not_connected" | "no_history" | "error";
 
 export type ExecutiveCard = {
   id: SourceId;
@@ -53,6 +53,7 @@ export type ExecutiveInput = {
 };
 
 export const IMPORT_PREVIEW_HREF = "/admin/intelligence/ai-visibility/import-preview";
+export const GOOGLE_SNAPSHOT_HREF = "/admin/intelligence/ai-visibility/google-snapshot";
 const num = (n: number) => n.toLocaleString("en-CA");
 const plural = (n: number, one: string, many: string) => (n === 1 ? one : many);
 const pct = (n: number) => `${Math.round(Math.abs(n))}%`;
@@ -83,17 +84,31 @@ export function buildExecutiveModel(i: ExecutiveInput): ExecutiveModel {
     period: `${i.rangeLabel}, UTC`,
   };
 
+  const zeroNote = (clicks: number, impressions: number) => (clicks === 0 || impressions === 0 ? " A zero is as exported: Google writes values it cannot show as zero." : "");
   const googleCard: ExecutiveCard =
     google.status === "unavailable"
-      ? { id: "google-ai", title: "Google AI", state: "not_connected", statusLabel: "Not connected", metric: null, note: "Impressions and clicks from Google's AI features will appear here once Google data is imported.", secondary: null, change: null, spark: null, period: "No data imported" }
-      : {
-          id: "google-ai", title: "Google AI", state: "illustrative", statusLabel: "Illustrative",
-          metric: { value: num(google.data.summary.impressions), unit: "impressions in Google's AI features" },
-          note: `${num(google.data.summary.clicks)} ${plural(google.data.summary.clicks, "click", "clicks")} on those results.`,
-          secondary: null, change: null,
-          spark: spark(google.data.days.map((d) => d.impressions), "Google AI impressions per day", "Daily impressions, days reported only"),
-          period: google.meta.period,
-        };
+      ? google.kind === "read_failed"
+        ? { id: "google-ai", title: "Google AI", state: "error", statusLabel: "Couldn't read", metric: null, note: "The saved Google snapshot could not be read just now. No figure is shown; this is not a zero.", secondary: null, change: null, spark: null, period: "Read failed" }
+        : { id: "google-ai", title: "Google AI", state: "not_connected", statusLabel: "Not connected", metric: null, note: "Impressions and clicks from Google's AI features will appear here once a Google export is saved.", secondary: null, change: null, spark: null, period: "No data imported" }
+      : google.snapshot
+        ? {
+            id: "google-ai", title: "Google AI", state: google.snapshot.freshness.stale ? "stale" : "snapshot",
+            statusLabel: google.snapshot.freshness.stale ? "Stale snapshot" : "Imported snapshot",
+            metric: { value: num(google.data.summary.impressions), unit: plural(google.data.summary.impressions, "impression in Google's AI features, as exported", "impressions in Google's AI features, as exported") },
+            note: `${num(google.data.summary.clicks)} ${plural(google.data.summary.clicks, "click", "clicks")} on those results.${zeroNote(google.data.summary.clicks, google.data.summary.impressions)}`,
+            secondary: google.snapshot.freshness.stale ? `The last reported day is ${google.snapshot.freshness.days_old} days old.` : `Saved export, imported ${google.snapshot.imported_at.slice(0, 10)}.`,
+            change: null,
+            spark: spark(google.data.days.map((d) => d.impressions), "Google AI impressions per day", "Daily impressions, as exported"),
+            period: `${google.snapshot.period_from} to ${google.snapshot.period_to}`,
+          }
+        : {
+            id: "google-ai", title: "Google AI", state: "illustrative", statusLabel: "Illustrative",
+            metric: { value: num(google.data.summary.impressions), unit: "impressions in Google's AI features" },
+            note: `${num(google.data.summary.clicks)} ${plural(google.data.summary.clicks, "click", "clicks")} on those results.`,
+            secondary: null, change: null,
+            spark: spark(google.data.days.map((d) => d.impressions), "Google AI impressions per day", "Daily impressions, days reported only"),
+            period: google.meta.period,
+          };
 
   const bingCard: ExecutiveCard =
     bing.status === "unavailable"
@@ -134,6 +149,9 @@ export function buildExecutiveModel(i: ExecutiveInput): ExecutiveModel {
   const cards = [referrals, googleCard, bingCard, monitoringCard];
   const connected = i.illustrative ? 0 : 1 + (google.status === "available" ? 1 : 0) + (bing.status === "available" ? 1 : 0) + (monitoring.history ? 1 : 0);
   const waiting = cards.filter((x) => x.state === "not_connected" || x.state === "no_history").map((x) => x.title);
+  const unreadable = cards.filter((x) => x.state === "error").map((x) => x.title);
+  const withData = cards.filter((x) => x.state === "measured" || x.state === "snapshot" || x.state === "stale").map((x) => x.title);
+  const dataOnlyVisits = withData.length === 1 && withData[0] === "AI visitors";
 
   const headline = i.illustrative
     ? "A preview of the finished dashboard."
@@ -142,9 +160,13 @@ export function buildExecutiveModel(i: ExecutiveInput): ExecutiveModel {
       : "No visits from AI assistants were recorded in this period.";
   const subline = i.illustrative
     ? "Every figure is synthetic and describes nothing real. It shows how each source will look once connected."
-    : waiting.length === 0
-      ? "All four sources are connected."
-      : `Only AI visits are measured so far. ${listNames(waiting)} ${waiting.length === 1 ? "is" : "are"} not connected yet.`;
+    : waiting.length === 0 && unreadable.length === 0
+      ? "All four sources have data."
+      : [
+          dataOnlyVisits ? "Only AI visits are measured so far." : `${listNames(withData)} ${withData.length === 1 ? "has" : "have"} data.`,
+          waiting.length ? `${listNames(waiting)} ${waiting.length === 1 ? "is" : "are"} not connected yet.` : "",
+          unreadable.length ? `${listNames(unreadable)} could not be read just now.` : "",
+        ].filter(Boolean).join(" ");
   const progress = i.illustrative ? "Illustrative preview" : `${connected} of 4 sources connected`;
 
   const insights: string[] = [];
@@ -161,7 +183,13 @@ export function buildExecutiveModel(i: ExecutiveInput): ExecutiveModel {
     } else {
       insights.push("No visits from AI assistants were recorded in this period.");
     }
-    const gone = [google.status === "unavailable" ? "Google" : "", bing.status === "unavailable" ? "Bing" : ""].filter(Boolean);
+    if (google.status === "available" && google.snapshot) {
+      const g = google.data.summary;
+      insights.push(`Google's AI features showed the site in ${num(g.impressions)} ${plural(g.impressions, "impression", "impressions")} and ${num(g.clicks)} ${plural(g.clicks, "click", "clicks")} from ${google.snapshot.period_from} to ${google.snapshot.period_to} (saved export, imported ${google.snapshot.imported_at.slice(0, 10)}).${google.snapshot.freshness.stale ? ` That snapshot is ${google.snapshot.freshness.days_old} days old.` : ""} This is a subset of Google Web search and a separate series from AI visits: the two are never added together.`);
+    } else if (google.status === "unavailable" && google.kind === "read_failed") {
+      insights.push("The saved Google snapshot could not be read, so no Google figure is shown.");
+    }
+    const gone = [google.status === "unavailable" && google.kind !== "read_failed" ? "Google" : "", bing.status === "unavailable" ? "Bing" : ""].filter(Boolean);
     if (gone.length) {
       const about = gone.length === 2 ? "impressions, clicks or citations" : gone[0] === "Google" ? "impressions or clicks" : "citations";
       insights.push(`${listNames(gone)} figures are not connected, so nothing can be said yet about ${about}.`);
@@ -170,8 +198,10 @@ export function buildExecutiveModel(i: ExecutiveInput): ExecutiveModel {
   }
 
   const nextSteps: NextStep[] = [];
-  const missing = [google.status === "unavailable" ? "Google" : "", bing.status === "unavailable" ? "Bing" : ""].filter(Boolean);
-  if (missing.length) nextSteps.push({ text: `Connect ${listNames(missing)} data in Phase 03B. Check an export first, before anything is imported.`, href: IMPORT_PREVIEW_HREF, action: "Check an export" });
+  if (google.status === "unavailable" && google.kind === "read_failed") nextSteps.push({ text: "Reload the page. If the Google snapshot still cannot be read, the database connection needs checking.", href: "#google-ai", action: "See details" });
+  else if (google.status === "unavailable") nextSteps.push({ text: "Save a Google AI features export (Search Console, Performance, Generative AI features, Export). Check it first; nothing is saved until you confirm.", href: GOOGLE_SNAPSHOT_HREF, action: "Save an export" });
+  else if (google.snapshot?.freshness.stale) nextSteps.push({ text: `Save a fresher Google export: the saved snapshot's last day is ${google.snapshot.freshness.days_old} days old.`, href: GOOGLE_SNAPSHOT_HREF, action: "Save an export" });
+  if (bing.status === "unavailable") nextSteps.push({ text: "Connect Bing data in Phase 03B. Check an export first, before anything is imported.", href: IMPORT_PREVIEW_HREF, action: "Check an export" });
   if (!monitoring.history) nextSteps.push({ text: `Approve the ${monitoring.plan.questions.length} proposed questions, then start the weekly manual check.`, href: "#answer-monitoring", action: "See the questions" });
   if (!nextSteps.length) nextSteps.push({ text: "Review the details for each source below.", href: "#ai-referrals", action: "Explore details" });
 

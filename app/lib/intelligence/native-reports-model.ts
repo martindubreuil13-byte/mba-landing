@@ -7,8 +7,8 @@ import { parseCsv } from "./benchmarks-model";
  *   - a missing day is MISSING, never zero; a ratio with no denominator is unavailable (null), never 0
  *   - Google's AI clicks / impressions are a subset of Web search: they are never added to anything
  *   - Bing reports citations only: they are never converted into clicks or sessions
- *   - the column layout of each export is ASSUMED from the Phase 01C research and must be confirmed against a real export
- *     before a connection is built (see EXPORT_FORMAT_NOTE)
+ *   - Google's column layout is CONFIRMED against a real export (2026-12-27); Bing's is still ASSUMED from the Phase 01C
+ *     research and must be confirmed before a Bing connection is built (see EXPORT_FORMAT_NOTE)
  */
 export type NativeSource = "google" | "bing";
 export type NativeTable = "dates" | "pages";
@@ -17,7 +17,7 @@ export const MAX_NATIVE_ROWS = 1000; // Search Console's own row limit; also bou
 export const MAX_NATIVE_BYTES = 1_000_000;
 
 export const EXPORT_FORMAT_NOTE =
-  "Column names are matched case-insensitively against the layouts described in the Phase 01C research. No real export has been inspected yet, so confirm the headers on the first genuine export.";
+  "Google's layout was confirmed against a real Generative AI features export on 2026-12-27 (Chart: Date, Clicks, Impressions, CTR, with a blank CTR when there are no impressions; Pages: Top pages, Clicks, Impressions, CTR). Bing's layout is still assumed from the Phase 01C research and must be confirmed against a real export.";
 
 export type GoogleDay = { day: string; clicks: number; impressions: number; ctr_reported: number | null };
 export type GooglePage = { page: string; clicks: number; impressions: number; ctr_reported: number | null };

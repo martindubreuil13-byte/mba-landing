@@ -8,6 +8,8 @@ const TONES = {
   illustrative: "border-dashed border-[#8a5a00] bg-[#fff4d6] text-[#5e3d00]",
   unavailable: "border-dashed border-[#1a1816]/35 bg-white text-[#4a423c]",
   manual: "border-[#1a1816]/25 bg-white text-[#4a423c]",
+  /** A real saved snapshot whose last reported day is old. Solid, never dashed: dashed means synthetic or unavailable. */
+  stale: "border-[#8a5a00]/70 bg-[#fffaf0] text-[#5e3d00]",
 } as const;
 export type Tone = keyof typeof TONES;
 
@@ -117,7 +119,7 @@ export function Metric({ label, value, children }: { label: string; value: strin
   );
 }
 
-export function UnavailableState({ reason, toConnect, metrics }: { reason: string; toConnect: string[]; metrics: string[] }) {
+export function UnavailableState({ reason, toConnect, metrics, connectLabel = "What would connect it" }: { reason: string; toConnect: string[]; metrics: string[]; connectLabel?: string }) {
   return (
     <div className="border border-dashed border-[#1a1816]/25 bg-white/60 p-5">
       <p className="text-sm font-semibold uppercase tracking-widest text-[#1a1816]/70">Unavailable</p>
@@ -127,7 +129,7 @@ export function UnavailableState({ reason, toConnect, metrics }: { reason: strin
       </dl>
       {toConnect.length ? (
         <>
-          <p className="mt-4 text-xs font-semibold uppercase tracking-widest text-[#5a5049]">What would connect it</p>
+          <p className="mt-4 text-xs font-semibold uppercase tracking-widest text-[#5a5049]">{connectLabel}</p>
           <ul className="mt-2 max-w-3xl list-disc space-y-1 pl-5 text-sm text-[#1a1816]/70">{toConnect.map((t) => <li key={t}>{t}</li>)}</ul>
         </>
       ) : null}

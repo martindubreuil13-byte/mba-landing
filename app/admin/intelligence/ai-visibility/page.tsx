@@ -15,6 +15,10 @@ import { AiSection, Badge, IllustrativeNote } from "@/app/components/admin/intel
 import { ExecutiveCockpit } from "@/app/components/admin/intelligence/ai-visibility/ExecutiveCockpit";
 import { ExplorePanel, ExploreLink } from "@/app/components/admin/intelligence/ai-visibility/Explore";
 import { buildExecutiveModel } from "@/app/lib/intelligence/executive-summary";
+import { loadGoogleAiSnapshotSection, propertyCandidates } from "@/app/lib/intelligence/google-ai-section";
+import { propertyHost } from "@/app/lib/intelligence/google-ai-snapshot-model";
+import { supabaseSnapshotStore } from "@/app/lib/intelligence/google-ai-snapshots";
+import { SITE_URL } from "@/app/lib/seo";
 
 export const metadata: Metadata = { robots: { index: false, follow: false }, title: "AI Visibility | Website Intelligence" };
 export const dynamic = "force-dynamic";
@@ -38,11 +42,18 @@ export default async function IntelligenceAiVisibilityPage({ searchParams }: { s
   ]);
   const bench = summarize(results);
   const illustrative = illustrativePreviewEnabled();
-  const google = loadGoogleAi();
+  // Fixtures only behind the server flag; otherwise the saved snapshot (or an honest unavailable state). Never both.
+  const google = illustrative
+    ? loadGoogleAi()
+    : await loadGoogleAiSnapshotSection({ store: supabaseSnapshotStore(), properties: propertyCandidates(propertyHost(SITE_URL) ?? ""), today: new Date().toISOString().slice(0, 10) });
   const bing = loadBingAi();
   const monitoring = loadAnswerMonitoring();
-  const state = (s: { status: "available" | "unavailable"; illustrative?: boolean }) =>
-    s.status === "unavailable" ? <Badge tone="unavailable">Unavailable: not connected</Badge> : s.illustrative ? <Badge tone="illustrative">Illustrative</Badge> : <Badge tone="live">Connected</Badge>;
+  const state = (s: { status: "available" | "unavailable"; illustrative?: boolean; kind?: string; snapshot?: { freshness: { stale: boolean } } }) =>
+    s.status === "unavailable"
+      ? <Badge tone="unavailable">{s.kind === "read_failed" ? "Unavailable: could not be read" : "Unavailable: not connected"}</Badge>
+      : s.illustrative ? <Badge tone="illustrative">Illustrative</Badge>
+      : s.snapshot ? (s.snapshot.freshness.stale ? <Badge tone="stale">Stale snapshot</Badge> : <Badge tone="manual">Imported snapshot</Badge>)
+      : <Badge tone="live">Connected</Badge>;
 
   const model = buildExecutiveModel({ illustrative, rangeLabel: range.label, current: c, previous: p, google, bing, monitoring });
 
