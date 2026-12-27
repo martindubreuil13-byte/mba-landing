@@ -1,0 +1,91 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'">
+<title>MOCK: MBA customer journey (ZOE-MBA-JOURNEY-20261226)</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 -apple-system,Helvetica,sans-serif;color:#1a1816;background:#fff}
+main{max-width:560px;margin:auto;padding:20px}.tag{background:#1a1816;color:#fff;font-size:11px;padding:6px 20px;text-align:center}
+h1{font-weight:300;font-size:36px;line-height:1.05;margin:10px 0}h2{font-weight:300;font-size:24px}.eye{color:#6b1f1f;font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+.card{border:1px solid #1a181626;padding:16px;margin:12px 0}.card h2{margin:0 0 4px}.muted{color:#1a1816a6;font-size:14px}
+button,.btn{display:block;width:100%;min-height:48px;margin-top:12px;background:#6b1f1f;color:#fff;border:1px solid #6b1f1f;font-size:13px;letter-spacing:.12em;text-transform:uppercase;text-align:center}
+button.alt{background:#fff;color:#6b1f1f}label{display:block;margin:14px 0 0;font-size:14px}
+input,select,textarea{width:100%;font:inherit;padding:10px;margin-top:4px;border:1px solid #1a181640;background:#fff}
+[aria-invalid=true]{border:2px solid #8b2525}.err{color:#8b2525;font-size:14px;margin:4px 0 0}[hidden]{display:none!important}
+.bar{display:flex;gap:6px}.bar i{flex:1;height:3px;background:#ddd}.bar i.on{background:#6b1f1f}
+</style></head><body>
+<div class="tag">LOCAL MOCK · synthetic only · nothing is sent, saved or booked</div>
+
+<main id="talk">
+ <p class="eye">Conversation</p><h1>Let's talk.</h1>
+ <p>You don't need to have it figured out. That's rather the point.</p>
+ <div class="card"><h2>Book a conversation</h2><p class="muted">A 45-minute Zoom conversation, complimentary. A first conversation, not an assessment, and no obligation. You pick from the times available on the next screen.</p>
+  <button type="button" data-mock="Would open /book/complementary-session (existing calendar, unchanged).">See available times</button></div>
+ <div class="card"><h2>Send a message</h2><p class="muted">Write first. I'll read it and get back to you personally within 48 hours. You can still book afterwards.</p>
+  <button type="button" class="alt" id="openMsg">Write a message</button>
+  <form id="msg" novalidate hidden>
+   <label>Where are you right now?<select name="situation" data-req="Please select where you are right now."><option value="">Choose one</option><option>I want to start a business.</option><option>I have an idea.</option><option>I've started building something.</option><option>I already have a business.</option><option>None of those quite fit.</option></select></label>
+   <label>Name<input name="name" data-req="Please enter your name."></label>
+   <label>Email<input name="email" type="email" data-req="Please enter your email." data-email="Please enter a valid email address."></label>
+   <label>What are you trying to figure out?<textarea name="message" rows="4" data-req="Please tell us what you're trying to figure out."></textarea></label>
+   <button>Start the conversation</button></form></div>
+ <p class="muted">Prefer email? The existing address stays on the page.</p>
+ <button type="button" class="alt" data-go="trans">View /transition mock</button>
+</main>
+
+<main id="trans" hidden>
+ <div id="land"><p class="eye">Thinking about leaving corporate?</p><h1>Don't quit yet.</h1>
+  <p>There may be a smarter way to build what comes next.</p>
+  <button type="button" data-start>Let's talk</button>
+  <p class="muted">3 short steps, a few minutes. Your answers are confidential. When you finish, you can book a 45-minute conversation straight away.</p>
+  <div class="card muted">[ Existing long page copy stays here, unchanged ]</div>
+  <h2>Should we talk?</h2><button type="button" data-start>Let's talk</button></div>
+
+ <form id="app" novalidate hidden>
+  <p class="eye">Corporate Transition</p><div class="bar"><i></i><i></i><i></i></div>
+  <section data-step><h2>1 of 3 · Where you are</h2>
+   <label>What is your current professional situation?<select name="employment" data-req="Choose your current professional situation."></select></label>
+   <label id="other" hidden>Tell me briefly<input name="employmentOther" data-req="Tell us briefly about your situation."></label>
+   <label>How many years of professional experience do you have?<select name="experience" data-req="Choose your experience."></select></label>
+   <label>Where are you right now?<select name="stage" data-req="Choose where you are right now."></select></label>
+   <p class="muted" id="stageFull"></p>
+   <label>When would you ideally like entrepreneurship to become a meaningful part of your professional life?<select name="timing" data-req="Choose a timeframe."></select></label></section>
+  <section data-step hidden><h2>2 of 3 · What you want</h2>
+   <label>What is making you consider building something of your own now?<span class="muted"><br>For example: frustration, restructuring, wanting more control, financial freedom, using your experience, or simply being ready for something different.</span><textarea name="motivation" rows="5" maxlength="1500" data-req="Please answer this question."></textarea></label>
+   <label>If you and I had a conversation, what would you most want help figuring out?<span class="muted"><br>For example: what you could build, which idea to choose, whether an idea is viable, how to start while employed, or when—if ever—to leave.</span><textarea name="help" rows="5" maxlength="1500" data-req="Please answer this question."></textarea></label></section>
+  <section data-step hidden><h2>3 of 3 · About you</h2>
+   <label>Country<input name="country" data-req="Enter your country."></label>
+   <label>First name<input name="firstName" data-req="Enter your first name."></label>
+   <label>Last name<input name="lastName" data-req="Enter your last name."></label>
+   <label>Email address<input name="email" type="email" data-req="Enter a valid email address." data-email="Enter a valid email address."></label>
+   <label>LinkedIn profile URL (optional)<input name="linkedin" type="url" placeholder="https://www.linkedin.com/in/your-name" data-li="Enter a LinkedIn profile URL, or leave this blank."></label>
+   <p class="muted">Your answers are confidential. See the privacy policy.</p></section>
+  <button id="next">Continue</button><button type="button" class="alt" id="back">Back</button></form>
+</main>
+<script>
+const $=s=>document.querySelector(s),all=(s,r=document)=>[...r.querySelectorAll(s)];
+const opts={employment:["Executive / C-suite","Director / senior leader","Manager","Experienced specialist / professional","Consultant employed by an organization","Other employed professional","Business owner / entrepreneur","Unemployed / between roles","Other"],
+experience:["Less than 5 years","5–10 years","10–15 years","15–20 years","20+ years"],
+stage:["I know I want to build something of my own, but I don’t have a business idea yet.","I have several ideas or possibilities and don’t know which one to pursue.","I have one business idea I’m seriously considering.","I’ve started researching or testing an idea while keeping my job.","I’ve already started building something on the side."],
+timing:["Within the next 6 months","6–12 months","1–2 years","More than 2 years from now","I don’t know yet"]};
+for(const [n,o] of Object.entries(opts)){const s=$(`[name=${n}]`);s.add(new Option("Choose one",""));o.forEach(v=>s.add(new Option(v)))}
+$('[name=stage]').onchange=e=>$('#stageFull').textContent=e.target.value;
+$('[name=employment]').onchange=e=>$('#other').hidden=e.target.value!=="Other";
+function check(root){let first;all('[name]',root).forEach(f=>{if(f.closest('[hidden]:not(form)'))return;const v=f.value.trim(),d=f.dataset;
+ let m=d.req&&!v?d.req:d.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)?d.email:d.li&&v&&!/^https?:\/\/(?:[a-z]{2,3}\.)?linkedin\.com\//i.test(v)?d.li:"";
+ f.parentNode.querySelector('.err')?.remove();f.setAttribute('aria-invalid',!!m);
+ if(m){const p=document.createElement('span');p.className='err';p.setAttribute('role','alert');p.style.display='block';p.textContent=m;f.after(p);first??=f}});first?.focus();return !first}
+let step=0;const steps=all('[data-step]');
+function show(n){step=n;steps.forEach((s,i)=>s.hidden=i!==n);all('.bar i').forEach((b,i)=>b.classList.toggle('on',i<=n));$('#next').textContent=n===2?"Submit confidentially":"Continue";scrollTo(0,0)}
+function start(){$('#land').hidden=true;$('#app').hidden=false;show(0)}
+all('[data-start]').forEach(b=>b.onclick=start);
+$('#back').onclick=()=>{if(step)show(step-1);else{$('#app').hidden=true;$('#land').hidden=false}};
+$('#app').onsubmit=e=>{e.preventDefault();if(!check(steps[step]))return;step<2?show(step+1):alert("MOCK: nothing sent. The real flow shows the existing confirmation and booking button.")};
+$('#openMsg').onclick=()=>$('#msg').hidden=false;
+$('#msg').onsubmit=e=>{e.preventDefault();if(check($('#msg')))alert("MOCK: nothing sent.")};
+all('[data-mock]').forEach(b=>b.onclick=()=>alert("MOCK: "+b.dataset.mock));
+all('[data-go]').forEach(b=>b.onclick=()=>{$('#talk').hidden=true;$('#trans').hidden=false;scrollTo(0,0)});
+// screenshot states, synthetic values only
+const q=location.hash.slice(1);
+if(q){if(q!=="talk"){$('#talk').hidden=true;$('#trans').hidden=false}
+ if(q==="step"||q==="error"){start()}
+ if(q==="error"){show(2);for(const [n,v] of Object.entries({country:"Exampleland",firstName:"Test",lastName:"Person",email:"test@example.com",linkedin:"linkedin.com/in/test-person"}))$(`#app [name=${n}]`).value=v;check(steps[2]);document.activeElement.blur();scrollTo(0,0)}}
+</script></body></html>

@@ -9,6 +9,7 @@ import { readFirstTouch } from "@/app/lib/first-touch";
 import { PROGRAMS, bespokeFollowUp, ctaExplainer, formatPrice, type ServiceProgram } from "@/app/lib/service-programs/catalog";
 import Navigation from "@/app/components/Navigation";
 import { intelligenceHeaders } from "@/app/lib/intelligence/client";
+import { INTRO_BOOKING_MINUTES, introBookingPath } from "@/app/lib/booking";
 import InquiryBookingCta from "@/app/components/programs/InquiryBookingCta";
 
 const SITUATIONS = [
@@ -39,7 +40,12 @@ const SITUATIONS = [
   },
 ];
 
+const CHOICE = "flex min-h-12 items-center justify-center border border-[#6b1f1f] px-6 py-3 text-center text-xs font-semibold uppercase tracking-[.2em] transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6b1f1f]";
+
 const noopSubscribe = () => () => {};
+// "/lets-talk#write" opens the message form directly (used where no booking time suits a visitor).
+const subscribeHash = (changed: () => void) => { window.addEventListener("hashchange", changed); return () => window.removeEventListener("hashchange", changed); };
+const readWriteHash = () => window.location.hash === "#write";
 const readProgramParam = () => new URLSearchParams(window.location.search).get("program") ?? "";
 
 export default function LetsTalkPage() {
@@ -62,9 +68,12 @@ export default function LetsTalkPage() {
   const conversationRef = useRef<HTMLDivElement>(null);
   const successRef = useRef<HTMLDivElement>(null);
 
-  const handleSituationSelect = (id: number) => {
-    setSelectedSituation(id);
-  };
+  const openedByLink = useSyncExternalStore(subscribeHash, readWriteHash, () => false);
+  const [chosenToWrite, setChosenToWrite] = useState(false);
+  const writing = chosenToWrite || openedByLink;
+  const showForm = Boolean(program) || writing;
+  // Without a program, take the visitor to the field that needs attention. The program variant keeps its own behaviour.
+  const invalid = (message: string, fieldId: string) => { setErrorMessage(message); if (!program) document.getElementById(fieldId)?.focus(); };
 
   const hasContext = Boolean(selectedSituation || program);
 
@@ -76,14 +85,14 @@ export default function LetsTalkPage() {
   };
   useEffect(() => { void fetchFormToken(); }, []);
 
-  // Scroll to conversation/form when situation is selected
+  // Scroll to the message form when it opens
   useEffect(() => {
-    if (hasContext && conversationRef.current) {
+    if (writing && conversationRef.current) {
       setTimeout(() => {
         conversationRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
       }, 100);
     }
-  }, [hasContext]);
+  }, [writing]);
 
   // Scroll to success message when submission completes
   useEffect(() => {
@@ -109,30 +118,12 @@ export default function LetsTalkPage() {
     e.preventDefault();
     setErrorMessage("");
 
-    if (!formData.name.trim()) {
-      setErrorMessage("Please enter your name.");
-      return;
-    }
-
-    if (!formData.email.trim()) {
-      setErrorMessage("Please enter your email.");
-      return;
-    }
-
-    if (!validateEmail(formData.email)) {
-      setErrorMessage("Please enter a valid email address.");
-      return;
-    }
-
-    if (!formData.message.trim()) {
-      setErrorMessage("Please tell us what you're trying to figure out.");
-      return;
-    }
-
-    if (!selectedSituation && !program) {
-      setErrorMessage("Please select where you are right now.");
-      return;
-    }
+    // Checked in the order the fields appear. The situation field exists only without a program.
+    if (!program && !selectedSituation) return invalid("Please select where you are right now.", "situation");
+    if (!formData.name.trim()) return invalid("Please enter your name.", "name");
+    if (!formData.email.trim()) return invalid("Please enter your email.", "email");
+    if (!validateEmail(formData.email)) return invalid("Please enter a valid email address.", "email");
+    if (!formData.message.trim()) return invalid("Please tell us what you're trying to figure out.", "message");
 
     setSubmitStatus("loading");
     setIsSubmitting(true);
@@ -198,192 +189,48 @@ export default function LetsTalkPage() {
         {!program && (
           <>
         {/* ============================================================
-            OPENING
+            OPENING — book, or write
         */}
-
-        <section className="w-full px-6 md:px-12 lg:px-16 py-40 md:py-56">
-          <div className="max-w-6xl">
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
-              viewport={{ once: true, margin: "-50px" }}
-              className="max-w-3xl"
-            >
-              <p className="text-xs tracking-widest uppercase text-[#6b1f1f] font-semibold mb-8">Conversation</p>
-
-              <h1 className="text-5xl md:text-6xl lg:text-7xl font-light leading-tight tracking-tight mb-12">
-                Let's talk.
-              </h1>
-
-              <motion.div
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                transition={{ duration: 0.8, delay: 0.2 }}
-                viewport={{ once: true }}
-                className="space-y-4"
-              >
-                <p className="text-2xl md:text-3xl lg:text-4xl font-light leading-tight text-[#1a1816]">
-                  You don't need to have it figured out.
+        <section className="w-full px-6 md:px-12 lg:px-16 py-10 md:py-20">
+          <div className="max-w-5xl">
+            <p className="text-xs tracking-widest uppercase text-[#6b1f1f] font-semibold mb-4">Conversation</p>
+            <h1 className="text-5xl md:text-6xl font-light leading-tight tracking-tight">Let's talk.</h1>
+            <p className="mt-4 text-xl md:text-2xl font-light leading-snug">
+              You don't need to have it figured out. <span className="text-[#6b1f1f]">That's rather the point.</span>
+            </p>
+            <div className="mt-8 grid gap-4 md:mt-12 md:grid-cols-2 md:gap-6">
+              <div className="flex flex-col border border-[#1a1816]/15 bg-[#f5f1ed]/60 p-6 md:p-8">
+                <h2 className="text-2xl md:text-3xl font-light">Book a conversation</h2>
+                <p className="mt-3 flex-grow text-base leading-relaxed text-[#1a1816]/70">
+                  A complimentary {INTRO_BOOKING_MINUTES}-minute general introduction on Zoom. Choose from the times currently open.
                 </p>
-
-                <p className="text-2xl md:text-3xl lg:text-4xl font-light leading-tight text-[#6b1f1f]">
-                  That's rather the point.
-                </p>
-              </motion.div>
-            </motion.div>
-
-          </div>
-        </section>
-          </>
-        )}
-
-        {!program && (
-          <>
-        {/* ============================================================
-            RECOGNITION — SITUATION SELECTORS
-        */}
-
-        <section className="w-full px-6 md:px-12 lg:px-16 py-24 md:py-36 border-t border-[#1a1816]/8">
-          <div className="max-w-6xl">
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
-              viewport={{ once: true, margin: "-50px" }}
-              className="max-w-3xl"
-            >
-              <h2 className="text-lg md:text-xl font-light leading-relaxed text-[#1a1816] mb-16">
-                Where are you right now?
-              </h2>
-
-              <div className="space-y-6">
-                {SITUATIONS.map((situation, index) => (
-                  <motion.button
-                    key={situation.id}
-                    initial={{ opacity: 0, y: 10 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.6, delay: index * 0.1 }}
-                    viewport={{ once: true }}
-                    onClick={() => handleSituationSelect(situation.id)}
-                    className={`w-full text-left p-6 border-t transition-all focus:outline-none ${
-                      selectedSituation === situation.id
-                        ? "border-[#6b1f1f] border-t-2"
-                        : "border-[#1a1816]/8 hover:bg-[#f5f1ed]/30 focus:bg-[#f5f1ed]/20"
-                    }`}
-                  >
-                    <div className="flex items-start gap-8">
-                      <p className={`text-lg font-light flex-shrink-0 transition-colors ${
-                        selectedSituation === situation.id ? "text-[#6b1f1f]" : "text-[#1a1816]/50"
-                      }`}>
-                        {String(situation.id).padStart(2, "0")}
-                      </p>
-                      <div className="flex-grow">
-                        <p className={`text-lg md:text-xl font-light leading-tight transition-colors ${
-                          selectedSituation === situation.id ? "text-[#6b1f1f]" : "text-[#1a1816]"
-                        }`}>
-                          {situation.title}
-                        </p>
-                        <p className={`text-base md:text-lg leading-relaxed mt-2 transition-colors ${
-                          selectedSituation === situation.id ? "text-[#1a1816]/70" : "text-[#1a1816]/50"
-                        }`}>
-                          {situation.subtitle}
-                        </p>
-                      </div>
-                    </div>
-                  </motion.button>
-                ))}
+                <a href={introBookingPath()} className={`mt-6 bg-[#6b1f1f] text-white hover:bg-[#561919] ${CHOICE}`}>See available times</a>
               </div>
-            </motion.div>
-
+              <div className="flex flex-col border border-[#1a1816]/15 p-6 md:p-8">
+                <h2 className="text-2xl md:text-3xl font-light">Send a message</h2>
+                <p className="mt-3 flex-grow text-base leading-relaxed text-[#1a1816]/70">
+                  Prefer to write first, or no time that suits you? I'll read it and get back to you personally within 48 hours.
+                </p>
+                <a href="#write" onClick={() => setChosenToWrite(true)} className={`mt-6 text-[#6b1f1f] hover:bg-[#6b1f1f] hover:text-white ${CHOICE}`}>Write a message</a>
+              </div>
+            </div>
           </div>
         </section>
           </>
-        )}
-
-        {/* ============================================================
-            CONVERSATION SECTION (appears when situation selected)
-        */}
-
-        {selectedSituation && !program && (
-          <motion.section
-            ref={conversationRef}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="w-full px-6 md:px-12 lg:px-16 py-24 md:py-36 border-t border-[#1a1816]/8 scroll-mt-32"
-          >
-            <div className="max-w-6xl">
-
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.8, delay: 0.2 }}
-                className="max-w-3xl space-y-8"
-              >
-                <h3 className="text-lg md:text-xl font-light leading-relaxed text-[#1a1816]">
-                  Good. Let's start there.
-                </h3>
-
-                <motion.div
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ duration: 0.8, delay: 0.4 }}
-                  className="border-t border-[#1a1816]/8 pt-6 space-y-6"
-                >
-                  <p className="text-lg md:text-xl leading-relaxed text-[#1a1816]/60">
-                    You don't need to prepare a pitch or have all the answers.
-                  </p>
-
-                  <p className="text-lg md:text-xl leading-relaxed text-[#1a1816]/60">
-                    Tell me where you are, what you're trying to do, and what's getting in the way.
-                  </p>
-
-                  <p className="text-lg md:text-xl leading-relaxed text-[#1a1816]/60">
-                    Then we'll have a conversation.
-                  </p>
-
-                  <p className="text-lg md:text-xl leading-relaxed text-[#1a1816]/60">
-                    Entrepreneur to entrepreneur.
-                  </p>
-                </motion.div>
-
-                <motion.div
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ duration: 0.8, delay: 0.6 }}
-                  className="border-t border-[#1a1816]/8 pt-6 space-y-6"
-                >
-                  <p className="text-lg md:text-xl leading-relaxed text-[#1a1816]/60">
-                    It may lead to working together.
-                  </p>
-
-                  <p className="text-lg md:text-xl leading-relaxed text-[#1a1816]/60">
-                    It may not.
-                  </p>
-
-                  <p className="text-lg md:text-xl leading-relaxed text-[#1a1816]/60">
-                    Either way, it'll be a good conversation.
-                  </p>
-                </motion.div>
-              </motion.div>
-
-            </div>
-          </motion.section>
         )}
 
         {/* ============================================================
             FORM
         */}
 
-        {hasContext && submitStatus !== "success" && (
+        {showForm && submitStatus !== "success" && (
           <motion.section
+            id="write"
+            ref={conversationRef}
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.3 }}
-            className={`w-full px-6 md:px-12 lg:px-16 border-t border-[#1a1816]/8 ${program ? "py-12 md:py-20" : "py-24 md:py-36"}`}
+            className={`w-full px-6 md:px-12 lg:px-16 border-t border-[#1a1816]/8 py-12 md:py-20 scroll-mt-16`}
           >
             <div className="max-w-3xl">
 
@@ -412,13 +259,41 @@ export default function LetsTalkPage() {
                 </div>
               )}
 
-              <form onSubmit={handleSubmit} className="space-y-8">
+              {!program && (
+                <div className="mb-10 space-y-3 text-lg leading-relaxed text-[#1a1816]/70">
+                  <p>You don't need to prepare a pitch or have all the answers. Tell me where you are, what you're trying to do, and what's getting in the way.</p>
+                  <p>Then we'll have a conversation. Entrepreneur to entrepreneur. It may lead to working together. It may not. Either way, it'll be a good conversation.</p>
+                </div>
+              )}
+
+              <form onSubmit={handleSubmit} noValidate={!program} className="space-y-8">
 
                 {/* Spam trap: invisible and unreachable for people; a script that fills it is ignored. */}
                 <div aria-hidden="true" style={{ position: "absolute", left: "-10000px", width: 1, height: 1, overflow: "hidden" }}>
                   <label htmlFor="contactUrl">Leave this field empty</label>
                   <input type="text" id="contactUrl" name="contactUrl" value={trap} onChange={(e) => setTrap(e.target.value)} tabIndex={-1} autoComplete="off" />
                 </div>
+
+                {!program && (
+                  <div>
+                    <label htmlFor="situation" className="text-sm tracking-widest uppercase text-[#1a1816]/50 font-medium">
+                      Where are you right now?
+                    </label>
+                    <select
+                      id="situation"
+                      name="situation"
+                      required
+                      value={selectedSituation ?? ""}
+                      onChange={(e) => setSelectedSituation(Number(e.target.value) || null)}
+                      className="w-full mt-2 border-b-2 border-[#1a1816]/20 bg-transparent text-lg text-[#1a1816] focus:outline-none focus:border-[#6b1f1f] py-2 transition"
+                      disabled={isSubmitting}
+                    >
+                      <option value="">Choose one</option>
+                      {SITUATIONS.map((s) => <option key={s.id} value={s.id}>{s.title}</option>)}
+                    </select>
+                    {selectedSituation && <p className="mt-2 text-sm text-[#1a1816]/60">{SITUATIONS.find((s) => s.id === selectedSituation)?.subtitle}</p>}
+                  </div>
+                )}
 
                 {/* NAME FIELD */}
                 <div>
@@ -474,6 +349,7 @@ export default function LetsTalkPage() {
                 {/* ERROR MESSAGE */}
                 {errorMessage && (
                   <motion.div
+                    role="alert"
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     className="p-4 border-l-2 border-[#6b1f1f]/30 bg-[#6b1f1f]/5 text-[#6b1f1f] text-sm"
