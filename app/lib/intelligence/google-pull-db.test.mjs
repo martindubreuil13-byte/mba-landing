@@ -3,8 +3,8 @@ import { PGlite } from "@electric-sql/pglite";
 import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 
-/** Runs the staged SQL and its rollback in an in-memory Postgres: no network, no Supabase, no production. */
-const SQL = readFileSync(`${process.cwd()}/docs/supabase/pending-migrations/wi_google_daily_pull.sql`, "utf8");
+/** Runs the recorded migration SQL and its rollback in an in-memory Postgres: no network, no Supabase, no production. */
+const SQL = readFileSync(`${process.cwd()}/supabase/migrations/20261230132052_wi_google_daily_pull.sql`, "utf8");
 const ROLLBACK = readFileSync(`${process.cwd()}/docs/website-intelligence/rollback-google-daily-pull.sql`, "utf8");
 const P = "https://example.invalid/";
 const A = "00000000-0000-4000-8000-00000000000a";

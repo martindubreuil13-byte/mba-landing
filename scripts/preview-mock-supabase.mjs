@@ -86,9 +86,9 @@ function snapshotsEndpoint(req, url, body, res) {
   return send(res, 405, { message: "not supported by the mock" });
 }
 
-// Google pulls (Phase 03B-2): the REAL staged SQL in an in-memory Postgres, plus a stand-in for Google's two endpoints.
+// Google pulls (Phase 03B-2): the REAL migration SQL in an in-memory Postgres, plus a stand-in for Google's two endpoints.
 // POST /__mock/pull-storage?mode=present|missing|error and /__mock/google-mode?mode=ok|empty|denied|over|bad|slow.
-const PULL_SQL = readFileSync(new URL("../docs/supabase/pending-migrations/wi_google_daily_pull.sql", import.meta.url), "utf8");
+const PULL_SQL = readFileSync(new URL("../supabase/migrations/20261230132052_wi_google_daily_pull.sql", import.meta.url), "utf8");
 let pullDb;
 let pullStorage = process.env.MOCK_PULL_STORAGE ?? "present";
 let googleMode = "ok";

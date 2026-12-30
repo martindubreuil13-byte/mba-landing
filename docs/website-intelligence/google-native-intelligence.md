@@ -57,7 +57,7 @@ Display rules: nothing saved is "Not connected"; a table that does not exist yet
 
 ## 6. Next phases (narrow, each separately approved)
 
-**03B-2, read-only Google pull (local candidate, manual "Pull now" only).** Built on `feat/wi-google-search-console-pull`; not applied or configured anywhere, and Google has not been called. It adds two tables (`wi_google_daily`: one row per property, series and reported day; `wi_google_pull_state`) and leaves the saved export table as the fallback. Setup, release order, rules and rollback: [google-pull-setup.md](google-pull-setup.md). A schedule is a separate later approval.
+**03B-2, read-only Google pull (manual "Pull now" only).** Merged (PR #47), not promoted. Its migration was applied to production on 2026-12-30 ([record](../supabase/GOOGLE-DAILY-PULL-MIGRATION.md)); Google is not configured and has not been called. It adds two tables (`wi_google_daily`: one row per property, series and reported day; `wi_google_pull_state`) and leaves the saved export table as the fallback. Setup, release order, rules and rollback: [google-pull-setup.md](google-pull-setup.md). A schedule is a separate later approval.
 
 **03B-3, ordinary Search Console queries and content opportunities (never AI data).**
 - Source: `scope: overall`, `type: web`, dimensions `query` and `page`, optionally `brandedClassification` (BRANDED or NON_BRANDED, equals only, cannot be combined with a `query` filter) to separate brand from non-brand.
