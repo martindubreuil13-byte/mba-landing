@@ -1,4 +1,4 @@
--- Rollback for docs/supabase/pending-migrations/wi_google_daily_pull.sql (once applied).
+-- Rollback for supabase/migrations/20261230132052_wi_google_daily_pull.sql.
 -- Removes ONLY what that file created. The saved export snapshot (wi_google_ai_snapshots) is not touched.
 -- The dropped daily figures can be pulled again from Google for days Google still holds.
 -- The app treats missing tables as "pulls not set up" and keeps showing the saved snapshot, so no page breaks.

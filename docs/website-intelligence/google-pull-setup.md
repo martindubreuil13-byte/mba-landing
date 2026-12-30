@@ -1,6 +1,6 @@
 # Google Search Console pull: setup and release runbook (Phase 03B-2)
 
-Status: local candidate. No Google project, account, key, permission or API call exists or was made for it, and no hosted database was touched. Each step below is Martin's to do or to approve separately.
+Status: code merged (PR #47, `0efa01b`), not promoted. The migration is applied to production and recorded ([GOOGLE-DAILY-PULL-MIGRATION.md](../supabase/GOOGLE-DAILY-PULL-MIGRATION.md)): steps 1 to 5 are done once the recording PR is merged. No Google setup has been done and no Google request has been made. Each remaining step is Martin's to do or to approve separately.
 
 ## What it does
 Admin, AI Visibility, Google data page, **Pull now**. One token request and two Search Analytics queries for `https://modernbusinessarchitect.com/`: finalized daily clicks and impressions for the last 90 days, once with `scope: generativeAi` and once for ordinary Web. No query, page or position. Nothing is scheduled. Until both the settings and the tables exist, the site behaves as before and the button is disabled with the reason.
@@ -10,9 +10,9 @@ The code is safe to ship first (missing tables or settings read as "not set up";
 
 1. Approve pushing the branch and opening the PR; CI must be green.
 2. Approve the merge. Check `autoAssignCustomDomains` is `false` before and after ([WORKFLOW.md](../WORKFLOW.md#6-staged-vercel-deployments-and-explicit-promotion)).
-3. Approve applying `docs/supabase/pending-migrations/wi_google_daily_pull.sql` to production, whole and unmodified.
+3. Approve applying the SQL (now `supabase/migrations/20261230132052_wi_google_daily_pull.sql`) to production, whole and unmodified.
 4. Check the result (read only, with approval): both tables have RLS on and no policy; `anon` and `authenticated` have no access to the tables or the two functions; `service_role` has SELECT, INSERT, UPDATE on the tables and EXECUTE on the functions, nothing more.
-5. Follow-up PR: move the SQL into `supabase/migrations/` under the version production recorded, refresh `production-migration-records.json`, and point `google-pull-db.test.mjs` and `scripts/preview-mock-supabase.mjs` at the new path. The file must stay byte-identical (its "STAGED" header included).
+5. Follow-up PR: the SQL is in `supabase/migrations/` under the version production recorded, `production-migration-records.json` is refreshed, and `google-pull-db.test.mjs` and `scripts/preview-mock-supabase.mjs` read the new path. The file stays byte-identical (its "STAGED" header included).
 6. Do the Google setup below and save the two settings in Vercel.
 7. Approve a promotion of a build made **after** the settings were saved.
 8. On the live Google data page, press **Pull now** once. Compare a few days with the Search Console screens (same property, Pacific Time days).
