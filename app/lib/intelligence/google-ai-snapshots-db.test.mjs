@@ -4,10 +4,11 @@ import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 
 /**
- * Runs the real SQL of the staged migration (and its rollback) in an in-memory Postgres: no network, no Supabase, no production.
+ * Runs the real SQL of the applied migration and its minimal-grants follow-up (and the rollback) in an in-memory Postgres: no network, no Supabase, no production.
  * The column list below must equal the TypeScript SnapshotRow keys (google-ai-snapshot-store.test.ts asserts the same list).
  */
-const MIGRATION = readFileSync(`${process.cwd()}/docs/supabase/pending-migrations/wi_google_ai_snapshots.sql`, "utf8");
+const MIGRATION = readFileSync(`${process.cwd()}/supabase/migrations/20261227101641_wi_google_ai_snapshots.sql`, "utf8");
+const MINIMAL_GRANTS = readFileSync(`${process.cwd()}/supabase/migrations/20261227101705_wi_google_ai_snapshots_minimal_grants.sql`, "utf8");
 const ROLLBACK = readFileSync(`${process.cwd()}/docs/website-intelligence/rollback-google-ai-snapshots.sql`, "utf8");
 export const COLUMNS = ["content_sha256", "countries", "days", "devices", "exported_on", "filters", "imported_at", "pages", "period_from", "period_to", "previous_sha256", "property", "revision", "search_type", "series", "summary", "warnings"];
 
@@ -20,11 +21,19 @@ const insert = (db, r) => db.query(
   [r.property, r.series, r.revision, r.content_sha256, r.previous_sha256, r.search_type, r.period_from, r.period_to, r.exported_on, r.filters, r.days, r.pages, r.countries, r.devices, r.summary, r.warnings]);
 const rejects = async (promise, re, label) => assert.rejects(promise, re, label);
 
-it("the staged migration creates a locked-down table with the right constraints, and its rollback and re-apply work", async () => {
+it("the migration creates a locked-down table with the right constraints, and its rollback and re-apply work", async () => {
   const db = new PGlite();
   try {
     await db.exec("create role anon; create role authenticated; create role service_role bypassrls;");
+    // Hosted Supabase gives service_role every right on new public tables through default privileges (found when the migration was applied):
+    // reproduce that, so the follow-up that trims the extras is exercised too.
+    await db.exec("alter default privileges in schema public grant all on tables to service_role");
     await db.exec(MIGRATION);
+    const privs = async () => (await db.query(
+      "select p from unnest(array['SELECT','INSERT','UPDATE','DELETE','TRUNCATE','REFERENCES','TRIGGER']) p where has_table_privilege('service_role','public.wi_google_ai_snapshots',p) order by p")).rows.map((r) => r.p);
+    assert.deepEqual(await privs(), ["DELETE", "INSERT", "REFERENCES", "SELECT", "TRIGGER", "TRUNCATE", "UPDATE"], "with hosted default privileges the first migration alone leaves extra rights");
+    await db.exec(MINIMAL_GRANTS);
+    assert.deepEqual(await privs(), ["INSERT", "SELECT", "UPDATE"], "after the follow-up the service role has SELECT, INSERT and UPDATE only");
 
     const cols = (await db.query("select column_name from information_schema.columns where table_schema='public' and table_name='wi_google_ai_snapshots' order by column_name")).rows.map((r) => r.column_name);
     assert.deepEqual(cols, COLUMNS, "the table has exactly the columns the application writes");
@@ -73,6 +82,7 @@ it("the staged migration creates a locked-down table with the right constraints,
     await db.exec(ROLLBACK);
     assert.equal((await db.query("select to_regclass('public.wi_google_ai_snapshots') as t")).rows[0].t, null);
     await db.exec(MIGRATION);
+    await db.exec(MINIMAL_GRANTS);
     assert.equal((await db.query("select count(*)::int as n from public.wi_google_ai_snapshots")).rows[0].n, 0);
   } finally {
     await db.close();
