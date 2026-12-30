@@ -1,4 +1,5 @@
 import { isProductionDeployment } from "@/app/lib/deployment";
+import type { PullView } from "./google-pull-model";
 import {
   parseNativeExport, summarizeBing, summarizeGoogle,
   type BingDay, type BingPage, type BingSummary, type GoogleDay, type GooglePage, type GoogleSummary,
@@ -50,9 +51,10 @@ export type SnapshotInfo = {
 };
 
 export type SectionState<T> =
-  | { status: "available"; illustrative: boolean; meta: SourceMeta; data: T; snapshot?: SnapshotInfo }
-  /** kind: nothing was imported ("not_imported", the default), or the saved data could not be read ("read_failed"): never a zero. */
-  | { status: "unavailable"; meta: SourceMeta; reason: string; to_connect: string[]; kind?: "not_imported" | "read_failed" };
+  | { status: "available"; illustrative: boolean; meta: SourceMeta; data: T; snapshot?: SnapshotInfo; pull?: PullView; note?: string }
+  /** kind: nothing was imported ("not_imported", the default), the saved data could not be read ("read_failed"), or an API
+   *  pull succeeded and Google reported no rows ("none_reported"). None of these is a zero. */
+  | { status: "unavailable"; meta: SourceMeta; reason: string; to_connect: string[]; kind?: "not_imported" | "read_failed" | "none_reported"; note?: string };
 
 export type GoogleAiData = { summary: GoogleSummary; days: GoogleDay[]; pages: GooglePage[]; warnings: string[] };
 export type BingAiData = { summary: BingSummary; days: BingDay[]; pages: BingPage[]; warnings: string[] };
@@ -98,10 +100,10 @@ const MONITORING_LIMITS = [
 export const UNAVAILABLE_GOOGLE: Extract<SectionState<GoogleAiData>, { status: "unavailable" }> = {
   status: "unavailable",
   kind: "not_imported",
-  reason: "No Google snapshot has been saved. Nothing has been imported and no credential exists, so no figure is shown.",
+  reason: "No Google snapshot has been saved and no pull has succeeded, so no figure is shown.",
   to_connect: [
     "Export the Generative AI features report from Search Console (Performance, Generative AI features, Export), check it with the export checker, then save it on the Google snapshot page. Needs a user of the Search Console property to run the export.",
-    "Later, with a separate approval: a read-only Search Console API pull (scope generativeAi) run on a schedule.",
+    "Or set up the read-only Search Console API pull and press Pull now on the Google data page.",
   ],
   meta: { source: "Google Search Console, Generative AI performance report", last_update: "Never imported", period: "None", definitions: GOOGLE_DEFINITIONS, limitations: GOOGLE_LIMITS },
 };

@@ -7,25 +7,31 @@ import { SITE_URL } from "@/app/lib/seo";
 import { loadGoogleAiSnapshotSection, propertyCandidates } from "@/app/lib/intelligence/google-ai-section";
 import { propertyHost } from "@/app/lib/intelligence/google-ai-snapshot-model";
 import { supabaseSnapshotStore } from "@/app/lib/intelligence/google-ai-snapshots";
+import GooglePullPanel from "@/app/components/admin/intelligence/ai-visibility/GooglePullPanel";
+import { supabasePullStore } from "@/app/lib/intelligence/google-pull-store";
 
-export const metadata: Metadata = { robots: { index: false, follow: false }, title: "Save a Google snapshot | AI Visibility | Website Intelligence" };
+export const metadata: Metadata = { robots: { index: false, follow: false }, title: "Google data | AI Visibility | Website Intelligence" };
 export const dynamic = "force-dynamic";
 
 export default async function GoogleSnapshotPage() {
   await requireAdmin();
   const host = propertyHost(SITE_URL) ?? "";
+  const pullStore = supabasePullStore();
   const current = await loadGoogleAiSnapshotSection({ store: supabaseSnapshotStore(), properties: propertyCandidates(host), today: new Date().toISOString().slice(0, 10) });
   return (
     <AdminShell>
       <header className="mb-7 border-t-4 border-[#6b1f1f] bg-[#faf5eb] px-5 py-6 text-[#1a1816] sm:px-8 sm:py-8">
         <p className="text-xs uppercase tracking-[0.25em] text-[#6b1f1f]">Website Intelligence · AI Visibility</p>
-        <h1 className="mt-2 font-serif text-4xl tracking-tight sm:text-5xl">Save a Google snapshot</h1>
+        <h1 className="mt-2 font-serif text-4xl tracking-tight sm:text-5xl">Google data</h1>
         <p className="mt-2 max-w-2xl text-sm text-[#5a5049]">
-          Save one Search Console &ldquo;Generative AI features&rdquo; export so the Google card shows real, dated figures. Nothing is read from Google and no account is connected: you export the file, this page checks it, and you confirm.
+          Two ways to give the Google card real, dated figures: a read-only pull from the Search Console API, or, as a fallback, a saved export that you download and upload yourself. They are never added together.
         </p>
       </header>
       <Link href="/admin/intelligence/ai-visibility#google-ai" className="mb-6 inline-block text-xs uppercase tracking-widest text-[#6b1f1f]">← Back to AI Visibility</Link>
 
+      <GooglePullPanel store={pullStore} />
+
+      <h2 className="mb-4 font-serif text-3xl">Fallback: save an export</h2>
       <section aria-labelledby="current" className="mb-8 border border-[#1a1816]/12 bg-white/60 p-5 text-sm">
         <h2 id="current" className="font-serif text-2xl">Currently saved</h2>
         {current.status === "available" && current.snapshot ? (

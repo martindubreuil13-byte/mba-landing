@@ -13,6 +13,8 @@ const CARD_TONE: Record<ExecutiveCard["state"], { chip: Tone; frame: string }> =
   measured: { chip: "live", frame: "border-[#1a1816]/12 border-t-2 border-t-[#6b1f1f] bg-[#fffdf8]" },
   illustrative: { chip: "illustrative", frame: "border-dashed border-[#8a5a00]/60 bg-[#fffdf8]" },
   snapshot: { chip: "manual", frame: "border-[#1a1816]/12 border-t-2 border-t-[#6b1f1f] bg-[#fffdf8]" },
+  pulled: { chip: "live", frame: "border-[#1a1816]/12 border-t-2 border-t-[#6b1f1f] bg-[#fffdf8]" },
+  none_reported: { chip: "manual", frame: "border-dashed border-[#1a1816]/25 bg-white/50" },
   stale: { chip: "stale", frame: "border-[#8a5a00]/50 border-t-2 border-t-[#8a5a00] bg-[#fffdf8]" },
   error: { chip: "unavailable", frame: "border-dashed border-[#1a1816]/25 bg-white/50" },
   not_connected: { chip: "unavailable", frame: "border-dashed border-[#1a1816]/25 bg-white/50" },
