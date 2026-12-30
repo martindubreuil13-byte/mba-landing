@@ -57,13 +57,7 @@ Display rules: nothing saved is "Not connected"; a table that does not exist yet
 
 ## 6. Next phases (narrow, each separately approved)
 
-**03B-2, automatic read-only Google pulls (replaces the manual export, same table shapes).**
-- Access gate (none of this exists or was attempted): a Google Cloud project with the Search Console API enabled; one read-only credential (service account or OAuth) with the `webmasters.readonly` scope; a Search Console owner adds that identity to the property as a user; the secret is stored only in the Vercel project's saved environment (never in the repo or local files). Martin decides project, identity and where the secret lives.
-- Two **separate** series per property, never added: `generativeAi` (`{"startDate","endDate","type":"web","scope":"generativeAi","dimensions":["date"]}`, plus `page`, `country`, `device` as separate requests) and Web totals (`scope` omitted). The `series` column already separates them. A sanity invariant to enforce on every pull: for each day, AI impressions and clicks must not exceed Web's.
-- Daily rows instead of one snapshot per window, upserted on (property, series, date) so overlapping pulls never double count; default `dataState: final` so preliminary days are never stored.
-- Open decision for Martin: the API **omits** days with no data. Whether an omitted day means "no AI impressions" or "not available" is not stated by Google; the export turns unavailable into zero. Recommendation: show omitted days as "none reported", not as 0 and not as unavailable, and say why.
-- Trigger: first a manual "Pull now" admin action (no cron), then a weekly job only after separate approval. A weekly pull is a handful of requests.
-- Failure states reuse section 4: credentials invalid, quota exceeded, and network failures show "Couldn't read" or "Stale", never a zero.
+**03B-2, read-only Google pull (local candidate, manual "Pull now" only).** Built on `feat/wi-google-search-console-pull`; not applied or configured anywhere, and Google has not been called. It adds two tables (`wi_google_daily`: one row per property, series and reported day; `wi_google_pull_state`) and leaves the saved export table as the fallback. Setup, release order, rules and rollback: [google-pull-setup.md](google-pull-setup.md). A schedule is a separate later approval.
 
 **03B-3, ordinary Search Console queries and content opportunities (never AI data).**
 - Source: `scope: overall`, `type: web`, dimensions `query` and `page`, optionally `brandedClassification` (BRANDED or NON_BRANDED, equals only, cannot be combined with a `query` filter) to separate brand from non-brand.

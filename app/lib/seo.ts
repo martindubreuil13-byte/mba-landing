@@ -66,3 +66,6 @@ export function createPageMetadata({
 export function serializeJsonLd(data: object) {
   return JSON.stringify(data).replace(/</g, "\\u003c");
 }
+
+/** The Search Console URL-prefix property read by the admin "Pull now" (fixed: not configurable, never a link). */
+export const GOOGLE_PULL_PROPERTY = "https://modernbusinessarchitect.com/";

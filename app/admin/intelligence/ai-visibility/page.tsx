@@ -15,9 +15,10 @@ import { AiSection, Badge, IllustrativeNote } from "@/app/components/admin/intel
 import { ExecutiveCockpit } from "@/app/components/admin/intelligence/ai-visibility/ExecutiveCockpit";
 import { ExplorePanel, ExploreLink } from "@/app/components/admin/intelligence/ai-visibility/Explore";
 import { buildExecutiveModel } from "@/app/lib/intelligence/executive-summary";
-import { loadGoogleAiSnapshotSection, propertyCandidates } from "@/app/lib/intelligence/google-ai-section";
+import { chooseGoogleSection, loadGoogleAiSnapshotSection, propertyCandidates, readGooglePull } from "@/app/lib/intelligence/google-ai-section";
 import { propertyHost } from "@/app/lib/intelligence/google-ai-snapshot-model";
 import { supabaseSnapshotStore } from "@/app/lib/intelligence/google-ai-snapshots";
+import { supabasePullStore } from "@/app/lib/intelligence/google-pull-store";
 import { SITE_URL } from "@/app/lib/seo";
 
 export const metadata: Metadata = { robots: { index: false, follow: false }, title: "AI Visibility | Website Intelligence" };
@@ -43,15 +44,20 @@ export default async function IntelligenceAiVisibilityPage({ searchParams }: { s
   const bench = summarize(results);
   const illustrative = illustrativePreviewEnabled();
   // Fixtures only behind the server flag; otherwise the saved snapshot (or an honest unavailable state). Never both.
+  const today = new Date().toISOString().slice(0, 10);
   const google = illustrative
     ? loadGoogleAi()
-    : await loadGoogleAiSnapshotSection({ store: supabaseSnapshotStore(), properties: propertyCandidates(propertyHost(SITE_URL) ?? ""), today: new Date().toISOString().slice(0, 10) });
+    : chooseGoogleSection(...(await Promise.all([
+        loadGoogleAiSnapshotSection({ store: supabaseSnapshotStore(), properties: propertyCandidates(propertyHost(SITE_URL) ?? ""), today }),
+        readGooglePull(supabasePullStore(), today),
+      ])));
   const bing = loadBingAi();
   const monitoring = loadAnswerMonitoring();
-  const state = (s: { status: "available" | "unavailable"; illustrative?: boolean; kind?: string; snapshot?: { freshness: { stale: boolean } } }) =>
+  const state = (s: { status: "available" | "unavailable"; illustrative?: boolean; kind?: string; snapshot?: { freshness: { stale: boolean } }; pull?: { freshness: { stale: boolean } | null } }) =>
     s.status === "unavailable"
-      ? <Badge tone="unavailable">{s.kind === "read_failed" ? "Unavailable: could not be read" : "Unavailable: not connected"}</Badge>
+      ? <Badge tone="unavailable">{s.kind === "read_failed" ? "Unavailable: could not be read" : s.kind === "none_reported" ? "Connected: none reported" : "Unavailable: not connected"}</Badge>
       : s.illustrative ? <Badge tone="illustrative">Illustrative</Badge>
+      : s.pull ? (s.pull.freshness?.stale ? <Badge tone="stale">Stale data</Badge> : <Badge tone="live">Pulled from Google</Badge>)
       : s.snapshot ? (s.snapshot.freshness.stale ? <Badge tone="stale">Stale snapshot</Badge> : <Badge tone="manual">Imported snapshot</Badge>)
       : <Badge tone="live">Connected</Badge>;
 

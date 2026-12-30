@@ -6,13 +6,15 @@
  *   - binds to 127.0.0.1 only; never imported by the app or the build
  *   - accepts ONE synthetic admin login (ADMIN_EMAIL + the fixed password below), nothing else
  *   - answers only the handful of endpoints the AI Visibility page reads, with SYNTHETIC numbers (and an in-memory
- *     stand-in for the saved Google snapshot table)
+ *     stand-in for the saved Google snapshot table, the staged Google pull SQL in PGlite, and a fake Google token/query)
  *   - everything is invented; none of it describes this site's real traffic
  *
  * Run:   node scripts/preview-mock-supabase.mjs
  * Then start the app with NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:54399 (see docs/website-intelligence/ai-visibility-preview.md).
  */
 import http from "node:http";
+import { readFileSync } from "node:fs";
+import { PGlite } from "@electric-sql/pglite";
 
 const PORT = Number(process.env.MOCK_SUPABASE_PORT ?? 54399);
 const ADMIN_EMAIL = process.env.ADMIN_EMAIL ?? "preview-admin@example.invalid";
@@ -84,6 +86,73 @@ function snapshotsEndpoint(req, url, body, res) {
   return send(res, 405, { message: "not supported by the mock" });
 }
 
+// Google pulls (Phase 03B-2): the REAL staged SQL in an in-memory Postgres, plus a stand-in for Google's two endpoints.
+// POST /__mock/pull-storage?mode=present|missing|error and /__mock/google-mode?mode=ok|empty|denied|over|bad|slow.
+const PULL_SQL = readFileSync(new URL("../docs/supabase/pending-migrations/wi_google_daily_pull.sql", import.meta.url), "utf8");
+let pullDb;
+let pullStorage = process.env.MOCK_PULL_STORAGE ?? "present";
+let googleMode = "ok";
+async function freshPullDb() {
+  pullDb = new PGlite({ parsers: { 1082: (v) => v, 1184: (v) => new Date(v).toISOString() } });
+  await pullDb.exec("create role anon; create role authenticated; create role service_role bypassrls;");
+  await pullDb.exec(PULL_SQL);
+}
+const RPC = {
+  wi_google_claim_pull: (b) => ["select public.wi_google_claim_pull($1,$2) as r", [b.p_property, b.p_token]],
+  wi_google_apply_pull: (b) => ["select public.wi_google_apply_pull($1,$2,$3,$4,$5::jsonb) as r", [b.p_property, b.p_token, b.p_from, b.p_to, JSON.stringify(b.p_rows)]],
+};
+const COLUMN = /^[a-z_]+$/;
+async function pullEndpoint(req, url, body, res) {
+  if (pullStorage === "missing") return send(res, 404, { code: "PGRST205", message: "Could not find the table in the schema cache" });
+  if (pullStorage === "error") return send(res, 500, { code: "XX000", message: "mock database failure" });
+  if (!pullDb) await freshPullDb();
+  const name = url.pathname.split("/").pop();
+  try {
+    if (RPC[name]) {
+      const [sql, values] = RPC[name](body);
+      return send(res, 200, (await pullDb.query(sql, values)).rows[0].r);
+    }
+    const values = [];
+    const where = [...url.searchParams]
+      .map(([k, v]) => [k, /^(eq|gte|lte)\.(.*)$/.exec(v)])
+      .filter(([k, m]) => m && COLUMN.test(k))
+      .map(([k, m]) => { values.push(m[2]); return `${k} ${{ eq: "=", gte: ">=", lte: "<=" }[m[1]]} $${values.length}`; })
+      .join(" and ");
+    if (req.method === "GET") {
+      const rows = (await pullDb.query(`select * from public.${name}${where ? ` where ${where}` : ""}`, values)).rows;
+      return send(res, 200, rows);
+    }
+    if (req.method === "PATCH") {
+      const sets = Object.entries(body).filter(([k]) => COLUMN.test(k));
+      const set = sets.map(([k, v]) => { values.push(v); return `${k} = $${values.length}`; }).join(", ");
+      await pullDb.query(`update public.${name} set ${set} where ${where}`, values);
+      return send(res, 204);
+    }
+    return send(res, 405, { message: "not supported by the mock" });
+  } catch (e) {
+    return send(res, 400, { code: e.code, message: e.message });
+  }
+}
+
+async function googleEndpoint(url, body, res) {
+  if (url.pathname.endsWith("/token")) return send(res, 200, { access_token: "synthetic-google-token", token_type: "Bearer", expires_in: 3600 });
+  if (googleMode === "denied") return send(res, 403, { error: { code: 403, message: "synthetic: forbidden" } });
+  if (googleMode === "slow") await new Promise((r) => setTimeout(r, 15_000));
+  if (googleMode === "bad") return send(res, 200, { rows: [{ keys: ["not-a-day"], clicks: 1, impressions: 1 }] });
+  if (googleMode === "empty") return send(res, 200, {});
+  const ai = body.scope === "generativeAi";
+  // Finalized data lags: nothing for the last two days; every ninth day has no AI impressions, so no row.
+  const rows = days(body.startDate, body.endDate).slice(0, -1)
+    .map((d, i) => ({ d, i }))
+    .filter(({ i }) => !ai || i % 9 !== 4)
+    .map(({ d, i }) => {
+      const impressions = ai ? (googleMode === "over" ? 900 : 5 + (i % 7)) : 60 + (i % 11);
+      const clicks = ai ? i % 3 === 0 ? 1 : 0 : 4 + (i % 3);
+      return { keys: [d], clicks, impressions, ctr: clicks / impressions, ...(ai ? {} : { position: 12 }) };
+    });
+  return send(res, 200, { rows, responseAggregationType: "byProperty" });
+}
+
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url ?? "/", `http://127.0.0.1:${PORT}`);
   console.log(`${new Date().toISOString()} ${req.method} ${url.pathname}`);
@@ -92,6 +161,13 @@ const server = http.createServer(async (req, res) => {
   for await (const chunk of req) raw += chunk;
   let body = {};
   try { body = raw ? JSON.parse(raw) : {}; } catch { /* leave empty */ }
+
+  if (url.pathname.startsWith("/__google/")) return googleEndpoint(url, body, res);
+  if (url.pathname === "/__mock/google-mode" && req.method === "POST") { googleMode = url.searchParams.get("mode") ?? "ok"; return send(res, 200, { mode: googleMode }); }
+  if (url.pathname === "/__mock/pull-storage" && req.method === "POST") { pullStorage = url.searchParams.get("mode") ?? "present"; return send(res, 200, { mode: pullStorage }); }
+  if (url.pathname === "/__mock/pull-reset" && req.method === "POST") { pullDb = undefined; return send(res, 200, { cleared: true }); }
+  if (url.pathname === "/__mock/pull-sql" && req.method === "POST") { if (!pullDb) await freshPullDb(); await pullDb.exec(body.sql); return send(res, 200, { done: true }); }
+  if (/^\/rest\/v1\/(rpc\/)?wi_google_(daily|pull_state|claim_pull|apply_pull)$/.test(url.pathname)) return pullEndpoint(req, url, body, res);
 
   if (url.pathname === "/auth/v1/token" && req.method === "POST") {
     const grant = url.searchParams.get("grant_type");
