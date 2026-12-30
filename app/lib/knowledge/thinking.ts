@@ -11,13 +11,22 @@ export type ThinkingEntry = {
 
 export const THINKING_ARTICLES: ThinkingEntry[] = [
   {
+    href: "/thinking/customer-architecture-intelligent-simplicity",
+    category: "Business Architecture",
+    number: "015",
+    title: "Customer Architecture: When Complexity Is Cheap, Simplicity Becomes the Competitive Advantage",
+    standfirst: "Building something has never been easier. Getting a customer to actually use it has never been more important. The week after the day I built something is what this is about.",
+    date: "December 30, 2026",
+    featured: true,
+  },
+  {
     href: "/thinking/business-ai-agent-readiness-security",
     category: "Business Architecture",
     number: "014",
     title: "Is Your Business Ready for AI Agents? The Security Dilemma Nobody Expected",
     standfirst: "AI agents are changing how businesses are discovered and evaluated. But what happens when the systems designed to protect your business prevent those agents from accessing it?",
     date: "November 15, 2026",
-    featured: true,
+    featured: false,
   },
   {
     href: "/thinking/your-next-customer-might-not-be-human",
