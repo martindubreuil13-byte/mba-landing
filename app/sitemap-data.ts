@@ -39,6 +39,7 @@ const publicRoutes = [
   "/thinking/architecting-intelligence",
   "/thinking/anticipatory-business-architecture",
   "/thinking/your-next-customer-might-not-be-human",
+  "/thinking/customer-architecture-intelligent-simplicity",
   "/thinking/business-ai-agent-readiness-security",
   "/answers",
   "/answers/what-is-business-architecture",

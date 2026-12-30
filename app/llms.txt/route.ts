@@ -22,6 +22,7 @@ Principal: Martin Dubreuil
 - [Anonymized business cases](${SITE_URL}/cases)
 - [Knowledge Hub: questions and answers, essays and site search](${SITE_URL}/knowledge)
 - [Thinking and perspectives](${SITE_URL}/thinking)
+- [Customer Architecture: When Complexity Is Cheap, Simplicity Becomes the Competitive Advantage](${SITE_URL}/thinking/customer-architecture-intelligent-simplicity): A firsthand NEST example of designing value around the customer, reducing friction, adoption and willingness to pay.
 - [Answers to common business questions](${SITE_URL}/answers)
 - [How do I start a consulting business after years in corporate? Choosing what to consult on, designing a first offer and building a business that fits](${SITE_URL}/answers/how-to-start-a-consulting-business-after-corporate)
 - [How do I reach more potential customers? Why reaching more people takes more than posting more content: attention, interest and permission-based relationships](${SITE_URL}/answers/how-to-reach-more-potential-customers)

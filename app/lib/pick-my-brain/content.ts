@@ -348,6 +348,19 @@ export const STATIC_DISCOVERY_RECORDS: DiscoveryRecord[] = [
 
   // THINKING
   {
+    href: "/thinking/customer-architecture-intelligent-simplicity",
+    type: "Thinking",
+    title: "Customer Architecture: When Complexity Is Cheap, Simplicity Becomes the Competitive Advantage",
+    description: "A first-hand NEST example of designing value around customer reality, reducing friction, simplifying adoption and testing willingness to pay.",
+    intents: [
+      "What is Customer Architecture?",
+      "How do I make AI software simple for small businesses?",
+      "Why is my product difficult for customers to adopt?",
+      "How do I design a product customers will use and pay for?",
+    ],
+    topics: ["customer architecture", "simplicity", "AI", "product adoption", "friction", "value delivery", "willingness to pay", "business architecture"],
+  },
+  {
     href: "/thinking/business-ai-agent-readiness-security",
     type: "Thinking",
     title: "Is Your Business Ready for AI Agents? The Security Dilemma Nobody Expected",
