@@ -9,6 +9,11 @@ import { FakeDb } from "@/app/lib/test/fake-supabase";
  * The database is an in-memory stand-in; nothing here touches a real project.
  */
 const db = vi.hoisted(() => ({ current: null as unknown as { client: () => unknown } }));
+vi.mock("next/font/google", () => ({
+  DM_Sans: () => ({ variable: "dm-sans" }),
+  Inter: () => ({ variable: "inter" }),
+  Space_Grotesk: () => ({ variable: "space-grotesk" }),
+}));
 vi.mock("server-only", () => ({}));
 vi.mock("@/app/lib/supabase/service", () => ({
   getServiceClient: () => ({ ...(db.current.client() as object), storage: { from: () => ({ getPublicUrl: (path: string) => ({ data: { publicUrl: `https://covers.test/${path}` } }) }) } }),

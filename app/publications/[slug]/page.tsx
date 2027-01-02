@@ -1,3 +1,6 @@
+import { DM_Sans, Inter, Space_Grotesk } from "next/font/google";
+import home from "@/app/components/home/home.module.css";
+import styles from "./publication2027.module.css";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Navigation from "@/app/components/Navigation";
@@ -7,6 +10,10 @@ import { getPublishedPublicationBySlug } from "@/app/lib/publications/queries";
 import { buildBookJsonLd, publicationUrl } from "@/app/components/publications/book-structured-data";
 import { bookTitle, concise } from "@/app/lib/library/discovery";
 import { createPageMetadata, serializeJsonLd } from "@/app/lib/seo";
+
+const display = Space_Grotesk({ subsets: ["latin"], variable: "--display-face" });
+const label = Inter({ subsets: ["latin"], variable: "--label-face" });
+const body = DM_Sans({ subsets: ["latin"], variable: "--body-face" });
 
 export const dynamic = "force-dynamic";
 
@@ -40,7 +47,7 @@ export default async function PublicationPage({ params }: Props) {
   if (!publication) notFound();
 
   return (
-    <>
+    <div className={`${home.home} ${styles.frame} ${display.variable} ${label.variable} ${body.variable}`}>
       <PageStructuredData
         name={bookTitle(publication)}
         description={concise(publication.introduction)}
@@ -56,6 +63,6 @@ export default async function PublicationPage({ params }: Props) {
         <PublicationDetail publication={publication} />
         <div className="h-16 md:h-24" />
       </main>
-    </>
+    </div>
   );
 }
