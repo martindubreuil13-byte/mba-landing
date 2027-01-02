@@ -12,6 +12,7 @@ const publicRoutes = [
   "/work",
   ...PROGRAMS.map(programPath),
   "/martin",
+  "/martin/read",
   "/cases",
   "/cases/kill-it",
   "/cases/find-it",
