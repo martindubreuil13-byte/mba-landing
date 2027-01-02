@@ -60,16 +60,16 @@ export default function SlotPicker({ load, timeZone, value, onChange, hour12 = t
   const arrow = `grid h-11 w-11 place-items-center text-[#1a1816]/60 transition hover:text-[#6b1f1f] disabled:opacity-20 ${focusRing}`;
 
   return (
-    <div className="grid gap-12 md:grid-cols-[minmax(0,1fr)_240px] md:gap-16">
+    <div data-booking-picker className="grid gap-12 md:grid-cols-[minmax(0,1fr)_240px] md:gap-16">
       <div>
-        <div className="mb-8 flex items-end justify-between">
+        <div data-picker-month className="mb-8 flex items-end justify-between">
           <h2 className="whitespace-nowrap text-3xl font-light tracking-tight md:text-4xl" aria-live="polite">{MONTH_NAMES[m - 1]} <span className="text-[#1a1816]/30">{y}</span></h2>
           <div className="-mr-3 flex">
             <button type="button" aria-label="Previous month" disabled={!canGoBack} onClick={() => setYm(monthShift(ym, -1))} className={arrow}><ChevronLeft aria-hidden className="h-5 w-5" strokeWidth={1.25} /></button>
             <button type="button" aria-label="Next month" disabled={ym >= lastYm} onClick={() => setYm(monthShift(ym, 1))} className={arrow}><ChevronRight aria-hidden className="h-5 w-5" strokeWidth={1.25} /></button>
           </div>
         </div>
-        <div className="grid grid-cols-7 border-b border-[#1a1816]/[.12] pb-3 text-center text-[10px] uppercase tracking-[.26em] text-[#1a1816]/40">{WEEKDAYS.map((d) => <div key={d}>{d}</div>)}</div>
+        <div data-picker-week className="grid grid-cols-7 border-b border-[#1a1816]/[.12] pb-3 text-center text-[10px] uppercase tracking-[.26em] text-[#1a1816]/40">{WEEKDAYS.map((d) => <div key={d}>{d}</div>)}</div>
         <div className={`grid grid-cols-7 transition-opacity duration-300 ${state === "loading" ? "opacity-40" : "opacity-100"}`} aria-busy={state === "loading"}>
           {cells.map((d, i) => {
             if (!d) return <div key={`b${i}`} />;
@@ -77,11 +77,11 @@ export default function SlotPicker({ load, timeZone, value, onChange, hour12 = t
             const selected = d === date;
             const available = n > 0 && d >= today;
             return (
-              <div key={d} className="grid place-items-center py-1.5 md:py-2">
+              <div key={d} data-picker-cell className="grid place-items-center py-1.5 md:py-2">
                 <button type="button" disabled={!available} aria-pressed={selected}
                   aria-label={`${formatDateLong(localToInstant(d, "12:00", timeZone), timeZone)}${available ? `, ${n} ${n === 1 ? "time" : "times"} available` : ", unavailable"}`}
                   onClick={() => setDate(d)}
-                  className={`relative grid h-11 w-11 place-items-center rounded-full text-[15px] tabular-nums transition duration-200 md:h-12 md:w-12 ${focusRing} ${selected ? "bg-[#6b1f1f]/[.07] text-[#6b1f1f] ring-1 ring-[#6b1f1f]" : available ? "text-[#1a1816] hover:ring-1 hover:ring-[#6b1f1f]/40" : "text-[#1a1816]/20"}`}>
+                  data-picker-day className={`relative grid h-11 w-11 place-items-center rounded-full text-[15px] tabular-nums transition duration-200 md:h-12 md:w-12 ${focusRing} ${selected ? "bg-[#6b1f1f]/[.07] text-[#6b1f1f] ring-1 ring-[#6b1f1f]" : available ? "text-[#1a1816] hover:ring-1 hover:ring-[#6b1f1f]/40" : "text-[#1a1816]/20"}`}>
                   {Number(d.slice(8))}
                   {available && !selected && <span aria-hidden className="absolute bottom-1.5 h-[3px] w-[3px] rounded-full bg-[#6b1f1f]" />}
                   {d === today && !available && <span aria-hidden className="absolute bottom-1.5 h-px w-3 bg-[#1a1816]/25" />}
@@ -98,7 +98,7 @@ export default function SlotPicker({ load, timeZone, value, onChange, hour12 = t
         )}
       </div>
 
-      <div className="min-h-[120px] md:border-l md:border-[#1a1816]/[.12] md:pl-10" aria-live="polite">
+      <div data-picker-times className="min-h-[120px] md:border-l md:border-[#1a1816]/[.12] md:pl-10" aria-live="polite">
         {!date && state !== "error" && <p className="pt-2 text-sm italic text-[#1a1816]/45">{state === "loading" ? "Checking availability…" : "Choose a day to see the times."}</p>}
         {date && (() => {
           const noon = localToInstant(date, "12:00", timeZone);
@@ -108,12 +108,12 @@ export default function SlotPicker({ load, timeZone, value, onChange, hour12 = t
               <p className={label}>{WEEKDAY_NAMES[p.weekday]}</p>
               <p className="mt-1 text-2xl font-light tracking-tight">{MONTH_NAMES[p.month - 1]} {p.day}</p>
               <p className="sr-only">{formatDateLong(noon, timeZone)}</p>
-              <div role="group" aria-label="Available times" className="mt-6 flex max-h-[440px] flex-col overflow-y-auto border-t border-[#1a1816]/[.12]">
+              <div role="group" aria-label="Available times" data-picker-slots className="mt-6 flex max-h-[440px] flex-col overflow-y-auto border-t border-[#1a1816]/[.12]">
                 {dayTimes.map((s) => {
                   const on = s.startUtc === value;
                   return (
                     <button key={s.startUtc} type="button" aria-pressed={on} onClick={() => onChange(s.startUtc)}
-                      className={`group relative flex items-center justify-between border-b border-[#1a1816]/[.12] py-4 pl-4 pr-2 text-left text-[15px] tabular-nums tracking-wide transition duration-200 ${focusRing} ${on ? "text-[#6b1f1f]" : "text-[#1a1816]/80 hover:text-[#6b1f1f]"}`}>
+                      data-picker-slot className={`group relative flex items-center justify-between border-b border-[#1a1816]/[.12] py-4 pl-4 pr-2 text-left text-[15px] tabular-nums tracking-wide transition duration-200 ${focusRing} ${on ? "text-[#6b1f1f]" : "text-[#1a1816]/80 hover:text-[#6b1f1f]"}`}>
                       <span aria-hidden className={`absolute left-0 top-1/2 h-5 w-[2px] -translate-y-1/2 bg-[#6b1f1f] transition-opacity duration-200 ${on ? "opacity-100" : "opacity-0 group-hover:opacity-40"}`} />
                       <span>{formatTime(Date.parse(s.startUtc), timeZone, hour12)}</span>
                       <span aria-hidden className={`text-xs transition-opacity duration-200 ${on ? "opacity-100" : "opacity-0 group-hover:opacity-60"}`}>{on ? "Selected" : "→"}</span>

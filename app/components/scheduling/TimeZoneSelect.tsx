@@ -4,7 +4,7 @@ import { FALLBACK_TIME_ZONES, zoneOffsetLabel } from "@/app/lib/scheduling/timez
 import { focusRing, label } from "./ui";
 
 /** IANA zone picker. The visitor's zone is detected by the parent; this lets them change it. */
-export default function TimeZoneSelect({ value, onChange, id = "tz" }: { value: string; onChange: (tz: string) => void; id?: string }) {
+export default function TimeZoneSelect({ value, onChange, id = "tz", instant }: { value: string; onChange: (tz: string) => void; id?: string; instant?: number | null }) {
   const zones = useMemo(() => {
     let all: string[] = FALLBACK_TIME_ZONES;
     try { const intl = Intl as unknown as { supportedValuesOf?: (k: string) => string[] }; if (intl.supportedValuesOf) all = intl.supportedValuesOf("timeZone"); } catch { /* keep the fallback list */ }
@@ -12,7 +12,10 @@ export default function TimeZoneSelect({ value, onChange, id = "tz" }: { value: 
   }, [value]);
   // Read the clock after mount so server and browser markup agree.
   const [offset, setOffset] = useState("");
-  useEffect(() => { setOffset(zoneOffsetLabel(Date.now(), value)); }, [value]);
+  useEffect(() => {
+    const timer = window.setTimeout(() => setOffset(zoneOffsetLabel(instant ?? Date.now(), value)), 0);
+    return () => window.clearTimeout(timer);
+  }, [value, instant]);
   return (
     <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
       <label htmlFor={id} className={label}>Time zone</label>
