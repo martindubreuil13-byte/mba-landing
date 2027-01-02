@@ -31,9 +31,9 @@ export default function Footer() {
 
   return (
     <>
-    {/* Pick My Brain lives on the Knowledge Hub; other pages invite visitors there, except the focused Let’s Talk contact page.
+    {/* Pick My Brain lives on the Knowledge Hub; other pages invite visitors there, except the focused Let’s Talk contact page and My Story/reading destination.
         Keep the private question dialog at its existing address for pages that do not mount their own. */}
-    {pathname !== "/knowledge" && pathname !== "/lets-talk" && <PickMyBrainInvitation withAsk={!PAGES_WITH_OWN_ASK.has(pathname)} />}
+    {pathname !== "/knowledge" && pathname !== "/lets-talk" && pathname !== "/martin" && pathname !== "/martin/read" && <PickMyBrainInvitation withAsk={!PAGES_WITH_OWN_ASK.has(pathname)} />}
     {!PAGES_WITH_OWN_ASK.has(pathname) && <AskDialog />}
     <footer className="w-full bg-[#f5f1ed] text-[#1a1816]">
       <div className="px-6 md:px-12 lg:px-16 py-6 md:py-5">

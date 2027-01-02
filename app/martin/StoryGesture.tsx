@@ -33,6 +33,15 @@ function routePoint(j:number,p:number):Point {
 }
 const routePaths=lines.map(j=>plot(p=>routePoint(j,p)));
 
+/** A fragment of the same fingerprint as the final signature. Immediate, finite,
+ * static already in the HTML for reduced-motion/no-script visitors. */
+export function PortraitTrace(){
+  return <svg className={styles.portraitTrace} aria-hidden="true" focusable="false" viewBox="-255 -255 510 510" fill="none" strokeLinecap="round">
+    {lines.filter(j=>j%2===0).map(j=><path key={j} pathLength={1} d={plot(p=>printPoint(j,.06+.78*p))}
+      stroke={tones[j%5]} strokeWidth={1.38+1.32*(1-j/20)} opacity={.8-.1*cos(j/20*8)} style={{animationDelay:`${j*17}ms`}} />)}
+  </svg>;
+}
+
 export function StoryGesture() {
   const ref=useRef<SVGSVGElement>(null);
   useEffect(()=>{
@@ -77,9 +86,16 @@ export function ReaderThreads(){
     frame=requestAnimationFrame(draw);
     return ()=>{finish();clearUnlessReturning();};
   },[]);
-  return <div className={styles.threadBox}><svg className={styles.threads} ref={ref} aria-hidden="true" focusable="false" viewBox="0 0 100 300" preserveAspectRatio="none" fill="none">
-    {routePaths.map((d,j)=><path key={j} d={d} stroke={tones[j%5]} opacity=".72" strokeWidth="1.1" vectorEffect="non-scaling-stroke" />)}
-  </svg></div>;
+  return <div className={styles.threadBox}>
+    <svg className={styles.threads} ref={ref} aria-hidden="true" focusable="false" viewBox="0 0 100 300" preserveAspectRatio="none" fill="none">
+      {routePaths.map((d,j)=><path key={j} d={d} stroke={tones[j%5]} opacity=".72" strokeWidth="1.1" vectorEffect="non-scaling-stroke" />)}
+    </svg>
+    <svg className={styles.mobileThreads} aria-hidden="true" focusable="false" viewBox="29 0 242 105" preserveAspectRatio="none" fill="none">
+      <g transform="translate(300 0) rotate(90)">
+        {routePaths.map((d,j)=><path key={j} d={d} stroke={tones[j%5]} opacity=".72" strokeWidth=".84" pathLength={1} style={{animationDelay:`${j*13}ms`}}/>)}
+      </g>
+    </svg>
+  </div>;
 }
 
 /** Navigation back to My Story preserves the previous reading position. No motion blocks reading. */
