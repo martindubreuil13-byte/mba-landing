@@ -9,7 +9,8 @@ import { readFirstTouch } from "@/app/lib/first-touch";
 import { PROGRAMS, bespokeFollowUp, ctaExplainer, formatPrice, type ServiceProgram } from "@/app/lib/service-programs/catalog";
 import Navigation from "@/app/components/Navigation";
 import { intelligenceHeaders } from "@/app/lib/intelligence/client";
-import { INTRO_BOOKING_MINUTES, introBookingPath } from "@/app/lib/booking";
+import TalkOpening from "./TalkOpening";
+import styles from "./talk.module.css";
 import InquiryBookingCta from "@/app/components/programs/InquiryBookingCta";
 
 const SITUATIONS = [
@@ -39,8 +40,6 @@ const SITUATIONS = [
     subtitle: "That's probably worth a conversation too.",
   },
 ];
-
-const CHOICE = "flex min-h-12 items-center justify-center border border-[#6b1f1f] px-6 py-3 text-center text-xs font-semibold uppercase tracking-[.2em] transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6b1f1f]";
 
 const noopSubscribe = () => () => {};
 // "/lets-talk#write" opens the message form directly (used where no booking time suits a visitor).
@@ -89,7 +88,7 @@ export default function LetsTalkPage() {
   useEffect(() => {
     if (writing && conversationRef.current) {
       setTimeout(() => {
-        conversationRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+        conversationRef.current?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
       }, 100);
     }
   }, [writing]);
@@ -98,7 +97,7 @@ export default function LetsTalkPage() {
   useEffect(() => {
     if (submitStatus === "success" && successRef.current) {
       setTimeout(() => {
-        successRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+        successRef.current?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
       }, 300);
     }
   }, [submitStatus]);
@@ -184,40 +183,14 @@ export default function LetsTalkPage() {
       {/* PAGE PADDING */}
       <div className="h-16" />
 
-      <main data-progressive-reveal className="w-full bg-white text-[#1a1816]">
+      <main data-progressive-reveal className="w-full bg-[#faf8f3] text-[#33101e]">
 
-        {!program && (
-          <>
-        {/* ============================================================
-            OPENING — book, or write
-        */}
-        <section className="w-full px-6 md:px-12 lg:px-16 py-10 md:py-20">
-          <div className="max-w-5xl">
-            <p className="text-xs tracking-widest uppercase text-[#6b1f1f] font-semibold mb-4">Conversation</p>
-            <h1 className="text-5xl md:text-6xl font-light leading-tight tracking-tight">Let's talk.</h1>
-            <p className="mt-4 text-xl md:text-2xl font-light leading-snug">
-              You don't need to have it figured out. <span className="text-[#6b1f1f]">That's rather the point.</span>
-            </p>
-            <div className="mt-8 grid gap-4 md:mt-12 md:grid-cols-2 md:gap-6">
-              <div className="flex flex-col border border-[#1a1816]/15 bg-[#f5f1ed]/60 p-6 md:p-8">
-                <h2 className="text-2xl md:text-3xl font-light">Book a conversation</h2>
-                <p className="mt-3 flex-grow text-base leading-relaxed text-[#1a1816]/70">
-                  A complimentary {INTRO_BOOKING_MINUTES}-minute general introduction on Zoom. Choose from the times currently open.
-                </p>
-                <a href={introBookingPath()} className={`mt-6 bg-[#6b1f1f] text-white hover:bg-[#561919] ${CHOICE}`}>See available times</a>
-              </div>
-              <div className="flex flex-col border border-[#1a1816]/15 p-6 md:p-8">
-                <h2 className="text-2xl md:text-3xl font-light">Send a message</h2>
-                <p className="mt-3 flex-grow text-base leading-relaxed text-[#1a1816]/70">
-                  Prefer to write first, or no time that suits you? I'll read it and get back to you personally within 48 hours.
-                </p>
-                <a href="#write" onClick={() => setChosenToWrite(true)} className={`mt-6 text-[#6b1f1f] hover:bg-[#6b1f1f] hover:text-white ${CHOICE}`}>Write a message</a>
-              </div>
-            </div>
-          </div>
-        </section>
-          </>
-        )}
+        {!program && <TalkOpening onWrite={() => setChosenToWrite(true)} />}
+        <noscript>
+          <section id="write" className="px-6 py-12 text-lg">
+            <p>You can write directly to <a className="underline" href="mailto:martin@mindrasolutions.com">martin@mindrasolutions.com</a>. I&rsquo;ll reply personally within 48 hours.</p>
+          </section>
+        </noscript>
 
         {/* ============================================================
             FORM
@@ -227,40 +200,40 @@ export default function LetsTalkPage() {
           <motion.section
             id="write"
             ref={conversationRef}
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.3 }}
-            className={`w-full px-6 md:px-12 lg:px-16 border-t border-[#1a1816]/8 py-12 md:py-20 scroll-mt-16`}
+            className={`${styles.formSurface} w-full px-6 md:px-12 lg:px-16 border-t border-[#33101e]/8 py-12 md:py-20 scroll-mt-16`}
           >
             <div className="max-w-3xl">
 
               {program && (
                 <>
-                  <p className="text-xs tracking-widest uppercase text-[#6b1f1f] font-semibold mb-4">Conversation</p>
+                  <p className="text-xs tracking-widest uppercase text-[#702244] font-semibold mb-4">Conversation</p>
                   <h1 className="text-4xl md:text-5xl font-light leading-tight tracking-tight mb-10">Let&rsquo;s talk.</h1>
                 </>
               )}
               {program && (
-                <div className="mb-12 border-l-2 border-[#6b1f1f] pl-5">
-                  <p className="text-xs tracking-widest uppercase text-[#6b1f1f] font-semibold mb-2">Your inquiry is about</p>
+                <div className="mb-12 border-l-2 border-[#702244] pl-5">
+                  <p className="text-xs tracking-widest uppercase text-[#702244] font-semibold mb-2">Your inquiry is about</p>
                   <p className="text-xl md:text-2xl font-light leading-snug">
                     {program.name}
                   </p>
-                  <p className="mt-1 text-base text-[#1a1816]/70">
+                  <p className="mt-1 text-base text-[#33101e]/70">
                     {formatPrice(program)} · {program.duration}
                   </p>
-                  <p className="mt-3 text-base text-[#1a1816]/70">
-                    <span className="font-medium text-[#1a1816]">{ctaExplainer()}</span>
+                  <p className="mt-3 text-base text-[#33101e]/70">
+                    <span className="font-medium text-[#33101e]">{ctaExplainer()}</span>
                     {bespokeFollowUp(program) ? ` ${bespokeFollowUp(program)}` : " Send a few lines and I\u2019ll reply to confirm this is the right starting point and what happens next."}
                   </p>
-                  <Link href={`/work#program-${program.number}`} className="mt-3 inline-flex min-h-11 items-center text-sm text-[#1a1816]/70 underline underline-offset-4 hover:text-[#6b1f1f]">
+                  <Link href={`/work#program-${program.number}`} className="mt-3 inline-flex min-h-11 items-center text-sm text-[#33101e]/70 underline underline-offset-4 hover:text-[#702244]">
                     Not the right one? Back to the eight programs
                   </Link>
                 </div>
               )}
 
               {!program && (
-                <div className="mb-10 space-y-3 text-lg leading-relaxed text-[#1a1816]/70">
+                <div className="mb-10 space-y-3 text-lg leading-relaxed text-[#33101e]/70">
                   <p>You don't need to prepare a pitch or have all the answers. Tell me where you are, what you're trying to do, and what's getting in the way.</p>
                   <p>Then we'll have a conversation. Entrepreneur to entrepreneur. It may lead to working together. It may not. Either way, it'll be a good conversation.</p>
                 </div>
@@ -276,7 +249,7 @@ export default function LetsTalkPage() {
 
                 {!program && (
                   <div>
-                    <label htmlFor="situation" className="text-sm tracking-widest uppercase text-[#1a1816]/50 font-medium">
+                    <label htmlFor="situation" className="text-sm tracking-widest uppercase text-[#33101e]/50 font-medium">
                       Where are you right now?
                     </label>
                     <select
@@ -285,19 +258,19 @@ export default function LetsTalkPage() {
                       required
                       value={selectedSituation ?? ""}
                       onChange={(e) => setSelectedSituation(Number(e.target.value) || null)}
-                      className="w-full mt-2 border-b-2 border-[#1a1816]/20 bg-transparent text-lg text-[#1a1816] focus:outline-none focus:border-[#6b1f1f] py-2 transition"
+                      className="w-full mt-2 border-b-2 border-[#33101e]/20 bg-transparent text-lg text-[#33101e] focus:outline-none focus:border-[#702244] py-2 transition"
                       disabled={isSubmitting}
                     >
                       <option value="">Choose one</option>
                       {SITUATIONS.map((s) => <option key={s.id} value={s.id}>{s.title}</option>)}
                     </select>
-                    {selectedSituation && <p className="mt-2 text-sm text-[#1a1816]/60">{SITUATIONS.find((s) => s.id === selectedSituation)?.subtitle}</p>}
+                    {selectedSituation && <p className="mt-2 text-sm text-[#33101e]/60">{SITUATIONS.find((s) => s.id === selectedSituation)?.subtitle}</p>}
                   </div>
                 )}
 
                 {/* NAME FIELD */}
                 <div>
-                  <label htmlFor="name" className="text-sm tracking-widest uppercase text-[#1a1816]/50 font-medium">
+                  <label htmlFor="name" className="text-sm tracking-widest uppercase text-[#33101e]/50 font-medium">
                     Name
                   </label>
                   <input
@@ -307,14 +280,14 @@ export default function LetsTalkPage() {
                     value={formData.name}
                     onChange={handleInputChange}
                     placeholder=""
-                    className="w-full mt-2 border-b-2 border-[#1a1816]/20 bg-transparent text-lg leading-relaxed text-[#1a1816] placeholder-[#1a1816]/30 focus:outline-none focus:border-[#6b1f1f] py-2 transition"
+                    className="w-full mt-2 border-b-2 border-[#33101e]/20 bg-transparent text-lg leading-relaxed text-[#33101e] placeholder-[#33101e]/30 focus:outline-none focus:border-[#702244] py-2 transition"
                     disabled={isSubmitting}
                   />
                 </div>
 
                 {/* EMAIL FIELD */}
                 <div>
-                  <label htmlFor="email" className="text-sm tracking-widest uppercase text-[#1a1816]/50 font-medium">
+                  <label htmlFor="email" className="text-sm tracking-widest uppercase text-[#33101e]/50 font-medium">
                     Email
                   </label>
                   <input
@@ -324,14 +297,14 @@ export default function LetsTalkPage() {
                     value={formData.email}
                     onChange={handleInputChange}
                     placeholder=""
-                    className="w-full mt-2 border-b-2 border-[#1a1816]/20 bg-transparent text-lg leading-relaxed text-[#1a1816] placeholder-[#1a1816]/30 focus:outline-none focus:border-[#6b1f1f] py-2 transition"
+                    className="w-full mt-2 border-b-2 border-[#33101e]/20 bg-transparent text-lg leading-relaxed text-[#33101e] placeholder-[#33101e]/30 focus:outline-none focus:border-[#702244] py-2 transition"
                     disabled={isSubmitting}
                   />
                 </div>
 
                 {/* MESSAGE FIELD */}
                 <div>
-                  <label htmlFor="message" className="text-sm tracking-widest uppercase text-[#1a1816]/50 font-medium">
+                  <label htmlFor="message" className="text-sm tracking-widest uppercase text-[#33101e]/50 font-medium">
                     What are you trying to figure out?
                   </label>
                   <textarea
@@ -341,7 +314,7 @@ export default function LetsTalkPage() {
                     onChange={handleInputChange}
                     placeholder=""
                     rows={6}
-                    className="w-full mt-2 border-b-2 border-[#1a1816]/20 bg-transparent text-lg leading-relaxed text-[#1a1816] placeholder-[#1a1816]/30 focus:outline-none focus:border-[#6b1f1f] py-2 transition resize-none"
+                    className="w-full mt-2 border-b-2 border-[#33101e]/20 bg-transparent text-lg leading-relaxed text-[#33101e] placeholder-[#33101e]/30 focus:outline-none focus:border-[#702244] py-2 transition resize-none"
                     disabled={isSubmitting}
                   />
                 </div>
@@ -352,7 +325,7 @@ export default function LetsTalkPage() {
                     role="alert"
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
-                    className="p-4 border-l-2 border-[#6b1f1f]/30 bg-[#6b1f1f]/5 text-[#6b1f1f] text-sm"
+                    className="p-4 border-l-2 border-[#702244]/30 bg-[#702244]/5 text-[#702244] text-sm"
                   >
                     {errorMessage}
                   </motion.div>
@@ -364,7 +337,7 @@ export default function LetsTalkPage() {
                     type="submit"
                     disabled={isSubmitting}
                     whileHover={!isSubmitting ? { x: 2 } : {}}
-                    className="text-sm font-semibold tracking-widest uppercase text-[#6b1f1f] border-b-2 border-[#6b1f1f] pb-1 transition-all hover:border-[#6b1f1f]/60 disabled:opacity-60"
+                    className="text-sm font-semibold tracking-widest uppercase text-[#702244] border-b-2 border-[#702244] pb-1 transition-all hover:border-[#702244]/60 disabled:opacity-60"
                   >
                     {isSubmitting ? "Sending..." : "START THE CONVERSATION →"}
                   </motion.button>
@@ -373,13 +346,13 @@ export default function LetsTalkPage() {
               </form>
 
               {/* DIRECT EMAIL OPTION */}
-              <div className="mt-16 pt-12 border-t border-[#1a1816]/8">
-                <p className="text-sm text-[#1a1816]/50 mb-3">
+              <div className="mt-16 pt-12 border-t border-[#33101e]/8">
+                <p className="text-sm text-[#33101e]/50 mb-3">
                   Prefer email?
                 </p>
                 <a
                   href="mailto:martin@mindrasolutions.com"
-                  className="text-sm font-semibold tracking-widest uppercase text-[#6b1f1f] border-b-2 border-[#6b1f1f] pb-1 hover:border-[#6b1f1f]/60 transition inline-block"
+                  className="text-sm font-semibold tracking-widest uppercase text-[#702244] border-b-2 border-[#702244] pb-1 hover:border-[#702244]/60 transition inline-block"
                 >
                   martin@mindrasolutions.com
                 </a>
@@ -399,7 +372,7 @@ export default function LetsTalkPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.3 }}
-            className="w-full px-6 md:px-12 lg:px-16 py-32 md:py-44 border-t border-[#1a1816]/8 scroll-mt-32"
+            className="w-full px-6 md:px-12 lg:px-16 py-32 md:py-44 border-t border-[#33101e]/8 scroll-mt-32"
           >
             <div className="max-w-3xl">
 
@@ -409,22 +382,22 @@ export default function LetsTalkPage() {
                 transition={{ duration: 0.8 }}
                 className="space-y-6"
               >
-                <p className="text-5xl md:text-6xl lg:text-7xl font-light leading-tight text-[#1a1816] mb-8">
+                <p className="text-5xl md:text-6xl lg:text-7xl font-light leading-tight text-[#33101e] mb-8">
                   Got it.
                 </p>
 
-                <p className="text-lg md:text-xl leading-relaxed text-[#1a1816]/70">
+                <p className="text-lg md:text-xl leading-relaxed text-[#33101e]/70">
                   Thanks for reaching out.
                 </p>
 
-                <p className="text-lg md:text-xl leading-relaxed text-[#1a1816]/70">
+                <p className="text-lg md:text-xl leading-relaxed text-[#33101e]/70">
                   I'll read what you sent and get back to you personally within 48 hours.
                 </p>
 
                 <InquiryBookingCta programSlug={program?.slug ?? null} autoReplySent={autoReplySent} bookingRef={bookingRef} />
 
-                <div className="border-t border-[#1a1816]/8 pt-8 mt-8">
-                  <p className="text-lg md:text-xl font-light leading-relaxed text-[#1a1816]">
+                <div className="border-t border-[#33101e]/8 pt-8 mt-8">
+                  <p className="text-lg md:text-xl font-light leading-relaxed text-[#33101e]">
                     Martin
                   </p>
                 </div>
@@ -443,7 +416,7 @@ export default function LetsTalkPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.5 }}
-            className="w-full px-6 md:px-12 lg:px-16 py-24 md:py-36 border-t border-[#1a1816]/8"
+            className="w-full px-6 md:px-12 lg:px-16 py-24 md:py-36 border-t border-[#33101e]/8"
           >
             <div className="max-w-3xl">
 
@@ -453,11 +426,11 @@ export default function LetsTalkPage() {
                 transition={{ duration: 0.8 }}
                 className="space-y-4"
               >
-                <p className="text-lg md:text-xl leading-relaxed text-[#1a1816]/60">
+                <p className="text-lg md:text-xl leading-relaxed text-[#33101e]/60">
                   You don't need a perfect idea.
                 </p>
 
-                <p className="text-lg md:text-xl leading-relaxed text-[#1a1816]/60">
+                <p className="text-lg md:text-xl leading-relaxed text-[#33101e]/60">
                   You need an honest place to start.
                 </p>
               </motion.div>
@@ -473,7 +446,7 @@ export default function LetsTalkPage() {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
             viewport={{ once: true, margin: "-50px" }}
-            className="w-full px-6 md:px-12 lg:px-16 py-40 md:py-56 border-t border-[#1a1816]/8"
+            className="w-full px-6 md:px-12 lg:px-16 py-40 md:py-56 border-t border-[#33101e]/8"
           >
             <div className="max-w-3xl">
 
@@ -483,11 +456,11 @@ export default function LetsTalkPage() {
                 transition={{ duration: 0.8, delay: 0.2 }}
                 className="space-y-4"
               >
-                <p className="text-lg md:text-xl leading-relaxed text-[#1a1816]/60">
+                <p className="text-lg md:text-xl leading-relaxed text-[#33101e]/60">
                   You don't need a perfect idea.
                 </p>
 
-                <p className="text-lg md:text-xl leading-relaxed text-[#1a1816]/60">
+                <p className="text-lg md:text-xl leading-relaxed text-[#33101e]/60">
                   You need an honest place to start.
                 </p>
               </motion.div>
