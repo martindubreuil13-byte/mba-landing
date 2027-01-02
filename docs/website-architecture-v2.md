@@ -1028,3 +1028,7 @@ The desktop Story portrait is deliberately smaller; the adjacent fingerprint beg
 ## Pick My Brain: Hub-only invitation (2027-01-02)
 
 Owner-selected Hub-only scope. The full search/invitation is rendered only by the Knowledge Hub; the shared footer no longer repeats the promotion. A single ordinary Knowledge Hub footer link also resolves older #pick-my-brain bookmarks without redirects or new analytics. Existing page-owned and footer-owned private #ask dialogs and previously offered private question links retain their behavior. Focused contact and Story pages do not advertise the private question. Navigation, footer privacy/preferences, Hub search, submission/privacy behavior and content discovery are unchanged.
+
+## 2027 Thinking index candidate (2027-01-02)
+
+Approved ivory folded lead essay presentation, finite decorative quotes, exact published lead extract keyed by its route with a separate editorial deck; future lead uses its title and standfirst. Actual lead number/date/title/author and full canonical archive preserved, including mobile show-all and direct links. No article edits, title/metadata changes, contextual pairing or backend changes. Local candidate only.
