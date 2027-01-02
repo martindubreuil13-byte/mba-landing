@@ -134,7 +134,19 @@ describe("Knowledge Hub", () => {
     expect(hub).toMatch(/<section id="pick-my-brain"[^>]*scroll-mt-/);
   });
 
-  it("offers one way to ask a question on every page: the page's own where it has one, otherwise the footer's", async () => {
+  it("keeps Let’s Talk focused on its contact actions without a Pick My Brain invitation", () => {
+    route.pathname = "/lets-talk";
+    const footer = renderToStaticMarkup(<Footer />);
+    expect(footer).not.toContain('id="pick-my-brain"');
+    expect(footer).not.toContain('href="/knowledge#pick-my-brain"');
+    expect(footer).not.toContain('href="#ask"');
+    expect(footer).toContain('<footer');
+    expect(footer).toContain('href="/lets-talk"');
+    // An existing private-question deep link still works, but is not advertised here.
+    expect(footer).toMatch(/<dialog[^>]* id="ask"/);
+  });
+
+  it("offers one way to ask a question on other pages: the page's own where it has one, otherwise the footer's", async () => {
     const own = (pathname: string) => { route.pathname = pathname; return renderToStaticMarkup(<Footer />); };
     for (const pathname of ["/answers", "/thinking"]) {
       const footer = own(pathname);

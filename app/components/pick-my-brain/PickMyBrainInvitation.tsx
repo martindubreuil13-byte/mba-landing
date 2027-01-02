@@ -4,7 +4,7 @@ import Link from "next/link";
 export const PICK_MY_BRAIN_HREF = "/knowledge#pick-my-brain";
 
 /**
- * Above the footer on every page except the homepage and the Knowledge Hub: a short invitation to the one Pick My Brain,
+ * Above the footer on every page except the homepage, the Knowledge Hub and Let’s Talk: a short invitation to the one Pick My Brain,
  * which is on the Knowledge Hub. It keeps the id "pick-my-brain", so old links such as /answers#pick-my-brain still land
  * on a way to the search rather than on nothing.
  *

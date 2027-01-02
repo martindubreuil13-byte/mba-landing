@@ -992,3 +992,7 @@ Local-only entry-page redesign based on the approved desktop/mobile Let’s Talk
 ## 2027 My Story and reading destination (2027-01-02)
 
 Local candidate from the approved 2027 handoff. The unedited square portrait and complete owner-approved story replace the earlier narrative; identity context, existing real paths and ProfilePage metadata are retained. See how I think opens /martin/read with three real destinations and decorative motion. LinkedIn is explicitly labeled personal profile pending confirmation of its Posts activity deep link; no social integration. No backend or production change.
+
+## Let’s Talk follow-up (2027-01-02)
+
+Owner-requested local follow-up: omit the shared Pick My Brain invitation only on `/lets-talk`. Preserve the contact page, booking and message paths, query parameters, footer links, and the existing private-question deep link. The Knowledge Hub and other pages remain unchanged. No inbound `/lets-talk#pick-my-brain` links are maintained in the site.
