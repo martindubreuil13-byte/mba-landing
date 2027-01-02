@@ -20,7 +20,7 @@ export default function ThinkingArchive(){
       {THINKING_ARTICLES.map((piece,i)=><li key={piece.href} data-more={i>=FIRST&&!expanded||undefined}>
         <Link href={piece.href} prefetch={false} className={styles.essayRow}>
           <span className={styles.issue}>{piece.number}</span>
-          <span><span className={styles.date}>{piece.date} <span aria-hidden="true">·</span> {piece.category}</span><span className={styles.essayTitle}>{piece.title}</span></span>
+          <span><span className={styles.date}>{i===0&&<>Leading here <span aria-hidden="true">·</span> </>}{piece.date} <span aria-hidden="true">·</span> {piece.category}</span><span className={styles.essayTitle}>{piece.title}</span></span>
           <ArrowRight aria-hidden="true" size={20} strokeWidth={1.5}/>
         </Link>
       </li>)}
