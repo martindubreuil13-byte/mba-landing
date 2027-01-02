@@ -4,8 +4,10 @@
 import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ACTION_CLASS, AskMartinForm, AskMartinSent, PRIVATE_NOTE, requestAsk, useAskMartin } from "@/app/components/pick-my-brain/AskMartin";
+import { Search } from "lucide-react";
+import hubStyles from "./knowledge/hub.module.css";
 import { useReady } from "@/app/components/knowledge/useReady";
 
 type Result = { href: string; type: string; title: string; description: string };
@@ -19,8 +21,7 @@ type State =
 
 const INITIAL_RESULTS = 3;
 const FIELD_LABEL = "Ask a question or type a topic";
-const HUB_PROMPT = "What are you trying to figure out?";
-const SHEET = "mt-8";
+const HUB_PROMPT = "What’s on your mind?";
 
 // Private or utility pages where a site-wide discovery prompt doesn't belong.
 const EXCLUDED_PREFIXES = ["/admin", "/contact", "/transition", "/book/", "/scheduling-preview", "/resources/business-idea-reality-check/result"];
@@ -41,6 +42,8 @@ export default function PickMyBrain({ variant = "site" }: { variant?: "site" | "
   const ask = useAskMartin();
   const ready = useReady();
   const hub = variant === "hub";
+  const reduce = useReducedMotion();
+  const resultMotion = hub && reduce ? { duration: 0 } : { duration: 0.4 };
 
   const inputRef = React.useRef<HTMLInputElement>(null);
 
@@ -126,7 +129,7 @@ export default function PickMyBrain({ variant = "site" }: { variant?: "site" | "
       onChange={(e) => setQuery(e.target.value)}
       placeholder={hub ? HUB_PROMPT : `${FIELD_LABEL}…`}
       className={`flex-1 min-w-0 w-full bg-transparent leading-relaxed text-[#1a1816] focus:outline-none [&::-webkit-search-cancel-button]:hidden ${
-        hub ? "peer py-2 pl-2 font-serif italic text-base min-[430px]:text-lg md:text-2xl xl:text-[1.65rem] caret-[#6b1f1f] placeholder:text-[#1a1816]/60 max-md:placeholder:text-[clamp(0.875rem,4.6vw,1.125rem)]" : "py-3 text-xl md:text-2xl font-light placeholder-[#1a1816]/30"
+        hub ? hubStyles.query : "py-3 text-xl md:text-2xl font-light placeholder-[#1a1816]/30"
       }`}
     />
   );
@@ -136,23 +139,14 @@ export default function PickMyBrain({ variant = "site" }: { variant?: "site" | "
       <label htmlFor="pick-my-brain-query" className="sr-only">
         {HUB_PROMPT}
       </label>
-      <div className="flex items-center gap-1 border-b border-[#1a1816]/25 md:gap-3 transition-[border-color,box-shadow] focus-within:border-[#6b1f1f] focus-within:shadow-[0_1px_0_0_#6b1f1f]">
-        <div className="relative flex min-w-0 flex-1">
-          {input}
-          {/* A waiting cursor while the line is empty and untouched; the browser's own takes over on focus. It blinks a few times, then rests. */}
-          <span aria-hidden="true" className="pointer-events-none absolute left-0 top-1/2 hidden h-[1.35em] w-0.5 -translate-y-1/2 bg-[#6b1f1f] text-lg peer-[:placeholder-shown:not(:focus)]:block motion-safe:animate-[caretBlink_1.1s_step-end_4] md:text-2xl" />
-        </div>
-        <button
-          type="submit"
-          aria-label="Search"
-          disabled={!ready || state.status === "searching"}
-          className="shrink-0 cursor-pointer px-1 py-2 font-serif text-2xl leading-none md:text-3xl text-[#6b1f1f] transition-transform hover:translate-x-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#6b1f1f] disabled:cursor-default disabled:opacity-50 motion-reduce:transition-none"
-        >
-          →
+      <div className={hubStyles.searchLine}>
+        {input}
+        <button type="submit" aria-label="Search" disabled={!ready || state.status === "searching"} className={hubStyles.searchButton}>
+          <Search size={19} aria-hidden="true" strokeWidth={1.6}/> Search
         </button>
       </div>
       <noscript>
-        <p className="mt-3 text-sm text-[#6b1f1f]">Search needs JavaScript. Questions &amp; Answers and Thinking can be read without it.</p>
+        <p className={hubStyles.noScript}>Search needs JavaScript. Questions &amp; Answers and Thinking can be read without it.</p>
       </noscript>
     </form>
   ) : (
@@ -176,7 +170,7 @@ export default function PickMyBrain({ variant = "site" }: { variant?: "site" | "
 
   // Whatever the search brings back arrives beneath the field.
   const outcome = (
-      <div aria-live="polite" className={hub ? (state.status === "idle" ? "" : SHEET) : "mt-12"}>
+      <div aria-live="polite" className={hub ? (state.status === "idle" ? "" : hubStyles.results) : "mt-12"}>
         <AnimatePresence mode="wait">
           {state.status === "searching" && (
             <motion.p
@@ -199,10 +193,10 @@ export default function PickMyBrain({ variant = "site" }: { variant?: "site" | "
           {state.status === "results" && (
             <motion.div
               key={`results-${lastQuery}`}
-              initial={{ opacity: 0, y: 8 }}
+              initial={{ opacity: hub && reduce ? 1 : 0, y: hub && reduce ? 0 : 8 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.4 }}
+              transition={resultMotion}
             >
               <ul className={hub ? "" : "border-t border-[#1a1816]/10"}>
                 {visible.map((result) => (
@@ -251,10 +245,10 @@ export default function PickMyBrain({ variant = "site" }: { variant?: "site" | "
           {state.status === "nomatch" && (
             <motion.div
               key={`nomatch-${lastQuery}`}
-              initial={{ opacity: 0, y: 8 }}
+              initial={{ opacity: hub && reduce ? 1 : 0, y: hub && reduce ? 0 : 8 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.4 }}
+              transition={resultMotion}
               className={hub ? "" : "border-t border-[#1a1816]/10 pt-10"}
             >
               {hub ? (
@@ -284,7 +278,7 @@ export default function PickMyBrain({ variant = "site" }: { variant?: "site" | "
               searchId={searchId}
               pagePath={pathname}
               intro={PRIVATE_NOTE}
-              initial={{ opacity: 0, y: 8 }}
+              initial={{ opacity: hub && reduce ? 1 : 0, y: hub && reduce ? 0 : 8 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.4 }}
@@ -301,12 +295,9 @@ export default function PickMyBrain({ variant = "site" }: { variant?: "site" | "
 
   if (hub) {
     return (
-      <section id="pick-my-brain" aria-labelledby="pick-my-brain-heading" className="mt-10 scroll-mt-20 text-[#1a1816] md:mt-12 lg:mt-[clamp(1.25rem,3.4svh,2.25rem)]">
-        <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-          <h2 id="pick-my-brain-heading" className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#6b1f1f]">Pick My Brain</h2>
-          <p className="text-[13px] text-[#1a1816]/70 md:text-sm">Something specific on your mind?</p>
-        </div>
-        <div className="mt-1.5 lg:mt-2">{form}</div>
+      <section id="pick-my-brain" aria-labelledby="pick-my-brain-heading" className={`scroll-mt-20 ${hubStyles.search}`}>
+        <h2 id="pick-my-brain-heading" className="sr-only">Search the Knowledge Hub</h2>
+        {form}
         {outcome}
       </section>
     );

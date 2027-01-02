@@ -1004,3 +1004,7 @@ Local-only redesign: three optional pathways, restrained compass, compact linked
 ## My Story refinement (2027-01-02)
 
 Owner-requested refinement: reflective portrait and a fragment of the final fingerprint on the opening, credentials folded into the first-person narrative, no repeated biography or social links near the portrait, and a clearer mobile reading destination with horizontal threads and full-width destinations. Existing internal links, metadata, private-question deep links, footer and approved destinations are retained. The shared discovery invitation is omitted only on My Story and its reading destination in addition to existing exclusions. No backend changes.
+
+## 2027 Knowledge Hub candidate (2027-01-02)
+
+Approved search-first entrance: the plum/ivory/powder-blue palette, desktop ribbon and mobile question mark, compact independent routes to Answers and Thinking, and a separate private question invitation. Original search, analytics attribution, results, recipient privacy and question dialog behavior preserved. No contextual pairing, new search intelligence or other page redesign. Local candidate only.
