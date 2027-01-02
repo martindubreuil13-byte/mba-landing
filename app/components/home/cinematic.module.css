@@ -1,0 +1,54 @@
+.track {position:relative;}
+.stage {position:relative;}
+.person {background:var(--paper);color:var(--ink);padding:clamp(3rem,8vw,8rem) var(--gutter);}
+.name,.role,.promise {font-family:var(--display-face),sans-serif;letter-spacing:-.043em;line-height:1.08;}
+.name {font-size:clamp(2.5rem,7.6vw,7rem);font-weight:400;}
+.initial {display:inline-block;}
+.baseline {display:inline-block;width:0;height:0;vertical-align:baseline;}
+.role {font-size:clamp(2.6rem,6.1vw,6.1rem);font-weight:700;margin-top:2rem;max-width:13.8em;}
+.promise {font-size:clamp(1.8rem,3.7vw,3.8rem);color:var(--berry);margin-top:2rem;max-width:22em;}
+.details {background:var(--paper);color:var(--ink);padding-inline:var(--gutter);position:relative;}
+.passages {max-width:55rem;padding-block:clamp(3.5rem,8vw,8rem);}
+.passages p {font-size:clamp(1.2rem,2.25vw,2.3rem);line-height:1.45;letter-spacing:-.02em;}
+.passages p+p {margin-top:clamp(2rem,4vw,4rem);}
+.passages a {margin-top:clamp(2rem,4vw,3.2rem);}
+@media(prefers-reduced-motion:no-preference){
+ .passages .passageArmed {clip-path:inset(0 0 100% 0);transform:translateY(14px);transition:clip-path .65s ease-out, transform .65s ease-out;}
+ .passages .passageArmed.passageReady {clip-path:inset(0);transform:translateY(0);}
+ .track.active {height:265svh;background:var(--plum);}
+ .active .stage {position:sticky;top:0;height:100svh;overflow:clip;isolation:isolate;}
+ /* Override only the hero nested in the cinematic stage; no shared home style changes. */
+ .active .stage > section:first-child {position:absolute;inset:0;}
+ .active .stage > section:first-child > div {min-height:100svh;}
+ .active .stage :global([data-cinematic-words]) {position:relative;z-index:1;opacity:var(--hero-alpha,1);transform:translateY(calc(var(--hero-lift,0)*1px));}
+ .active .stage :global([data-cinematic-cue]) {opacity:var(--hero-alpha,1);z-index:1;}
+ .active .stage :global([data-cinematic-art]) {z-index:2;transform-origin:0 0;}
+ .active .stage :global([data-cinematic-art][data-docking]) svg path {stroke-width:calc(var(--dock-stroke,1.4)*1px);}
+ .active .stage .person {position:absolute;inset:0;padding:0;background:transparent;pointer-events:none;z-index:3;overflow:hidden;}
+ .active .name,.active .role,.active .promise {position:absolute;left:var(--gutter);right:var(--gutter);margin:0;transform-origin:left center;}
+ .active .name {top:50%;transform:translateY(-50%);white-space:nowrap;color:var(--ice);}
+ .active .initial {opacity:var(--letter-alpha,0);}
+ .active .rest {display:inline-block;clip-path:inset(0 calc(var(--name-rest-clip,100)*1%) 0 0);}
+ .active .role {color:var(--ivory);top:50%;transform:translateY(-50%) translateY(calc(var(--role-y,0)*1px));opacity:var(--role-alpha,0);clip-path:inset(0 0 calc((1 - var(--role-alpha,0))*100%) 0);}
+ .active .promise {color:var(--ice);top:67%;transform:translateY(-50%) translateY(calc(var(--promise-lift,20)*1px));opacity:var(--promise-alpha,0);clip-path:inset(0 0 calc((1 - var(--promise-alpha,0))*100%) 0);}
+ .active .stage[data-phase="promise"] :global([data-cinematic-words]),.active .stage[data-phase="role"] :global([data-cinematic-words]) {visibility:hidden;}
+ .active .stage[data-hero-live="false"] :global([data-cinematic-words]) a {pointer-events:none;}
+ .active .stage:has(:global([data-cinematic-words]) a:focus-visible) :global([data-cinematic-words]) {visibility:visible;opacity:1;color:var(--ivory);}
+ .active .stage:has(:global([data-cinematic-words]) a:focus-visible) .person {visibility:hidden;}
+}
+@media(max-width:767px) and (orientation:portrait){
+ .name {font-size:clamp(2rem,10.65vw,3.6rem);}
+ .role {font-size:clamp(2.5rem,11.1vw,4.6rem);}
+ .promise {font-size:clamp(1.7rem,7.2vw,3rem);}
+ .active .name {top:50%;}
+ .active .role {top:49%;}
+ .active .promise {top:69%;}
+}
+
+/* Preserve vertical breathing room in shorter laptops and landscape tablets.
+   svh keeps the track stable when a mobile browser's address bar moves. */
+@media (max-height:700px) and (min-width:768px) {
+  .active .name {font-size:min(clamp(2.5rem,7.6vw,7rem),13svh);}
+  .active .role {font-size:min(clamp(2.6rem,6.1vw,6.1rem),10.5svh);}
+  .active .promise {font-size:min(clamp(1.8rem,3.7vw,3.8rem),7.5svh);}
+}

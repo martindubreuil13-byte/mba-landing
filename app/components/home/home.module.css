@@ -227,3 +227,23 @@
     margin-top: clamp(20px, 100svh - 185vw, 7.1svh);
   }
 }
+
+/* Give script-capable browsers the starting ribbon before hydration, so there is no flash of the finished M.
+   Script-free, reduced-motion, and older unenhanced browsers receive the final static M. */
+.ribbonDesktop,.ribbonMobile {display:none;}
+@media (prefers-reduced-motion:no-preference) {
+  svg[data-motion] > .ribbonFallback {display:none;}
+  svg[data-motion] > .ribbonDesktop {display:block;}
+  @media (max-width:767px) and (orientation:portrait) {
+    svg[data-motion] > .ribbonDesktop {display:none;}
+    svg[data-motion] > .ribbonMobile {display:block;}
+  }
+}
+@media (scripting:enabled) and (prefers-reduced-motion:no-preference) {
+  .ribbonFallback {display:none;}
+  .ribbonDesktop {display:block;}
+  @media (max-width:767px) and (orientation:portrait) {
+    .ribbonDesktop {display:none;}
+    .ribbonMobile {display:block;}
+  }
+}

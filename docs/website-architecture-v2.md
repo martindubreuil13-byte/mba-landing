@@ -974,3 +974,13 @@ Approved by Martin and built 2026-12-27 on `feat/customer-journey-design` (from 
 ## Homepage 2027 — owner feedback (2027-01-02)
 
 Local candidate after the initial homepage release: the ribbon holds for two seconds and morphs once to the M over two seconds without pinning or intercepting page scrolling. Reduced-motion and no-script visitors retain a static M. The personal introduction uses the owner’s revised title and promise; other homepage visuals, navigation, links and metadata are unchanged. No further page redesign or release is implied.
+
+## Homepage motion refinement (2027-01-02)
+
+Local-only candidate after owner review: immediate five-second M formation replaces the two-second hold. The opening ribbon is server-rendered for scripting-enabled browsers before hydration; no-JS/reduced-motion visitors retain a static M. Normal scrolling, headline, copy, styling and all other interactions remain unchanged.
+
+Homepage continuation: local owner-review candidate adds two fine decorative strands across the dark-to-light boundary and a once-only gentle introduction reveal. Five-second M motion, ordinary scrolling, all approved copy, links, metadata and static reduced-motion/no-JS behavior are retained. No other pages changed.
+
+Owner-feedback refinement: replace the decorative connecting thread with an asymmetric ivory surface that unfolds as the intro enters view, then stage the real headline lines, supporting text, promise and CTA with clipped reveals. Static HTML is always readable before enhancement; only targets below the viewport arm, focused controls are immediately visible, and no-JS/reduced-motion stays static.
+
+Owner-approved cinematic candidate (local-only, separate branch): ordinary scrolling directs a single 100svh scene across a short sticky track. The original ribbon progresses from loose form to M, moves to the measured font-glyph position, hands off to the actual M in Martin Dubreuil, then name, role and promise unfold on plum before the supporting passages on ivory. Static and reduced-motion HTML remains readable, no scroll interception or new services.
