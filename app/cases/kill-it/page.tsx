@@ -4,6 +4,8 @@
 import { motion } from "framer-motion";
 import Link from "next/link";
 import Navigation from "@/app/components/Navigation";
+import CaseOpening from "../CaseOpening";
+import styles from "../cases2027.module.css";
 
 export default function KillItCasePage() {
   return (
@@ -13,55 +15,19 @@ export default function KillItCasePage() {
       {/* PAGE PADDING */}
       <div className="h-16" />
 
-      <main data-progressive-reveal className="w-full bg-white text-[#1a1816]">
+      <main data-progressive-reveal className={`w-full ${styles.caseBody}`}>
 
         {/* ============================================================
             OPENING
         */}
 
-        <section className="w-full px-6 md:px-12 lg:px-16 py-40 md:py-56">
-          <div className="max-w-6xl">
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
-              viewport={{ once: true, margin: "-50px" }}
-              className="max-w-3xl"
-            >
-              <p className="text-xs tracking-widest uppercase text-[#6b1f1f] font-semibold mb-8">Case 01</p>
-
-              <h1 className="text-5xl md:text-6xl lg:text-7xl font-light leading-tight tracking-tight mb-20 md:mb-28">
-                KILL IT.
-              </h1>
-
-              <motion.div
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                transition={{ duration: 0.8, delay: 0.3 }}
-                viewport={{ once: true }}
-                className="space-y-4"
-              >
-                <p className="text-lg md:text-xl leading-relaxed text-[#1a1816]/60">
-                  A proven American business model.
-                </p>
-                <p className="text-lg md:text-xl leading-relaxed text-[#1a1816]/60">
-                  A large Asian organization considering replication.
-                </p>
-                <p className="text-lg md:text-xl leading-relaxed text-[#1a1816]/60">
-                  Significant investment ready to deploy.
-                </p>
-              </motion.div>
-            </motion.div>
-
-          </div>
-        </section>
+        <CaseOpening slug="kill-it" />
 
         {/* ============================================================
             THE INVESTIGATION
         */}
 
-        <section className="w-full px-6 md:px-12 lg:px-16 py-24 md:py-36 border-t border-[#1a1816]/8">
+        <section id="case-body" className="w-full px-6 md:px-12 lg:px-16 py-24 md:py-36 border-t border-[#1a1816]/8">
           <div className="max-w-6xl">
 
             <motion.div

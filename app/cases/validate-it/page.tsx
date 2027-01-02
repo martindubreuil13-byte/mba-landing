@@ -4,6 +4,8 @@
 import { motion } from "framer-motion";
 import Link from "next/link";
 import Navigation from "@/app/components/Navigation";
+import CaseOpening from "../CaseOpening";
+import styles from "../cases2027.module.css";
 
 export default function ValidateItCasePage() {
   return (
@@ -13,73 +15,19 @@ export default function ValidateItCasePage() {
       {/* PAGE PADDING */}
       <div className="h-16" />
 
-      <main data-progressive-reveal className="w-full bg-white text-[#1a1816]">
+      <main data-progressive-reveal className={`w-full ${styles.caseBody}`}>
 
         {/* ============================================================
             OPENING
         */}
 
-        <section className="w-full px-6 md:px-12 lg:px-16 py-40 md:py-56">
-          <div className="max-w-6xl">
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
-              viewport={{ once: true, margin: "-50px" }}
-              className="max-w-3xl"
-            >
-              <p className="text-xs tracking-widest uppercase text-[#6b1f1f] font-semibold mb-8">Case 03</p>
-
-              <h1 className="text-5xl md:text-6xl lg:text-7xl font-light leading-tight tracking-tight mb-20 md:mb-28">
-                VALIDATE IT.
-              </h1>
-
-              <motion.div
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                transition={{ duration: 0.8, delay: 0.2 }}
-                viewport={{ once: true }}
-                className="space-y-8"
-              >
-                <p className="text-2xl md:text-3xl lg:text-4xl font-light leading-tight text-[#1a1816]">
-                  He wanted to import a product.
-                </p>
-
-                <p className="text-2xl md:text-3xl lg:text-4xl font-light leading-tight text-[#1a1816]">
-                  The obvious question was:
-                </p>
-
-                <p className="text-2xl md:text-3xl lg:text-4xl font-light leading-tight text-[#1a1816]">
-                  How?
-                </p>
-
-                <motion.div
-                  initial={{ opacity: 0 }}
-                  whileInView={{ opacity: 1 }}
-                  transition={{ duration: 0.8, delay: 0.4 }}
-                  viewport={{ once: true }}
-                  className="border-t border-[#1a1816]/8 pt-8"
-                >
-                  <p className="text-2xl md:text-3xl lg:text-4xl font-light leading-tight text-[#1a1816]">
-                    We started with a different one:
-                  </p>
-
-                  <p className="text-2xl md:text-3xl lg:text-4xl font-light leading-tight text-[#6b1f1f] mt-6">
-                    Should he?
-                  </p>
-                </motion.div>
-              </motion.div>
-            </motion.div>
-
-          </div>
-        </section>
+        <CaseOpening slug="validate-it" />
 
         {/* ============================================================
             CONTEXT
         */}
 
-        <section className="w-full px-6 md:px-12 lg:px-16 py-24 md:py-36 border-t border-[#1a1816]/8">
+        <section id="case-body" className="w-full px-6 md:px-12 lg:px-16 py-24 md:py-36 border-t border-[#1a1816]/8">
           <div className="max-w-6xl">
 
             <motion.div
