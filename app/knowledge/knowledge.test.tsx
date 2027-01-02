@@ -134,8 +134,8 @@ describe("Knowledge Hub", () => {
     expect(hub).toMatch(/<section id="pick-my-brain"[^>]*scroll-mt-/);
   });
 
-  it("keeps Let’s Talk focused on its contact actions without a Pick My Brain invitation", () => {
-    route.pathname = "/lets-talk";
+  it.each(["/lets-talk", "/martin", "/martin/read"])("keeps %s focused without a Pick My Brain invitation", (pathname) => {
+    route.pathname = pathname;
     const footer = renderToStaticMarkup(<Footer />);
     expect(footer).not.toContain('id="pick-my-brain"');
     expect(footer).not.toContain('href="/knowledge#pick-my-brain"');
@@ -153,7 +153,7 @@ describe("Knowledge Hub", () => {
       expect(footer, pathname).not.toContain('href="#ask"');
       expect(footer).not.toContain('id="ask"');
     }
-    for (const pathname of ["/answers/what-is-business-architecture", "/thinking/architecting-intelligence", "/resources", "/work", "/martin"]) {
+    for (const pathname of ["/answers/what-is-business-architecture", "/thinking/architecting-intelligence", "/resources", "/work"]) {
       const footer = own(pathname);
       expect(footer.match(/href="#ask"/g), pathname).toHaveLength(1);
       expect(footer.match(/<dialog[^>]* id="ask"/g)).toHaveLength(1);

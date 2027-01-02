@@ -1000,3 +1000,7 @@ Owner-requested local follow-up: omit the shared Pick My Brain invitation only o
 ## 2027 Work With Me candidate (2027-01-02)
 
 Local-only redesign: three optional pathways, restrained compass, compact linked group and all-program indexes, and a real native, keyboard-operable drag/tap range selector directly below the opening. The catalog remains the sole source of program scope, fees, durations, IDs and CTAs. Existing deep hashes/history, dedicated program URLs, inquiry routing, analytics, disclosures, navigation and metadata remain intact. No new offer, pricing, form or backend change.
+
+## My Story refinement (2027-01-02)
+
+Owner-requested refinement: reflective portrait and a fragment of the final fingerprint on the opening, credentials folded into the first-person narrative, no repeated biography or social links near the portrait, and a clearer mobile reading destination with horizontal threads and full-width destinations. Existing internal links, metadata, private-question deep links, footer and approved destinations are retained. The shared discovery invitation is omitted only on My Story and its reading destination in addition to existing exclusions. No backend changes.
