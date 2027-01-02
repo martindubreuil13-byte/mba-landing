@@ -13,6 +13,8 @@ import KnowledgePage, { metadata } from "./page";
 
 /** The Knowledge Hub as served, before any script runs. Searching and sending need a real browser and are not covered here. */
 const route = vi.hoisted(() => ({ pathname: "/knowledge" }));
+// Exercise the actual preferences link as it appears where GA is configured. No tracking occurs in this SSR test.
+vi.mock("@/app/components/ConsentManager", () => ({ GA_AVAILABLE: true, OPEN_CONSENT_EVENT: "test-consent-preferences" }));
 vi.mock("next/navigation", () => ({ usePathname: () => route.pathname }));
 vi.mock("next/font/google", () => ({ DM_Sans: () => ({variable:"dm-sans"}), Inter: () => ({variable:"inter"}), Space_Grotesk: () => ({variable:"space-grotesk"}) }));
 
@@ -79,7 +81,7 @@ describe("Knowledge Hub", () => {
     for (const html of [render(), renderToStaticMarkup(<AnswersPage />), renderToStaticMarkup(<ThinkingPage />)]) {
       expect(text(/<dialog[\s\S]*<\/dialog>/.exec(html)![0])).toContain(note);
     }
-    // The Pick My Brain block on other pages opens its form only after a search; it uses the same sentence.
+    // The Hub search’s own question follow-up uses the same sentence.
     expect(fs.readFileSync(path.join(APP, "components/PickMyBrain.tsx"), "utf8")).toContain("intro={PRIVATE_NOTE}");
   });
 
@@ -109,45 +111,40 @@ describe("Knowledge Hub", () => {
     for (const { href } of ANSWERS) expect(href).toMatch(/^\/answers\/[a-z0-9-]+$/);
   });
 
-  it("has one Pick My Brain: its own, not a second one from the footer", () => {
+  it("renders the full Pick My Brain experience only on the Knowledge Hub", () => {
     const page = render();
     const footer = renderToStaticMarkup(<Footer />);
     expect(page.match(/id="pick-my-brain"/g)).toHaveLength(1);
     expect(footer).not.toContain('id="pick-my-brain"');
-    route.pathname = "/answers";
-    expect(renderToStaticMarkup(<Footer />)).toContain('id="pick-my-brain"');
+    expect(footer).not.toContain('id="pick-my-brain-query"');
   });
 
-  it("elsewhere, invites visitors to the Knowledge Hub's search instead of repeating it, and old anchors still land there", () => {
-    for (const pathname of ["/answers", "/thinking", "/answers/what-is-business-architecture", "/resources"]) {
-      route.pathname = pathname;
-      const footer = renderToStaticMarkup(<Footer />);
-      expect(footer, pathname).toContain('<section id="pick-my-brain"');
-      expect(footer).toContain('href="/knowledge#pick-my-brain"');
-      expect(footer).toContain("Search the Knowledge Hub");
-      expect(footer).not.toContain("pick-my-brain-query");
-      // The invitation itself has no search box; a page without its own question dialog also gets the footer's (see below).
-      expect(footer.match(/<section id="pick-my-brain"[\s\S]*?<\/section>/)![0]).not.toMatch(/<input|<form/);
-    }
-    const hub = render();
-    expect(hub).toContain('id="pick-my-brain-query"');
-    expect(hub).toContain("Search the Knowledge Hub");
-    expect(hub).toMatch(/<section id="pick-my-brain"[^>]*scroll-mt-/);
-  });
-
-  it.each(["/lets-talk", "/martin", "/martin/read"])("keeps %s focused without a Pick My Brain invitation", (pathname) => {
+  it.each(["/", "/work", "/answers", "/thinking", "/answers/what-is-business-architecture",
+    "/thinking/architecting-intelligence", "/cases", "/resources", "/publications", "/book/intro",
+    "/lets-talk", "/martin", "/martin/read", "/privacy"])("keeps a small legacy anchor, not a repeated invitation, on %s", (pathname) => {
     route.pathname = pathname;
     const footer = renderToStaticMarkup(<Footer />);
-    expect(footer).not.toContain('id="pick-my-brain"');
-    expect(footer).not.toContain('href="/knowledge#pick-my-brain"');
+    expect(footer.match(/id="pick-my-brain"/g)).toHaveLength(1);
+    expect(footer).toMatch(/<a[^>]*id="pick-my-brain"[^>]*href="\/knowledge#pick-my-brain"[^>]*>Knowledge Hub<\/a>/);
+    expect(footer).not.toContain('<section id="pick-my-brain"');
+    expect(footer).not.toContain("Something specific on your mind?");
+    expect(footer).not.toContain("Search the Knowledge Hub");
+    expect(footer).not.toContain("pick-my-brain-query");
+    expect(footer).toContain("<footer");
+    expect(footer).toContain("Analytics preferences");
+  });
+
+  it.each(["/lets-talk", "/martin", "/martin/read"])("keeps %s focused while preserving a small legacy link and private question deep-link", (pathname) => {
+    route.pathname = pathname;
+    const footer = renderToStaticMarkup(<Footer />);
+    expect(footer).not.toContain('<section id="pick-my-brain"');
     expect(footer).not.toContain('href="#ask"');
     expect(footer).toContain('<footer');
     expect(footer).toContain('href="/lets-talk"');
-    // An existing private-question deep link still works, but is not advertised here.
     expect(footer).toMatch(/<dialog[^>]* id="ask"/);
   });
 
-  it("offers one way to ask a question on other pages: the page's own where it has one, otherwise the footer's", async () => {
+  it("preserves private question links and one dialog owner per route", async () => {
     const own = (pathname: string) => { route.pathname = pathname; return renderToStaticMarkup(<Footer />); };
     for (const pathname of ["/answers", "/thinking"]) {
       const footer = own(pathname);

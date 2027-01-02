@@ -2,12 +2,20 @@
 
 import { usePathname } from "next/navigation";
 import Link from "next/link";
-import PickMyBrainInvitation from "@/app/components/pick-my-brain/PickMyBrainInvitation";
 import AskDialog from "@/app/components/knowledge/AskDialog";
 
 /** Pages that mount their own Ask a Question dialog and link to it ("Ask me directly"). Elsewhere the footer offers it. */
 export const PAGES_WITH_OWN_ASK = new Set(["/knowledge", "/answers", "/thinking"]);
 import ConsentPreferencesLink from "@/app/components/ConsentPreferencesLink";
+
+const FOCUSED_PAGES = new Set(["/lets-talk", "/martin", "/martin/read"]);
+const LINK = "inline-block scroll-mt-24 underline underline-offset-2 hover:text-[#1a1816] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6b1f1f]";
+
+/** One ordinary footer link also answers legacy /page#pick-my-brain bookmarks.
+ * Keep it server-rendered and let visitors explicitly choose the Hub. */
+function KnowledgeFooterLink() {
+  return <Link id="pick-my-brain" href="/knowledge#pick-my-brain" className={LINK}>Knowledge Hub</Link>;
+}
 
 export default function Footer() {
   const pathname = usePathname();
@@ -24,6 +32,7 @@ export default function Footer() {
             Privacy
           </Link>
           <ConsentPreferencesLink />
+          <KnowledgeFooterLink />
         </div>
       </footer>
     );
@@ -31,13 +40,18 @@ export default function Footer() {
 
   return (
     <>
-    {/* Pick My Brain lives on the Knowledge Hub; other pages invite visitors there, except the focused Let’s Talk contact page and My Story/reading destination.
-        Keep the private question dialog at its existing address for pages that do not mount their own. */}
-    {pathname !== "/knowledge" && pathname !== "/lets-talk" && pathname !== "/martin" && pathname !== "/martin/read" && <PickMyBrainInvitation withAsk={!PAGES_WITH_OWN_ASK.has(pathname)} />}
+    {/* The full Pick My Brain experience lives only on /knowledge. Keep the
+        existing native private question dialog where the page does not mount it. */}
     {!PAGES_WITH_OWN_ASK.has(pathname) && <AskDialog />}
     <footer className="w-full bg-[#f5f1ed] text-[#1a1816]">
       <div className="px-6 md:px-12 lg:px-16 py-6 md:py-5">
         <div className="max-w-6xl mx-auto">
+          {pathname !== "/knowledge" && (
+            <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[#1a1816]/75">
+              <KnowledgeFooterLink />
+              {!PAGES_WITH_OWN_ASK.has(pathname) && !FOCUSED_PAGES.has(pathname) && <a href="#ask" className={LINK}>Ask me directly</a>}
+            </div>
+          )}
           {/* Desktop layout */}
           <div className="hidden md:flex flex-wrap items-center gap-3 text-xs text-[#1a1816]/75">
             <Link href="/answers" className="hover:text-[#1a1816] transition-colors">

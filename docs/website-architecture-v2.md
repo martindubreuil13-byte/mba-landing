@@ -1024,3 +1024,7 @@ Owner-requested scoped refinement: powder-blue progress track and plum compass-s
 ## 2027 Story refinement — desktop portrait and narrative journey (2027-01-02)
 
 The desktop Story portrait is deliberately smaller; the adjacent fingerprint begins drawing at once over roughly five seconds, matching the approved mobile pace without changing the portrait itself. A restrained editorial thread carries the existing story through its five businesses, twenty-plus years and ten countries, with brief progressive reveals of off-screen passages. All narrative wording, destinations, metadata, final signature, mobile opening and separate Reading page remain unchanged. Standard scrolling, no script and reduced motion retain the full readable story.
+
+## Pick My Brain: Hub-only invitation (2027-01-02)
+
+Owner-selected Hub-only scope. The full search/invitation is rendered only by the Knowledge Hub; the shared footer no longer repeats the promotion. A single ordinary Knowledge Hub footer link also resolves older #pick-my-brain bookmarks without redirects or new analytics. Existing page-owned and footer-owned private #ask dialogs and previously offered private question links retain their behavior. Focused contact and Story pages do not advertise the private question. Navigation, footer privacy/preferences, Hub search, submission/privacy behavior and content discovery are unchanged.
