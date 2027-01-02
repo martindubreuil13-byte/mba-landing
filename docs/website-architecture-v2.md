@@ -1052,3 +1052,7 @@ Owner-selected compact public legal strip with current site-year and existing pr
 ### 2027 publications
 - The public catalogue uses the same published-only query, order and metadata. The shelf uses the existing cover derivatives and presents the active publication's real title, subtitle, author, availability and introduction. Every publication is present in server-rendered HTML with its direct link; no script leaves the complete readable cover-and-description list.
 - The user chooses the active book (no auto-rotation); small screens wrap future entries and reduced motion removes shelf transitions. Book detail pages, retail destinations, assets, publication permissions and administration are unchanged.
+
+### 2027 resources index
+- The public resources index retains the tool registry, published resource query, existing categories/counts and no-script anchor navigation. The three featured tool rows put the real title first, preserve their single direct links, explanation and duration, and use a decorative 13-question dial, clearly labelled example break-even arithmetic and an illustrative 52-Monday calendar. Those illustrations are not personal results, defaults or new tool inputs.
+- The guides/worksheets keep published cover images and resource landing destinations, order, audience and descriptions. The Napkin viewport event remains one per mount. Tool calculations, resource access, subscriber consent, downloads, private records and administration are unchanged.

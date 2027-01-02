@@ -1,5 +1,14 @@
 import { Fragment, type ReactNode } from "react";
 import Navigation from "@/app/components/Navigation";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { DM_Sans, Inter, Space_Grotesk } from "next/font/google";
+import home from "@/app/components/home/home.module.css";
+import styles from "@/app/components/resources/resources2027.module.css";
+import { PaperFan } from "@/app/components/resources/ResourceArt";
+const display=Space_Grotesk({subsets:["latin"],variable:"--display-face"});
+const label=Inter({subsets:["latin"],variable:"--label-face"});
+const body=DM_Sans({subsets:["latin"],variable:"--body-face"});
 import { PageStructuredData } from "@/app/components/PageStructuredData";
 import ResourcesIndexList, {
   type ResourceListItem,
@@ -47,14 +56,14 @@ export default async function ResourcesPage() {
     content: <ResourcesIndexList resources={resources} layout={layout} />,
   });
   const collections = [
-    { id: "interactive-tools", title: "Interactive Tools", count: tools.length, content: <div className="grid gap-5 md:gap-7">{tools}</div> },
+    { id: "interactive-tools", title: "Interactive Tools", count: tools.length, content: <div className={styles.tools}>{tools}</div> },
     downloads("guides", "Guides", guides),
     downloads("worksheets-and-templates", "Worksheets & Templates", worksheets, "sheets"),
     downloads("more-resources", "More Resources", other),
   ].filter((collection) => collection.count > 0);
 
   return (
-    <>
+    <div className={`${home.home} ${styles.frame} ${display.variable} ${label.variable} ${body.variable}`}>
       <PageStructuredData
         name="Free Resources | The Modern Business Architect"
         description="Practical guides, tools and field notes for people building businesses — free to take away and use."
@@ -63,34 +72,21 @@ export default async function ResourcesPage() {
       />
       <Navigation />
       <div className="h-16" />
-      <main data-progressive-reveal className="w-full bg-[#f5f1ed] text-[#1a1816]">
-
-        {/* OPENING */}
-        <section className="w-full px-5 pb-8 pt-10 md:px-12 md:pb-12 md:pt-20 lg:px-16">
-          <div className="mx-auto max-w-6xl">
-            <p className="mb-4 flex items-center gap-4 text-xs font-semibold uppercase tracking-widest text-[#6b1f1f] md:mb-6">
-              <span aria-hidden="true" className="h-px w-10 bg-[#6b1f1f]" />
-              Resources
-            </p>
-            <div className="grid gap-4 lg:grid-cols-[auto_minmax(0,1fr)] lg:items-end lg:gap-16">
-              <h1 className="font-serif text-[2.75rem] leading-none tracking-tight md:text-7xl">
-                Free Resources
-              </h1>
-              <p className="max-w-md text-base leading-relaxed text-[#1a1816]/70 md:text-xl lg:justify-self-end lg:border-l lg:border-[#1a1816]/20 lg:pl-6">
-                Practical guides, tools and field notes for people building businesses.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* RESOURCES */}
-        <LibraryCollections
-          collections={collections}
-          // With nothing to download, the list shows its "on its way" note.
-          note={items.length === 0 ? <ResourcesIndexList resources={items} /> : null}
-        />
-
+      <main className={styles.main}>
+        <header className={styles.opening}>
+          <p className={styles.kicker}>Library</p>
+          <h1>Free <strong>resources.</strong></h1>
+          <p className={styles.lead}>Practical guides, tools and field notes for people building businesses.</p>
+          <PaperFan/>
+          <Link href="/publications" className={styles.books}>Books &amp; Publications <ArrowRight aria-hidden="true" size={19}/></Link>
+        </header>
+        <div className={styles.content}>
+          <LibraryCollections
+            collections={collections}
+            note={items.length === 0 ? <ResourcesIndexList resources={items} /> : null}
+          />
+        </div>
       </main>
-    </>
+    </div>
   );
 }

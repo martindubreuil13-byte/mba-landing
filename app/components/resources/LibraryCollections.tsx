@@ -2,6 +2,7 @@
 
 import { useState, useSyncExternalStore } from "react";
 import ResourceCollection from "./ResourceCollection";
+import styles from "./resources2027.module.css";
 
 export const ALL = "all";
 const LIBRARY_ID = "library";
@@ -43,9 +44,9 @@ export function CollectionsView({
 
   return (
     <>
-      <div className="w-full px-5 md:px-12 lg:px-16">
-        <nav aria-label="Resource collections" className="mx-auto max-w-6xl border-b border-t border-b-[#1a1816]/15 border-t-[#1a1816]/70">
-          <ul className="flex flex-wrap gap-x-6 py-1 md:gap-x-12 md:py-2">
+      <div className={styles.filterFrame}>
+        <nav aria-label="Resource collections" className={styles.filters}>
+          <ul className={styles.filterList}>
             {options.map((option) => {
               const isSelected = option.id === current.id;
               return (
@@ -64,13 +65,10 @@ export function CollectionsView({
                       event.preventDefault();
                       onSelect(option.id);
                     }}
-                    className={`inline-flex items-baseline gap-2 border-b-2 py-2.5 font-serif text-base transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#6b1f1f] md:text-lg ${
-                      isSelected
-                        ? "border-[#6b1f1f] text-[#6b1f1f]"
-                        : "border-transparent text-[#1a1816]/70 hover:border-[#1a1816]/25 hover:text-[#1a1816]"
-                    }`}
+                    className={styles.filter}
+                    data-current={isSelected || undefined}
                   >
-                    {option.title} <span className="font-sans text-xs">({option.count})</span>
+                    {option.id === "interactive-tools" ? <><span className={styles.qualifier}>Interactive </span>Tools</> : option.id === "worksheets-and-templates" ? <>Worksheets<span className={styles.qualifier}> &amp; Templates</span></> : option.title} <span className={styles.count}>({option.count})</span>
                   </a>
                 </li>
               );
@@ -83,7 +81,7 @@ export function CollectionsView({
         {enhanced ? `Showing ${current.title}: ${current.count} ${current.count === 1 ? "resource" : "resources"}` : ""}
       </p>
 
-      <section id={LIBRARY_ID} className="w-full scroll-mt-24 px-5 pb-20 pt-9 md:px-12 md:pb-32 md:pt-14 lg:px-16">
+      <section id={LIBRARY_ID} className={styles.list}>
         <div className="mx-auto max-w-6xl">
           {collections.map((c) => (
             <ResourceCollection key={c.id} id={c.id} title={c.title} hidden={current.id !== ALL && current.id !== c.id}>

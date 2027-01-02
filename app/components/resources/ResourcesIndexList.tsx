@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import styles from "./resources2027.module.css";
 import Link from "next/link";
 
 export type ResourceListItem = {
@@ -22,13 +22,6 @@ const LINK = "group focus-visible:outline-2 focus-visible:outline-offset-4 focus
 const TYPE = "text-[0.7rem] font-semibold uppercase tracking-widest text-[#6b1f1f] md:text-xs";
 const TITLE = "font-serif leading-snug text-[#1a1816] transition-colors group-hover:text-[#6b1f1f]";
 const DESCRIPTION = "text-[0.95rem] leading-relaxed text-[#1a1816]/75 md:text-base";
-
-const reveal = {
-  initial: { opacity: 0, y: 16 },
-  whileInView: { opacity: 1, y: 0 },
-  transition: { duration: 0.7 },
-  viewport: { once: true, margin: "-50px" },
-};
 
 /** The whole artwork at its own proportions: never cropped, whatever size it was published at. */
 function Artwork({ resource, className }: { resource: ResourceListItem; className: string }) {
@@ -121,12 +114,12 @@ export default function ResourcesIndexList({ resources, layout = "shelf" }: Prop
   const Item = sheets ? SheetItem : ShelfItem;
 
   return (
-    <div className={sheets ? "grid gap-6 lg:grid-cols-2 lg:gap-8" : "grid gap-y-12 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-16 lg:grid-cols-3 lg:gap-x-8"}>
+    <div className={sheets ? styles.sheets : styles.guides}>
       {resources.map((resource) => (
         // A single worksheet takes the whole row; as more are published they pair up.
-        <motion.div key={resource.slug} {...reveal} className={sheets ? "lg:only:col-span-2" : "border-t border-[#1a1816]/12 pt-8 first:border-t-0 first:pt-0 sm:border-t-0 sm:pt-0"}>
+        <div key={resource.slug} className={sheets ? "lg:only:col-span-2" : "border-t border-[#1a1816]/12 pt-8 first:border-t-0 first:pt-0 sm:border-t-0 sm:pt-0"}>
           <Item resource={resource} />
-        </motion.div>
+        </div>
       ))}
     </div>
   );
