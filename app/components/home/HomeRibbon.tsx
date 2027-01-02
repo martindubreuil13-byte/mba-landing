@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import styles from "./home.module.css";
 
 const tones = ["#8ec5ee", "#d7f4ff", "#8bcdfb", "#d5f5ff", "#86bbe8", "#e4f6ff", "#abdafa"];
 const strands = Array.from({ length: 25 }, (_, index) => index / 24);
@@ -19,7 +20,7 @@ const between = (a: Point, b: Point, n: number): Point => [blend(a[0], b[0], n),
 // Geometry is normalized so an unenhanced browser sees the final M at either size.
 function ribbon(s: number, q: number, mobile: boolean) {
   const k = (2 * s - 1) * .74;
-  const p = smooth(q * 1.11 - .055 - .105 * (s - .5));
+  const p = blend(smooth(q * 1.11 - .055 - .105 * (s - .5)), q, .25);
   const t = 2.8 * q;
   const shift = sin(t * .81 + 2 * s) * .045;
   const wave = sin(PI * s);
@@ -63,48 +64,35 @@ export default function HomeRibbon() {
     const svg = ref.current;
     if (!svg) return;
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-    const mobile = matchMedia("(max-width: 767px) and (orientation: portrait)");
-    const paths = svg.querySelectorAll("path");
+    const groups = [svg.querySelectorAll("[data-ribbon-desktop] path"), svg.querySelectorAll("[data-ribbon-mobile] path")];
     let frame = 0;
-    let timer = 0;
-    let progress = 1;
-    let start = 0;
+    const start = performance.now();
     const paint = (q: number) => {
-      progress = q;
-      paths.forEach((node, i) => {
-        const values = ribbon(strands[i], q, mobile.matches);
+      groups.forEach((paths, mobile) => paths.forEach((node, i) => {
+        const values = ribbon(strands[i], q, Boolean(mobile));
         node.setAttribute("d", values.d);
         node.setAttribute("stroke-width", String(values.strokeWidth));
         node.setAttribute("opacity", String(values.opacity));
-      });
+      }));
     };
-    const stop = () => {
-      window.clearTimeout(timer);
-      cancelAnimationFrame(frame);
-    };
+    const stop = () => cancelAnimationFrame(frame);
     const settle = () => { stop(); paint(1); };
     const animate = (now: number) => {
-      const q = Math.min(1, (now - start) / 2000);
+      const q = Math.max(0, Math.min(1, (now - start) / 5000));
       paint(q);
       if (q < 1) frame = requestAnimationFrame(animate);
     };
-    const resize = () => paint(progress);
     const onPreferenceChange = () => { if (reduced.matches) settle(); };
     svg.dataset.motion = "ready";
     if (reduced.matches) paint(1);
     else {
       paint(0);
-      timer = window.setTimeout(() => {
-        start = performance.now();
-        frame = requestAnimationFrame(animate);
-      }, 2000);
+      frame = requestAnimationFrame(animate);
     }
-    mobile.addEventListener("change", resize);
     reduced.addEventListener("change", onPreferenceChange);
     return () => {
       stop();
       delete svg.dataset.motion;
-      mobile.removeEventListener("change", resize);
       reduced.removeEventListener("change", onPreferenceChange);
     };
   }, []);
@@ -116,7 +104,15 @@ export default function HomeRibbon() {
           {tones.map((color,i) => <stop key={color} offset={i / 6} stopColor={color} />)}
         </linearGradient>
       </defs>
-      {strands.map(s => <path key={s} stroke="url(#home-ice)" {...ribbon(s, 1, false)} />)}
+      <g className={styles.ribbonFallback}>
+        {strands.map(s => <path key={s} stroke="url(#home-ice)" {...ribbon(s, 1, false)} />)}
+      </g>
+      <g data-ribbon-desktop className={styles.ribbonDesktop}>
+        {strands.map(s => <path key={s} stroke="url(#home-ice)" {...ribbon(s, 0, false)} />)}
+      </g>
+      <g data-ribbon-mobile className={styles.ribbonMobile}>
+        {strands.map(s => <path key={s} stroke="url(#home-ice)" {...ribbon(s, 0, true)} />)}
+      </g>
     </svg>
   );
 }

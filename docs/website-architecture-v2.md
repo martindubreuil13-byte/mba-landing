@@ -974,3 +974,7 @@ Approved by Martin and built 2026-12-27 on `feat/customer-journey-design` (from 
 ## Homepage 2027 — owner feedback (2027-01-02)
 
 Local candidate after the initial homepage release: the ribbon holds for two seconds and morphs once to the M over two seconds without pinning or intercepting page scrolling. Reduced-motion and no-script visitors retain a static M. The personal introduction uses the owner’s revised title and promise; other homepage visuals, navigation, links and metadata are unchanged. No further page redesign or release is implied.
+
+## Homepage motion refinement (2027-01-02)
+
+Local-only candidate after owner review: immediate five-second M formation replaces the two-second hold. The opening ribbon is server-rendered for scripting-enabled browsers before hydration; no-JS/reduced-motion visitors retain a static M. Normal scrolling, headline, copy, styling and all other interactions remain unchanged.
