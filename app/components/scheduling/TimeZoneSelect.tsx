@@ -12,7 +12,10 @@ export default function TimeZoneSelect({ value, onChange, id = "tz", instant }: 
   }, [value]);
   // Read the clock after mount so server and browser markup agree.
   const [offset, setOffset] = useState("");
-  useEffect(() => { setOffset(zoneOffsetLabel(instant ?? Date.now(), value)); }, [value, instant]);
+  useEffect(() => {
+    const timer = window.setTimeout(() => setOffset(zoneOffsetLabel(instant ?? Date.now(), value)), 0);
+    return () => window.clearTimeout(timer);
+  }, [value, instant]);
   return (
     <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
       <label htmlFor={id} className={label}>Time zone</label>
