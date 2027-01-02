@@ -3,15 +3,14 @@
 .kicker {font:500 .72rem/1.4 var(--label-face),sans-serif;letter-spacing:.15em;text-transform:uppercase;color:var(--berry);}
 .section h2 {font:400 clamp(2.5rem,5.5vw,5.4rem)/1.06 var(--display-face),sans-serif;letter-spacing:-.044em!important;scroll-margin-top:84px;margin-top:1rem;}
 .section h2 strong {color:var(--berry);font-weight:700;}
-.intro {font-size:clamp(1.05rem,1.5vw,1.4rem);line-height:1.5;max-width:48ch;margin-top:1.6rem;}
-.exchange {max-width:74rem;margin:clamp(2.5rem,5.5vw,5.5rem) auto 0;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(2rem,5vw,5.5rem);align-items:start;}
+.exchange {scroll-margin-top:84px;max-width:74rem;margin:clamp(2.5rem,5.5vw,5.5rem) auto 0;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(2rem,5vw,5.5rem);align-items:start;}
 .request {padding-top:1.7rem;border-top:1px solid rgb(112 34 68 / 38%);}
 .quote,.replyText {font:400 clamp(2.1rem,4vw,4.1rem)/1.11 var(--display-face),sans-serif;letter-spacing:-.045em;text-wrap:balance;margin-top:1.3rem;}
 .reply {background:var(--ice);padding:clamp(1.5rem,3.6vw,3.8rem);position:relative;}
 .reply::before {content:"";position:absolute;top:-1px;right:-1px;width:29px;height:29px;background:linear-gradient(45deg,#96bbcf 50%,var(--paper) 50%);}
 .replyText {color:var(--plum);font-weight:500;font-size:clamp(1.85rem,3.5vw,3.5rem);}
 .order {max-width:74rem;margin:clamp(3rem,7vw,7rem) auto 0;}
-.orderTitle {font:500 clamp(1.6rem,3.3vw,3.3rem)/1.14 var(--display-face),sans-serif;letter-spacing:-.035em;}
+.orderTitle {scroll-margin-top:84px;font:500 clamp(1.6rem,3.3vw,3.3rem)/1.14 var(--display-face),sans-serif;letter-spacing:-.035em;}
 .anatomy {--step-gap:clamp(1rem,3.5vw,3rem);position:relative;isolation:isolate;margin-top:1.5rem;}
 .anatomy ol {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--step-gap);position:relative;z-index:1;}
 .anatomy li {display:grid;grid-template-columns:1fr;align-content:start;gap:1rem;position:relative;min-width:0;}
