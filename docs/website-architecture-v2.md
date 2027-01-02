@@ -996,3 +996,7 @@ Local candidate from the approved 2027 handoff. The unedited square portrait and
 ## Let’s Talk follow-up (2027-01-02)
 
 Owner-requested local follow-up: omit the shared Pick My Brain invitation only on `/lets-talk`. Preserve the contact page, booking and message paths, query parameters, footer links, and the existing private-question deep link. The Knowledge Hub and other pages remain unchanged. No inbound `/lets-talk#pick-my-brain` links are maintained in the site.
+
+## 2027 Work With Me candidate (2027-01-02)
+
+Local-only redesign: three optional pathways, restrained compass, compact linked group and all-program indexes, and a real native, keyboard-operable drag/tap range selector directly below the opening. The catalog remains the sole source of program scope, fees, durations, IDs and CTAs. Existing deep hashes/history, dedicated program URLs, inquiry routing, analytics, disclosures, navigation and metadata remain intact. No new offer, pricing, form or backend change.

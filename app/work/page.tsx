@@ -5,6 +5,13 @@ import ProgramLinks from "@/app/components/service-programs/ProgramLinks";
 import ProgramSlider from "@/app/components/service-programs/ProgramSlider";
 import { programsStructuredData } from "@/app/components/service-programs/structured-data";
 import { createPageMetadata, serializeJsonLd } from "@/app/lib/seo";
+import { DM_Sans, Inter, Space_Grotesk } from "next/font/google";
+import home from "@/app/components/home/home.module.css";
+import styles from "./work.module.css";
+import WorkPathways from "./WorkPathways";
+const display=Space_Grotesk({subsets:["latin"],variable:"--display-face"});
+const label=Inter({subsets:["latin"],variable:"--label-face"});
+const body=DM_Sans({subsets:["latin"],variable:"--body-face"});
 
 const title = "Business Architecture Services for Every Stage of Your Journey";
 const description = "Business architecture, coaching and consulting from Martin Dubreuil: eight independent programs for people exploring entrepreneurship, testing an idea, building a business or changing an established company. Start anywhere.";
@@ -19,30 +26,18 @@ const APPROACH = [
 
 export default function WorkPage() {
   return (
-    <>
+    <div className={`${home.home} ${styles.frame} ${display.variable} ${label.variable} ${body.variable}`}>
       <PageStructuredData name={title} description={description} path="/work" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(programsStructuredData()) }} />
       <Navigation />
       <div className="h-16" />
 
-      <main className="w-full bg-white text-[#1a1816]">
-        {/* 1. Opening + selector */}
-        <section aria-labelledby="work-heading" className="px-6 pt-8 md:px-12 md:pt-20 lg:px-16">
-          <div className="mx-auto max-w-6xl">
-            <h1 id="work-heading" className="max-w-4xl text-4xl font-light leading-[1.08] tracking-tight md:text-6xl [text-wrap:balance]">
-              Business Architecture.
-              <br />
-              <span className="text-[#6b1f1f]">Wherever you are in your journey.</span>
-            </h1>
-            <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#1a1816]/80 md:mt-6 md:text-xl">
-              I work with people considering entrepreneurship, founders building businesses, and established companies that need significant change.
-            </p>
+      <main className="w-full bg-[#faf8f3] text-[#33101e]">
+        <WorkPathways>
+          <div className={styles.selector}>
+            <ProgramSlider />
           </div>
-        </section>
-
-        <div className="mt-6 border-y border-[#1a1816]/10 bg-[#f5f1ed] md:mt-8">
-          <ProgramSlider />
-        </div>
+        </WorkPathways>
 
         {/* 2. Why a Business Architect */}
         <section aria-labelledby="why-heading" className="px-6 py-20 md:px-12 md:py-28 lg:px-16">
@@ -50,20 +45,20 @@ export default function WorkPage() {
             <h2 id="why-heading" className="scroll-mt-24 max-w-3xl text-3xl font-light leading-tight tracking-tight md:text-5xl">
               Why work with a Business Architect?
             </h2>
-            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[#1a1816]/80">
+            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[#33101e]/80">
               Most people don&rsquo;t need more advice. They need someone who will challenge them, design the whole business with them, and stay with them until it exists. That&rsquo;s coaching, consulting and hands-on work in one practice.
             </p>
             <div className="mt-12 grid gap-x-12 gap-y-10 md:grid-cols-2">
               {APPROACH.map((a) => (
-                <div key={a.title} className="border-t border-[#1a1816]/25 pt-5">
+                <div key={a.title} className="border-t border-[#33101e]/25 pt-5">
                   <h3 className="text-xl font-medium">{a.title}</h3>
-                  <p className="mt-2 text-base leading-relaxed text-[#1a1816]/80">{a.body}</p>
+                  <p className="mt-2 text-base leading-relaxed text-[#33101e]/80">{a.body}</p>
                 </div>
               ))}
             </div>
-            <p className="mt-10 text-base text-[#1a1816]/80">
+            <p className="mt-10 text-base text-[#33101e]/80">
               New to the term?{" "}
-              <Link href="/answers/what-is-business-architecture" className="underline underline-offset-4 decoration-[#1a1816]/40 hover:decoration-[#6b1f1f] hover:text-[#6b1f1f]">
+              <Link href="/answers/what-is-business-architecture" className="underline underline-offset-4 decoration-[#33101e]/40 hover:decoration-[#702244] hover:text-[#702244]">
                 What is business architecture?
               </Link>
             </p>
@@ -71,29 +66,29 @@ export default function WorkPage() {
         </section>
 
         {/* 3. Final invitation */}
-        <section aria-labelledby="invite-heading" className="bg-[#1a1816] px-6 py-20 text-[#f5f1ed] md:px-12 md:py-28 lg:px-16">
+        <section aria-labelledby="invite-heading" className="bg-[#2d0b19] px-6 py-20 text-[#fbf6eb] md:px-12 md:py-28 lg:px-16">
           <div className="mx-auto max-w-6xl">
             <h2 id="invite-heading" className="max-w-3xl text-3xl font-light leading-tight tracking-tight md:text-5xl">
               Don&rsquo;t see your situation?
             </h2>
-            <p className="mt-5 max-w-xl text-lg leading-relaxed text-[#f5f1ed]/85">
+            <p className="mt-5 max-w-xl text-lg leading-relaxed text-[#fbf6eb]/85">
               Tell me where you are and what you&rsquo;re trying to do. We&rsquo;ll work out the right starting point, or whether I&rsquo;m the right person at all.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3">
-              <Link href="/lets-talk" className="inline-flex min-h-14 items-center bg-[#f5f1ed] px-8 text-base font-semibold text-[#1a1816] transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f5f1ed]">
+              <Link href="/lets-talk" className="inline-flex min-h-14 items-center bg-[#ceecfb] px-8 text-base font-semibold text-[#33101e] transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#fbf6eb]">
                 Start a conversation
               </Link>
-              <Link href="/martin" className="inline-flex min-h-11 items-center text-base text-[#f5f1ed]/90 underline underline-offset-4 hover:text-white">
+              <Link href="/martin" className="inline-flex min-h-11 items-center text-base text-[#fbf6eb]/90 underline underline-offset-4 hover:text-white">
                 Meet Martin
               </Link>
             </div>
-            <nav aria-label="Program pages" className="mt-14 border-t border-[#f5f1ed]/20 pt-6">
-              <p className="text-sm text-[#f5f1ed]/75">Prefer to read? Each program has its own page.</p>
-              <ProgramLinks className="mt-2 text-sm text-[#f5f1ed]" />
+            <nav aria-label="Program pages" className="mt-14 border-t border-[#fbf6eb]/20 pt-6">
+              <p className="text-sm text-[#fbf6eb]/75">Prefer to read? Each program has its own page.</p>
+              <ProgramLinks className="mt-2 text-sm text-[#fbf6eb]" />
             </nav>
           </div>
         </section>
       </main>
-    </>
+    </div>
   );
 }
