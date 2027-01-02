@@ -980,3 +980,5 @@ Local candidate after the initial homepage release: the ribbon holds for two sec
 Local-only candidate after owner review: immediate five-second M formation replaces the two-second hold. The opening ribbon is server-rendered for scripting-enabled browsers before hydration; no-JS/reduced-motion visitors retain a static M. Normal scrolling, headline, copy, styling and all other interactions remain unchanged.
 
 Homepage continuation: local owner-review candidate adds two fine decorative strands across the dark-to-light boundary and a once-only gentle introduction reveal. Five-second M motion, ordinary scrolling, all approved copy, links, metadata and static reduced-motion/no-JS behavior are retained. No other pages changed.
+
+Owner-feedback refinement: replace the decorative connecting thread with an asymmetric ivory surface that unfolds as the intro enters view, then stage the real headline lines, supporting text, promise and CTA with clipped reveals. Static HTML is always readable before enhancement; only targets below the viewport arm, focused controls are immediately visible, and no-JS/reduced-motion stays static.

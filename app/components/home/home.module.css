@@ -248,34 +248,48 @@
   }
 }
 
-/* An ink thread joins the hero and introduction without extending the page or
-   intercepting interaction. The static composition is legible without script. */
-.identity { --continuation-depth: clamp(3rem, 10vw, 10rem); }
+/* The next page unfolds as a paper surface, then the typography appears in
+   restrained, staggered wipes. This is isolated to the two homepage sections. */
 .continuation {
-  --continuation-rise: var(--continuation-depth);
   position:absolute;
   width:100%;
-  height:calc(var(--continuation-rise) + var(--continuation-depth));
+  height:clamp(3rem, 8vw, 8rem);
   left:0;
-  top:calc(-1 * var(--continuation-rise));
+  bottom:calc(100% - 1px);
+  color:var(--paper);
   pointer-events:none;
-  overflow:visible;
+  overflow:hidden;
+  transform-origin:50% 100%;
 }
+.intro h2 > span,.intro h2 > strong {display:block;}
 @media (max-width:800px) {
-  .identity { --continuation-depth: 3rem; }
-  .continuation [data-continuation-main] {stroke-width:2.35;}
-  .continuation [data-continuation-secondary] {stroke-width:1.4;}
+  .continuation {height:clamp(2.5rem,10vw,4rem);}
 }
-/* Initial states are in the stylesheet, not applied after a visitor has seen
-   the final artwork. Static reduced-motion/no-JS and older browsers remain readable. */
 @media (scripting:enabled) and (prefers-reduced-motion:no-preference) {
-  .continuation {opacity:0;}
-  .continuation[data-geometry="ready"] {opacity:1;}
-  .continuation path {stroke-dasharray:1;stroke-dashoffset:1; transition:stroke-dashoffset 1.25s cubic-bezier(.24,.64,.3,1);}
-  .continuation.continuationRevealed path {stroke-dashoffset:0;}
-  .intro [data-intro-reveal] {opacity:.8;transform:translateY(14px);transition:opacity .75s ease-out,transform .75s cubic-bezier(.22,.68,.32,1);}
-  .intro h2[data-intro-reveal] {opacity:.68;transform:translateY(18px);}
-  .intro [data-intro-reveal].continuationRevealed {opacity:1;transform:translateY(0);}
-  .intro .story.continuationRevealed {transition-delay:.10s;}
-  .intro .promise.continuationRevealed {transition-delay:.14s;}
+  .continuation:not(.continuationRevealed) {transform:scaleY(0);}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .continuation.revealArmed {
+    transform:scaleY(0);
+    transition:transform .95s cubic-bezier(.24,.66,.24,1);
+  }
+  .continuation.revealArmed.continuationRevealed {transform:scaleY(1);}
+  .intro [data-intro-reveal].revealArmed {
+    clip-path:inset(0 0 100% 0);
+    transform:translateY(22px);
+    opacity:.95;
+    transition:clip-path .7s cubic-bezier(.22,.68,.30,1),transform .7s cubic-bezier(.22,.68,.30,1),opacity .35s ease-out;
+  }
+  .intro h2 strong[data-intro-reveal].revealArmed {transition-delay:.11s;}
+  .intro .story p.revealArmed {transition-delay:.19s;}
+  .intro .story p+p.revealArmed {transition-delay:.25s;}
+  .intro .promise.revealArmed {transition-delay:.22s;}
+  .intro .talk.revealArmed {transition-delay:.17s;}
+  .intro [data-intro-reveal].revealArmed.continuationRevealed,
+  .intro [data-intro-reveal].revealArmed:focus-within {
+    clip-path:inset(0 0 0 0);
+    transform:translateY(0);
+    opacity:1;
+  }
+  .intro [data-intro-reveal].revealArmed:focus-within {clip-path:none;transition:none;}
 }
