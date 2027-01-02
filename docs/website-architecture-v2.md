@@ -1012,3 +1012,7 @@ Approved search-first entrance: the plum/ivory/powder-blue palette, desktop ribb
 ## 2027 Questions & Answers candidate (2027-01-02)
 
 Approved pale-blue folded leaf and compact newest-first live list; the Q morphs into A only when a reader opens an optional existing published discovery overview, not on a timer. Direct article links, dates, latest designation, show-all, private question entry and metadata remain; no generated answers, canonical article changes or backend changes. Local candidate only.
+
+## iPhone layout refinement (2027-01-02)
+
+Owner-requested mobile-only scope: a smaller asymmetrically placed Story portrait with visible fine fingerprint drawing over five seconds and restrained continuing decorative motion; a left branching motif aligned with full-height destination rows in the reading page; and a complete compass in a reserved grid cell beside the Work opening title. Desktop styles, copy, destinations, program state, footer choices and backend remain unchanged. Reduced motion and no-script keep complete static geometry.

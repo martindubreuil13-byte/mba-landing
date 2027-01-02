@@ -44,12 +44,15 @@
 .guidance {border-top:1px solid rgb(112 34 68 / 36%);padding-top:1.4rem;margin-top:clamp(2.5rem,5vw,5rem);font-size:1rem;line-height:1.5;color:var(--ink);}
 .selector {background:var(--paper);border-top:1px solid rgb(112 34 68 / 15%);}
 @media(max-width:800px){
- .opening {display:block;padding-top:3rem;min-height:calc(100svh - 64px);padding-bottom:3.5rem;}
- .opening h1 {font-size:clamp(2.8rem,11.5vw,4.5rem);max-width:70%;}
- .opening > .compass {position:absolute;right:-18%;top:1.1rem;width:64%;z-index:0;opacity:.93;}
- .opening .prompt {margin-top:2.8rem;}
+ .opening {display:grid;grid-template-columns:minmax(0,1fr) minmax(100px,38%);grid-template-rows:auto auto auto auto auto;gap:.65rem clamp(.8rem,4vw,1.7rem);align-items:center;align-content:start;padding-top:clamp(2rem,7.5vw,3rem);min-height:calc(100svh - 64px);padding-bottom:3.5rem;}
+ .openingCopy {display:contents;}
+ .opening .eyebrow {grid-column:1/-1;grid-row:1;}
+ .opening h1 {grid-column:1;grid-row:2;font-size:clamp(2.12rem,8.75vw,4rem);max-width:none;margin:.6rem 0;line-height:1.1;letter-spacing:-.045em;}
+ .opening > .compass {position:static;grid-column:2;grid-row:2;justify-self:center;align-self:center;width:100%;max-width:13rem;height:auto;opacity:1;z-index:0;}
+ .opening .prompt {grid-column:1/-1;grid-row:3;margin:.9rem 0 .65rem;}
+ .choices {grid-column:1/-1;grid-row:4;}
  .choices a {min-height:60px;font-size:clamp(1.15rem,5.5vw,1.65rem);}
- .openingCopy {width:100%;}
+ .lightLink {grid-column:1/-1;grid-row:5;justify-self:start;margin-top:.65rem;}
  .pathwayGrid {grid-template-columns:1fr;gap:2.5rem;}
  .smallCompass {display:none;}
  .pathwayHeading h2 {font-size:clamp(2.55rem,10.5vw,4rem);}
@@ -67,4 +70,4 @@
  @keyframes dial-settle {from{transform:rotate(20deg);opacity:.62;}to{transform:rotate(0deg);opacity:1;}}
 }
 
-@media(max-width:380px){.opening > .compass{right:-23%;}}
+@media(max-width:350px){.opening {grid-template-columns:minmax(0,1fr) minmax(90px,37%);column-gap:.75rem;}.opening h1 {font-size:clamp(1.98rem,9.5vw,2.18rem);}}
