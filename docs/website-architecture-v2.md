@@ -988,3 +988,7 @@ Owner-approved cinematic candidate (local-only, separate branch): ordinary scrol
 ## 2027 Let’s Talk candidate (2027-01-02)
 
 Local-only entry-page redesign based on the approved desktop/mobile Let’s Talk mockups: plum, powder-blue and modern type, the separate smiling portrait with metadata stripped, restrained waveform/speech bubble and both immediately available contact actions. All existing program, inquiry, form-token, idempotency, attribution, booking, email, navigation and metadata contracts remain unchanged; no calendar/backend changes.
+
+## 2027 My Story and reading destination (2027-01-02)
+
+Local candidate from the approved 2027 handoff. The unedited square portrait and complete owner-approved story replace the earlier narrative; identity context, existing real paths and ProfilePage metadata are retained. See how I think opens /martin/read with three real destinations and decorative motion. LinkedIn is explicitly labeled personal profile pending confirmation of its Posts activity deep link; no social integration. No backend or production change.
