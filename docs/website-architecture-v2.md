@@ -970,3 +970,7 @@ Local preview only; not pushed, not released. Preserves URLs, the minimalist des
 ## Independent improvement: conversation entry points (`/lets-talk`, `/transition`)
 
 Approved by Martin and built 2026-12-27 on `feat/customer-journey-design` (from `main` `27de116`). **Local only: not pushed, merged or deployed; release needs separate approval.** Outside the numbered phases; it authorizes none of them. Details: [implemented handover](design/customer-journey/IMPLEMENTED-HANDOVER.md).
+
+## Homepage 2027 — owner feedback (2027-01-02)
+
+Local candidate after the initial homepage release: the ribbon holds for two seconds and morphs once to the M over two seconds without pinning or intercepting page scrolling. Reduced-motion and no-script visitors retain a static M. The personal introduction uses the owner’s revised title and promise; other homepage visuals, navigation, links and metadata are unchanged. No further page redesign or release is implied.

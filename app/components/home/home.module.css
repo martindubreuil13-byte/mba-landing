@@ -58,8 +58,7 @@
               linear-gradient(117deg, #2b0d1b, #350f21 68%, #260a18);
   font-family: var(--display-face), sans-serif;
   color: var(--ivory);
-  position: sticky;
-  top: 0;
+  position: relative;
   display: grid;
   align-content: center;
   min-height: 100svh;
@@ -227,8 +226,4 @@
     transform: none;
     margin-top: clamp(20px, 100svh - 185vw, 7.1svh);
   }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .track:has(svg[data-motion])::after { content: ""; display: block; height: 46svh; }
-  .cue { opacity: var(--cue-opacity, 1); }
 }

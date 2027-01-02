@@ -9,13 +9,13 @@ export default function HomeIdentity() {
       <div className={styles.intro}>
         <h2 id="home-identity">
           I’m Martin Dubreuil,{" "}<br />
-          <strong>a business architect.</strong>
+          <strong>The Modern Business Architect.</strong>
         </h2>
         <div className={styles.story}>
-          <p>I work with first-time founders, startup teams, professionals moving into consulting, and owners of small and mid-sized businesses.</p>
-          <p>Together, we shape what you sell, test it with customers and build the tools and processes to deliver it. We decide where people need to make the call and where AI can do the work. That’s what I mean by architected intelligence.</p>
+          <p>I work with first-time founders, startup teams, professionals building their own practice, and small and mid-sized businesses looking to modernize.</p>
+          <p>Whether your idea is still in your head or your business has been running for years, we start where you are. Together, we test your assumptions with customers, design a business model that makes money, and build a plan to reach your market. Then we put it to work.</p>
         </div>
-        <p className={styles.promise}>Then we make it better.</p>
+        <p className={styles.promise}>I take business ideas and architect them into existence.</p>
         <Link className={styles.talk} href="/lets-talk">
           Let’s talk <ArrowUpRight aria-hidden size={20} strokeWidth={1.5} />
         </Link>

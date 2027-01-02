@@ -61,44 +61,51 @@ export default function HomeRibbon() {
   const ref = useRef<SVGSVGElement>(null);
   useEffect(() => {
     const svg = ref.current;
-    const hero = svg?.closest("section");
-    const scene = hero?.firstElementChild;
-    if (!svg || !scene || !hero) return;
+    if (!svg) return;
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     const mobile = matchMedia("(max-width: 767px) and (orientation: portrait)");
     const paths = svg.querySelectorAll("path");
     let frame = 0;
-    let last = -1;
-    function paint() {
-      frame = 0;
-      if (!hero || !scene) return;
-      const track = hero.getBoundingClientRect();
-      const run = track.height - scene.getBoundingClientRect().height;
-      const q = reduced.matches || run <= 0 ? 1 : Math.min(1, Math.max(0, -track.top / run));
-      if (track.bottom < 0 || last === q) return;
-      last = q;
-      hero.style.setProperty("--cue-opacity", String(1 - smooth((q - .4) / .54)));
+    let timer = 0;
+    let progress = 1;
+    let start = 0;
+    const paint = (q: number) => {
+      progress = q;
       paths.forEach((node, i) => {
         const values = ribbon(strands[i], q, mobile.matches);
         node.setAttribute("d", values.d);
         node.setAttribute("stroke-width", String(values.strokeWidth));
         node.setAttribute("opacity", String(values.opacity));
       });
-    }
-    const update = () => { if (!frame) frame = requestAnimationFrame(paint); };
-    svg.dataset.motion = "ready";
-    const resize = () => { last = -1; update(); };
-    paint();
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", resize);
-    reduced.addEventListener("change", update);
-    return () => {
-      delete svg.dataset.motion;
-      hero.style.removeProperty("--cue-opacity");
+    };
+    const stop = () => {
+      window.clearTimeout(timer);
       cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", update);
-      window.removeEventListener("resize", resize);
-      reduced.removeEventListener("change", update);
+    };
+    const settle = () => { stop(); paint(1); };
+    const animate = (now: number) => {
+      const q = Math.min(1, (now - start) / 2000);
+      paint(q);
+      if (q < 1) frame = requestAnimationFrame(animate);
+    };
+    const resize = () => paint(progress);
+    const onPreferenceChange = () => { if (reduced.matches) settle(); };
+    svg.dataset.motion = "ready";
+    if (reduced.matches) paint(1);
+    else {
+      paint(0);
+      timer = window.setTimeout(() => {
+        start = performance.now();
+        frame = requestAnimationFrame(animate);
+      }, 2000);
+    }
+    mobile.addEventListener("change", resize);
+    reduced.addEventListener("change", onPreferenceChange);
+    return () => {
+      stop();
+      delete svg.dataset.motion;
+      mobile.removeEventListener("change", resize);
+      reduced.removeEventListener("change", onPreferenceChange);
     };
   }, []);
   return (
