@@ -48,7 +48,7 @@ export default function QuestionsIndex(){
                   <h2><Link href={item.href} prefetch={false}>{item.title}</Link></h2>
                   {!index&&<p className={styles.latest}>Latest · {item.date}</p>}
                 </div>
-                {item.summary?<button type="button" disabled={!ready} aria-label={`${expanded?"Close":"Open"} overview: ${item.title}`} aria-expanded={expanded} aria-controls={`overview-${item.number}`} onClick={()=>setOpen(expanded?null:item.number)} className={styles.toggle}>{expanded?<Minus aria-hidden="true"/>:<Plus aria-hidden="true"/>}</button>:<Link href={item.href} aria-label={`Read the full answer: ${item.title}`} className={styles.toggle}><ArrowRight aria-hidden="true" size={20}/></Link>}
+                {item.summary?<button type="button" disabled={!ready} aria-label={`${expanded?"Close":"Open"} overview: ${item.title}`} aria-expanded={expanded} aria-controls={`overview-${item.number}`} onClick={()=>setOpen(expanded?null:item.number)} className={styles.toggle}>{expanded?<Minus aria-hidden="true"/>:<Plus aria-hidden="true"/>}</button>:<span aria-hidden="true" className={styles.directArrow}><ArrowRight size={20}/></span>}
               </div>
               {item.summary&&<div id={`overview-${item.number}`} hidden={!expanded} className={styles.overview}>
                 <div className={styles.overviewMeta}><span>Overview</span><span>{item.date}</span></div>

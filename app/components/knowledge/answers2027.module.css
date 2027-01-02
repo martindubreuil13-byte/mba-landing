@@ -25,6 +25,7 @@
 .title h2 a:hover {color:var(--berry);text-decoration:underline;text-underline-offset:.2em;}
 .latest{font-size:.75rem;color:var(--berry);margin-top:.5rem;line-height:1.35;}
 .toggle {display:grid;place-items:center;min-width:44px;min-height:44px;color:var(--berry);cursor:pointer;}
+.directArrow {display:grid;place-items:center;width:44px;height:44px;color:var(--berry);pointer-events:none;}
 .toggle:disabled {opacity:.45;cursor:default;}
 .toggle svg {width:22px;height:22px;stroke-width:1.5;}
 .overview {padding:0 3.5rem 1.4rem clamp(3.75rem,4.2vw,4.7rem);color:var(--ink);font-size:clamp(1rem,1.4vw,1.2rem);}
