@@ -69,16 +69,17 @@ describe("/business-rearchitecture content", () => {
 });
 
 describe("/business-rearchitecture wiring", () => {
-  it("is in the sitemap, the footer and llms.txt, and is classed as a service page", () => {
+  it("is in the sitemap, Work With Me and llms.txt, and is classed as a service page", () => {
     // The sitemap module needs the server runtime, so check the route list in its source; the sitemap route's own test covers generation.
     expect(read("sitemap-data.ts")).toContain('"/business-rearchitecture"');
-    expect(read("components/Footer.tsx")).toContain('href="/business-rearchitecture"');
+    expect(read("work/WorkPathways.tsx")).toContain('href="/business-rearchitecture"');
+    expect(read("components/PublicLegalFooter.tsx")).not.toContain('href="/business-rearchitecture"');
     expect(read("llms.txt/route.ts")).toContain("/business-rearchitecture");
     expect(contentCategory("/business-rearchitecture")).toBe("Services");
   });
 
   it("is NOT in the primary navigation", () => {
-    // A distinct enterprise proposition: reachable from the footer, not listed in the primary navigation.
+    // A distinct enterprise proposition: reachable from Work With Me, not listed in the primary navigation.
     expect([...NAV_CATEGORIES.flatMap((c) => c.links), NAV_CTA].some((l) => l.href.startsWith("/business-rearchitecture"))).toBe(false);
     expect(read("components/Navigation.tsx")).not.toMatch(/href[:=]\s*["']\/business-rearchitecture/);
     expect(activeCategory("/business-rearchitecture")).toBeUndefined();

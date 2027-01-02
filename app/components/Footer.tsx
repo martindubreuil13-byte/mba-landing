@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import AskDialog from "@/app/components/knowledge/AskDialog";
+import PublicLegalFooter from "./PublicLegalFooter";
 
 /** Pages that mount their own Ask a Question dialog and link to it ("Ask me directly"). Elsewhere the footer offers it. */
 export const PAGES_WITH_OWN_ASK = new Set(["/knowledge", "/answers", "/thinking"]);
@@ -20,23 +21,11 @@ function KnowledgeFooterLink() {
 export default function Footer() {
   const pathname = usePathname();
 
-  // The homepage is a single full-screen composition with no site footer. It still gets a slim legal strip so the privacy notice and
-  // "Analytics preferences" are reachable from every public page, before and after a visitor has made a choice.
-  if (pathname === "/") {
-    return (
-      // The hero above is `sticky` and stays pinned over the viewport for the whole page, so the strip must paint above it (z-20) or it is unreachable.
-      <footer className="relative z-20 w-full bg-[#f5f1ed] px-6 py-6 text-xs text-[#1a1816]/65 md:px-12 lg:px-16">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-5 gap-y-2">
-          <span>© 2026</span>
-          <Link href="/privacy" className="underline underline-offset-2 hover:text-[#1a1816] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6b1f1f]">
-            Privacy
-          </Link>
-          <ConsentPreferencesLink />
-          <KnowledgeFooterLink />
-        </div>
-      </footer>
-    );
+  // The 2027 public legal strip is deliberately distinct from the existing admin shell.
+  if (pathname !== "/admin" && !pathname.startsWith("/admin/")) {
+    return <PublicLegalFooter pathname={pathname} ownsAsk={PAGES_WITH_OWN_ASK.has(pathname)} focused={FOCUSED_PAGES.has(pathname)} />;
   }
+
 
   return (
     <>

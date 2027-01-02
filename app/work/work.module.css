@@ -71,3 +71,11 @@
 }
 
 @media(max-width:350px){.opening {grid-template-columns:minmax(0,1fr) minmax(90px,37%);column-gap:.75rem;}.opening h1 {font-size:clamp(1.98rem,9.5vw,2.18rem);}}
+
+/* A distinct enterprise destination, not one of the eight fixed program records.
+   It is a plain sibling link directly beneath the existing-business choice. */
+.choices .enterpriseChoice{min-height:52px;padding:.7rem 0 .7rem 1rem;border-left:1px solid rgb(206 236 251 / 55%);border-bottom:0;gap:1rem;color:var(--ice);}
+.enterpriseChoice small,.enterpriseChoice strong{display:block;}
+.enterpriseChoice small{font:500 .61rem/1.5 var(--label-face),sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--ivory);}
+.enterpriseChoice strong{font:500 clamp(.96rem,1.7vw,1.35rem)/1.25 var(--display-face),sans-serif;letter-spacing:-.02em;margin-top:.18rem;}
+.enterpriseChoice>svg{flex:none;width:1.1rem;height:1.1rem;}

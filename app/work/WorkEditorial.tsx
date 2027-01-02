@@ -62,7 +62,7 @@ function TurningPage({turn,onFinish}:{turn:Turn;onFinish:()=>void}){
 }
 
 /** One finite, reader-controlled book. Every reason is real server-rendered
- * text. No event handler is installed on the page, document or window. */
+ * text. Turning gestures and keys are scoped to the book itself. */
 export default function WorkEditorial(){
   const ready=useReady();
   const [page,setPage]=useState(0);
@@ -73,6 +73,27 @@ export default function WorkEditorial(){
   const stage=useRef<HTMLDivElement>(null),nextButton=useRef<HTMLButtonElement>(null);
   const queuedFrame=useRef(0);
   const gesture=useRef<{x:number;y:number;id:number}|null>(null);
+
+  // The static eight-page book becomes one fitted stage after hydration.
+  // Resolve an explicit fragment once the hydrated layout is ready, without
+  // pinning the page or reacting to ordinary document scrolling.
+  useEffect(()=>{
+    if(!ready)return;
+    let first=0,second=0;
+    const align=()=>{
+      if(window.location.hash!=="#why-heading")return;
+      cancelAnimationFrame(first);cancelAnimationFrame(second);
+      first=requestAnimationFrame(()=>{
+        second=requestAnimationFrame(()=>{
+          const anchor=document.getElementById("why-heading");
+          if(window.location.hash==="#why-heading"&&anchor)anchor.scrollIntoView({block:"start",behavior:"instant"});
+        });
+      });
+    };
+    align();
+    window.addEventListener("hashchange",align);
+    return()=>{cancelAnimationFrame(first);cancelAnimationFrame(second);window.removeEventListener("hashchange",align);};
+  },[ready]);
 
   const capture=useCallback((from:number):Snapshot|undefined=>{
     const node=stage.current?.querySelector(`[data-work-book-page="${from}"]`);

@@ -4,6 +4,7 @@ import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import Navigation from "./Navigation";
+import WorkPathways from "../work/WorkPathways";
 import { NAV_CATEGORIES, NAV_CTA, activeCategory } from "./navigation-structure";
 
 /** The public navigation: structure, destinations, current-page marking. Opening and closing menus needs a real browser and is not covered here. */
@@ -44,9 +45,13 @@ describe("structure", () => {
     expect(read("components/PickMyBrain.tsx")).toMatch(/id="pick-my-brain"[\s\S]{0,120}scroll-mt-/);
   });
 
-  it("keeps Business Re-Architecture out of the primary navigation and in the footer", () => {
+  it("keeps the distinct Business Re-Architecture page out of the primary navigation, discoverable from the existing-business pathway without script", () => {
     expect(render("/")).not.toContain('href="/business-rearchitecture"');
-    expect(read("components/Footer.tsx")).toContain('href="/business-rearchitecture"');
+    const opening = renderToStaticMarkup(<WorkPathways>{null}</WorkPathways>);
+    expect(opening).toMatch(/I already run a business\.[\s\S]*?<\/a><a[^>]*href="\/business-rearchitecture"/);
+    expect(opening.match(/href="\/business-rearchitecture"/g)).toHaveLength(1);
+    expect(opening).toContain('Enterprise advisory');
+    expect(read("components/PublicLegalFooter.tsx")).not.toContain('href="/business-rearchitecture"');
   });
 
   it.each([...allLinks, NAV_CTA].map((l) => l.href))("leads somewhere real: %s", (href) => {
