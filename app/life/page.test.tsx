@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
+vi.mock("next/font/google", () => ({ DM_Sans:()=>({variable:"body"}), Space_Grotesk:()=>({variable:"display"}) }));
 import { INTRO_BOOKING_PATH } from "@/app/lib/booking";
 import { NAV_CATEGORIES, NAV_CTA } from "@/app/components/navigation-structure";
 import { STATIC_DISCOVERY_RECORDS } from "@/app/lib/pick-my-brain/content";

@@ -1060,3 +1060,8 @@ Owner-selected compact public legal strip with current site-year and existing pr
 ## 2027 publication detail candidate (2027-01-02)
 
 The public per-title reading template adopts the powder-blue cover stage, plum/ivory navigation, modern display face and equally weighted retailer rows. Original cover dimensions, all body paragraphs, facts, availability, actual retailer URLs, labels, related links, metadata and structured data stay unchanged. The library index and shared admin preview body are untouched. No JavaScript is needed for content or links.
+
+### 2027 interactive tools
+- The Napkin Principle and Business Idea Reality Check use a shared presentation-only frame retaining the original client flows, values, result and consent controls. The decorative Napkin artwork uses the existing coffee-shop worked example (not participant values or defaults); Reality Check displays the existing question count, not a score.
+- The standalone Monday Experiment retains its canvas model, category colours, control ranges, legend, reset and closing/consent journey. Its presentation now uses the 2027 palette, display type, compact opening and a branded map panel without changing a calculation or persisting information.
+- All tool states, units, calculations, API contracts, private result routes, consent, persistence and SEO remain as before; the public entry routes and resource index are unchanged.
