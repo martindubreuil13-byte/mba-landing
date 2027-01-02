@@ -1008,3 +1008,7 @@ Owner-requested refinement: reflective portrait and a fragment of the final fing
 ## 2027 Knowledge Hub candidate (2027-01-02)
 
 Approved search-first entrance: the plum/ivory/powder-blue palette, desktop ribbon and mobile question mark, compact independent routes to Answers and Thinking, and a separate private question invitation. Original search, analytics attribution, results, recipient privacy and question dialog behavior preserved. No contextual pairing, new search intelligence or other page redesign. Local candidate only.
+
+## 2027 Questions & Answers candidate (2027-01-02)
+
+Approved pale-blue folded leaf and compact newest-first live list; the Q morphs into A only when a reader opens an optional existing published discovery overview, not on a timer. Direct article links, dates, latest designation, show-all, private question entry and metadata remain; no generated answers, canonical article changes or backend changes. Local candidate only.

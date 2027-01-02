@@ -53,7 +53,7 @@ describe("Knowledge Hub", () => {
   });
 
   it.each([
-    ["Questions & Answers", AnswersPage, ANSWERS, "question-index", "Questions worth answering properly."],
+    ["Questions & Answers", AnswersPage, ANSWERS, "question-index", "Questions& Answers."],
     ["Thinking", ThinkingPage, THINKING_ARTICLES, "thinking-index", "Entrepreneurial business architecture. Thinking"],
   ] as const)("gives %s its own page: the latest piece, then every piece, then a private way to answer back", (_name, Page, list, id, heading) => {
     const html = renderToStaticMarkup(<Page />);

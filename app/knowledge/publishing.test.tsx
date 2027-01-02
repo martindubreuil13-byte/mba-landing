@@ -8,6 +8,7 @@ import { THINKING_ARTICLES, type ThinkingEntry } from "@/app/lib/knowledge/think
 
 /** Publishing: adding a piece to the top of its shared list is all it takes to lead its page and head its index. No layout is edited by hand. */
 vi.mock("next/navigation", () => ({ usePathname: () => "/answers" }));
+vi.mock("next/font/google", () => ({ DM_Sans: () => ({variable:"dm-sans"}), Inter: () => ({variable:"inter"}), Space_Grotesk: () => ({variable:"space-grotesk"}) }));
 vi.mock("@/app/lib/knowledge/answers", async (original) => {
   const real = await original<typeof import("@/app/lib/knowledge/answers")>();
   const next: AnswerEntry = { href: "/answers/a-future-question", number: "999", title: "A question not yet asked", date: "January 1, 2030", featured: false };
@@ -32,8 +33,10 @@ describe("new content", () => {
     const index = new RegExp(`<ol id="${id}"[\\s\\S]*?</ol>`).exec(html)![0];
     expect([...index.matchAll(/href="([^"]+)"/g)].map((match) => match[1])).toEqual(list.map((entry) => entry.href));
     const rows = index.split("<li").slice(1);
-    expect(rows[0]).toContain("Leading here");
-    expect(rows.filter((row) => row.includes("Leading here"))).toHaveLength(1);
+    const leadLabel = id === "question-index" ? "Latest ·" : "Leading here";
+    expect(rows[0]).toContain(leadLabel);
+    expect(rows.filter((row) => row.includes(leadLabel))).toHaveLength(1);
+    if (id === "question-index") expect(rows[0]).not.toContain("Open overview:");
     expect(html).toContain(`Show all ${list.length}`);
   });
 });
