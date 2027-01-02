@@ -247,3 +247,35 @@
     .ribbonMobile {display:block;}
   }
 }
+
+/* An ink thread joins the hero and introduction without extending the page or
+   intercepting interaction. The static composition is legible without script. */
+.identity { --continuation-depth: clamp(3rem, 10vw, 10rem); }
+.continuation {
+  --continuation-rise: var(--continuation-depth);
+  position:absolute;
+  width:100%;
+  height:calc(var(--continuation-rise) + var(--continuation-depth));
+  left:0;
+  top:calc(-1 * var(--continuation-rise));
+  pointer-events:none;
+  overflow:visible;
+}
+@media (max-width:800px) {
+  .identity { --continuation-depth: 3rem; }
+  .continuation [data-continuation-main] {stroke-width:2.35;}
+  .continuation [data-continuation-secondary] {stroke-width:1.4;}
+}
+/* Initial states are in the stylesheet, not applied after a visitor has seen
+   the final artwork. Static reduced-motion/no-JS and older browsers remain readable. */
+@media (scripting:enabled) and (prefers-reduced-motion:no-preference) {
+  .continuation {opacity:0;}
+  .continuation[data-geometry="ready"] {opacity:1;}
+  .continuation path {stroke-dasharray:1;stroke-dashoffset:1; transition:stroke-dashoffset 1.25s cubic-bezier(.24,.64,.3,1);}
+  .continuation.continuationRevealed path {stroke-dashoffset:0;}
+  .intro [data-intro-reveal] {opacity:.8;transform:translateY(14px);transition:opacity .75s ease-out,transform .75s cubic-bezier(.22,.68,.32,1);}
+  .intro h2[data-intro-reveal] {opacity:.68;transform:translateY(18px);}
+  .intro [data-intro-reveal].continuationRevealed {opacity:1;transform:translateY(0);}
+  .intro .story.continuationRevealed {transition-delay:.10s;}
+  .intro .promise.continuationRevealed {transition-delay:.14s;}
+}

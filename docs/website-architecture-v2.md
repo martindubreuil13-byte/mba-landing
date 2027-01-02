@@ -978,3 +978,5 @@ Local candidate after the initial homepage release: the ribbon holds for two sec
 ## Homepage motion refinement (2027-01-02)
 
 Local-only candidate after owner review: immediate five-second M formation replaces the two-second hold. The opening ribbon is server-rendered for scripting-enabled browsers before hydration; no-JS/reduced-motion visitors retain a static M. Normal scrolling, headline, copy, styling and all other interactions remain unchanged.
+
+Homepage continuation: local owner-review candidate adds two fine decorative strands across the dark-to-light boundary and a once-only gentle introduction reveal. Five-second M motion, ordinary scrolling, all approved copy, links, metadata and static reduced-motion/no-JS behavior are retained. No other pages changed.
