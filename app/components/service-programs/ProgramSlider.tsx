@@ -58,8 +58,8 @@ export default function ProgramSlider(){
       {PROGRAMS.length>1&&<>
         <p className={styles.situation} aria-hidden="true"><span>{program.number} / </span>{program.hook}</p>
         <div className={styles.slider} data-dense={PROGRAMS.length>10}>
-          <div className={styles.rail} aria-hidden="true">
-            {PROGRAMS.map((p,i)=><span key={p.slug} className={styles.stop} data-selected={i===shown} style={{left:`${i/LAST*100}%`}}/>)}
+          <div className={styles.rail} aria-hidden="true" style={{"--progress":`${shown / LAST * 100}%`} as React.CSSProperties}>
+            {PROGRAMS.map((p,i)=><span key={p.slug} className={styles.stop} data-selected={i===shown} data-passed={i<shown} style={{left:`${i/LAST*100}%`}}/>)}
           </div>
           <input type="range" aria-label="Business situation" min={0} max={LAST} step={1} value={shown}
             aria-valuetext={`Program ${shown+1} of ${PROGRAMS.length}: ${program.hook}`}
