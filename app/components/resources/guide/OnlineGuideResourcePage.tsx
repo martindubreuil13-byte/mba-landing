@@ -96,14 +96,14 @@ export default function OnlineGuideResourcePage(props: Props) {
     <>
       <Navigation />
       <div className="h-16" />
-      <main className="w-full bg-white text-[#1a1816]">
+      <main data-resource-reader className="w-full bg-white text-[#1a1816]">
         <ResourceGuideProvider slug={slug} title={title} consent={consentProps} checkInbox={config.access.checkInbox}>
           <ResourceEventTracker slug={slug} />
 
           <article className="w-full px-6 md:px-12 lg:px-16 pt-24 md:pt-32 pb-16 md:pb-24">
             <div className="max-w-5xl mx-auto">
               <header className="grid grid-cols-1 md:grid-cols-[280px_1fr] gap-10 md:gap-16">
-                <div className="w-full max-w-[220px] md:max-w-[280px]">
+                <div data-resource-cover className="w-full max-w-[220px] md:max-w-[280px]">
                   <ResourceCover coverUrl={props.coverUrl} title={title} />
                 </div>
                 <div className="space-y-8">

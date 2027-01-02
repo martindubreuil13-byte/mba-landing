@@ -1065,3 +1065,7 @@ The public per-title reading template adopts the powder-blue cover stage, plum/i
 - The Napkin Principle and Business Idea Reality Check use a shared presentation-only frame retaining the original client flows, values, result and consent controls. The decorative Napkin artwork uses the existing coffee-shop worked example (not participant values or defaults); Reality Check displays the existing question count, not a score.
 - The standalone Monday Experiment retains its canvas model, category colours, control ranges, legend, reset and closing/consent journey. Its presentation now uses the 2027 palette, display type, compact opening and a branded map panel without changing a calculation or persisting information.
 - All tool states, units, calculations, API contracts, private result routes, consent, persistence and SEO remain as before; the public entry routes and resource index are unchanged.
+
+## 2027 resource reading candidate (2027-01-02)
+
+The resource detail route has its own plum, ivory and powder-blue reading surface, original cover aspect ratio, complete server-rendered online chapters and distinct worksheet request form. No content, form, consent, member eligibility, confirmation, delivery, analytics or metadata changed. Reading remains available without joining or enabling scripts; printable and worksheet actions retain their former requirements.

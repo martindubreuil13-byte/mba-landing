@@ -1,9 +1,16 @@
+import { DM_Sans, Inter, Space_Grotesk } from "next/font/google";
+import home from "@/app/components/home/home.module.css";
+import styles from "./guide2027.module.css";
 import { createHash } from "node:crypto";
 import type { Metadata } from "next";
 import { getPublishedResourceBySlug } from "@/app/lib/resources/queries";
 import { getPublicCoverUrl } from "@/app/lib/resources/storage";
 import { createPageMetadata } from "@/app/lib/seo";
 import { ResourceStructuredData } from "@/app/components/resources/library-structured-data";
+
+const display = Space_Grotesk({ subsets: ["latin"], variable: "--display-face" });
+const label = Inter({ subsets: ["latin"], variable: "--label-face" });
+const body = DM_Sans({ subsets: ["latin"], variable: "--body-face" });
 
 /**
  * Every published resource gets its own metadata, share image and structured data from what is published, so a
@@ -54,13 +61,13 @@ export default async function Layout({
   if (!resource) return <>{children}</>;
 
   return (
-    <>
+    <div className={`${home.home} ${styles.frame} ${display.variable} ${label.variable} ${body.variable}`}>
       <ResourceStructuredData
         resource={resource}
         pageTitle={`${resource.title} | The Modern Business Architect`}
         coverUrl={resource.cover_image_path ? getPublicCoverUrl(resource.cover_image_path) : null}
       />
       {children}
-    </>
+    </div>
   );
 }
