@@ -1020,3 +1020,7 @@ Owner-requested mobile-only scope: a smaller asymmetrically placed Story portrai
 ## Work With Me editorial refinement (2027-01-02)
 
 Owner-requested scoped refinement: powder-blue progress track and plum compass-style marker on the same native eight-position selector; replace the four generic approach boxes with a clearly labeled illustrative exchange, a three-step quote, extra work and margin walkthrough and a concrete next-job quotation test. The actual catalog, all program IDs, fees, duration, deliverables, disclosure and CTA, hashes/history, keyboard behavior and tracking remain unchanged. Retain coaching, co-design and the separate written implementation engagement. The illustration is not a client outcome. Decorative finite drawing respects reduced motion/no-script and does not block reading. No backend change.
+
+## 2027 Story refinement — desktop portrait and narrative journey (2027-01-02)
+
+The desktop Story portrait is deliberately smaller; the adjacent fingerprint begins drawing at once over roughly five seconds, matching the approved mobile pace without changing the portrait itself. A restrained editorial thread carries the existing story through its five businesses, twenty-plus years and ten countries, with brief progressive reveals of off-screen passages. All narrative wording, destinations, metadata, final signature, mobile opening and separate Reading page remain unchanged. Standard scrolling, no script and reduced motion retain the full readable story.
