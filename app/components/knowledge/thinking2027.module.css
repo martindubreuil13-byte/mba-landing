@@ -20,6 +20,7 @@
 .featureArt>span,.kicker {font:500 .7rem/1.4 var(--label-face),sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--berry);}
 .quotes {pointer-events:none;}
 .extract {font:400 clamp(2.7rem,4.4vw,4.3rem)/1.13 var(--display-face),sans-serif;letter-spacing:-.042em;max-width:18ch;}
+.extract p {text-wrap:balance;}
 .extract strong {display:block;color:var(--berry);font-weight:700;}
 .deck {font-size:clamp(1rem,1.5vw,1.4rem);line-height:1.5;max-width:44ch;margin-top:1.2rem;color:#604554;}
 .read {display:inline-flex;align-items:center;justify-content:space-between;gap:1.6rem;background:var(--plum);color:var(--ivory);padding:.85rem 1.4rem;min-height:54px;font-weight:500;margin-top:clamp(1.5rem,2.1vw,2rem);}
