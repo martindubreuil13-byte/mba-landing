@@ -90,7 +90,7 @@ export function ReaderThreads(){
     <svg className={styles.threads} ref={ref} aria-hidden="true" focusable="false" viewBox="0 0 100 300" preserveAspectRatio="none" fill="none">
       {routePaths.map((d,j)=><path key={j} d={d} stroke={tones[j%5]} opacity=".72" strokeWidth="1.1" vectorEffect="non-scaling-stroke" />)}
     </svg>
-    <svg className={styles.mobileThreads} aria-hidden="true" focusable="false" viewBox="0 0 300 100" fill="none">
+    <svg className={styles.mobileThreads} aria-hidden="true" focusable="false" viewBox="29 0 242 105" preserveAspectRatio="none" fill="none">
       <g transform="translate(300 0) rotate(90)">
         {routePaths.map((d,j)=><path key={j} d={d} stroke={tones[j%5]} opacity=".72" strokeWidth=".84" pathLength={1} style={{animationDelay:`${j*13}ms`}}/>)}
       </g>

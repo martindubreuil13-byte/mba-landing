@@ -61,7 +61,7 @@
   .opening {min-height:auto;grid-template-columns:minmax(0,1fr);gap:1.25rem;padding-block:clamp(1.7rem,5vw,2.4rem) 2rem;}
   .opening h1 {max-width:15ch;font-size:clamp(2.1rem,9.3vw,4.1rem);line-height:1.08;margin:1rem 0;}
   .photo {width:min(73vw,21rem);max-width:100%;justify-self:center;margin-block:.3rem .4rem;}
-  .portraitTrace {left:-20%;top:-11%;width:125%;}
+  .portraitTrace {left:-29%;top:-23%;width:133%;}
   .scrollCue {margin-top:.3rem;}
   .history {display:flex;flex-direction:column;}
   .history h2 {margin:0 0 1.7rem;}
@@ -74,7 +74,7 @@
   .readerGrid h1 {margin-bottom:.35rem;font-size:clamp(3rem,13vw,5rem);}
   .threadBox {height:auto;min-height:0;margin:0 auto;width:min(100%,22rem);}
   .threads {display:none;}
-  .mobileThreads {display:block;width:100%;height:auto;max-height:80px;margin:.4rem auto .6rem;}
+  .mobileThreads {display:block;width:100%;height:clamp(62px,17vw,80px);margin:.4rem auto .6rem;}
   .destinations {margin-left:0;grid-template-rows:repeat(3,minmax(5.8rem,auto));}
   .destination {grid-template-columns:34px minmax(0,1fr) 19px;gap:.75rem;padding:1rem .1rem;}
   .destination>svg:first-child {width:29px;height:29px;}
