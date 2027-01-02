@@ -9,6 +9,7 @@ import { FakeDb } from "@/app/lib/test/fake-supabase";
  */
 const db = vi.hoisted(() => ({ current: null as unknown as { client: () => unknown } }));
 vi.mock("server-only", () => ({}));
+vi.mock("next/font/google", () => ({ DM_Sans: () => ({variable:"dm-sans"}), Inter: () => ({variable:"inter"}), Space_Grotesk: () => ({variable:"space-grotesk"}) }));
 // The stand-in has no file storage: a cover address is all the Library page asks of it.
 vi.mock("@/app/lib/supabase/service", () => ({
   getServiceClient: () => ({ ...(db.current.client() as object), storage: { from: () => ({ getPublicUrl: (path: string) => ({ data: { publicUrl: `https://covers.test/${path}` } }) }) } }),
