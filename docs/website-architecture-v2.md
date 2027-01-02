@@ -1032,3 +1032,7 @@ Owner-selected Hub-only scope. The full search/invitation is rendered only by th
 ## 2027 Thinking index candidate (2027-01-02)
 
 Approved ivory folded lead essay presentation, finite decorative quotes, exact published lead extract keyed by its route with a separate editorial deck; future lead uses its title and standfirst. Actual lead number/date/title/author and full canonical archive preserved, including mobile show-all and direct links. No article edits, title/metadata changes, contextual pairing or backend changes. Local candidate only.
+
+## Work With Me: seven-reason book (2027-01-02)
+
+Owner-approved replacement of the quote dialogue and order illustration with the reviewed physical book study. The cover and seven short statements use the exact approved original vector illustrations, finite turning and incoming ink state; no new offer or body copy. Desktop has a spread, phones a single page. All reasons are server-rendered, with native static reading if scripts are unavailable and instant reduced-motion navigation. Previous/next/direct buttons, scoped keyboard and horizontal touch gestures never capture document scrolling or the preceding selector's keyboard. The #why-heading deep link, original written implementation/coaching scope, definition link, all eight program records, pricing, compass, slider, Hub-only footer and contact routes are preserved. No backend or tracking changes.
