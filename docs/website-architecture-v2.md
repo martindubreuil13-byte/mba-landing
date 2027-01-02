@@ -19,6 +19,8 @@ Applies to this and subsequent website architecture releases; supersedes repeate
 
 ## Status
 
+**2027 homepage (2 January): local review only.** On Martin’s start signal, the isolated homepage redesign uses the approved V2 ribbon, responsive typography and introduction. Existing navigation, links, public identity text, conditional featured publication, metadata and structured data remain. No rollout to other routes, backend or publication change. Review on desktop and mobile before any release decision.
+
 **Overall Phase 04 — Library: CLOSED — LIVE — OWNER ACCEPTED, December 12, 2026.** Martin confirmed visual acceptance of the live Phase 04.06 implementation and authorized formal closure of both Phase 04.06 and overall Phase 04. Technical limitations and deferred work remain recorded; they do not authorize further implementation. **Do not start Phase 05.**
 
 **Phase 04.06 (2026-12-12): CLOSED — LIVE — OWNER ACCEPTED.** Books & Publications harmonization is live at `530c5a0` after PR #34 and one controlled promotion. Consolidated staged real-data validation passed; see the [release record](#phase-0406-production-release--2026-12-12).

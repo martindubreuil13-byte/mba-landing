@@ -1,0 +1,234 @@
+.home {
+  --plum: #2d0b19;
+  --ink: #33101e;
+  --ice: #ceecfb;
+  --ivory: #fbf6eb;
+  --paper: #faf8f3;
+  --berry: #702244;
+  --gutter: 5.2vw;
+  font-family: var(--body-face), sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.home ::selection {
+  background: var(--ice);
+  color: var(--plum);
+}
+
+/* Use the existing navigation, including the native fallback and both menus.
+   Only the fixed bar is dark; menu contents retain a light reading surface. */
+.home > nav {
+  background: var(--plum);
+  border-color: rgb(251 246 235 / 8%);
+  font-family: var(--label-face), sans-serif;
+}
+.home > nav > a,
+.home > nav > button,
+.home > nav summary,
+.home > nav > ul > li > :is(a, button) {
+  color: var(--ivory);
+}
+.home > nav > ul > li > :is(a, button):is(:hover, :focus-visible, [aria-expanded="true"]),
+.home > nav > :is(a, button):hover {
+  color: var(--ice);
+}
+.home > nav :is(a, button, summary):focus-visible,
+.home > nav > ul > li > :focus-visible > span,
+.hero a:focus-visible {
+  outline-color: var(--ice);
+}
+.home > nav > a[href="/lets-talk"],
+.home > nav > div > a[href="/lets-talk"] {
+  background: var(--ice);
+  color: var(--plum);
+}
+.home > nav a[href="/lets-talk"]:hover {
+  background: var(--ivory);
+}
+.home > nav :is([data-nav-panel], details > div, [id="mobile-navigation-menu"]) {
+  background: var(--paper);
+}
+.home > nav :is([data-nav-panel], details > div, [id="mobile-navigation-menu"]) :focus-visible {
+  outline-color: var(--berry);
+}
+
+.hero {
+  background: radial-gradient(circle 67vw at 86% 55%, rgb(124 47 81 / 28%), transparent),
+              linear-gradient(117deg, #2b0d1b, #350f21 68%, #260a18);
+  font-family: var(--display-face), sans-serif;
+  color: var(--ivory);
+  position: sticky;
+  top: 0;
+  display: grid;
+  align-content: center;
+  min-height: 100svh;
+  padding: 96px 0 104px var(--gutter);
+  overflow: clip;
+}
+.kicker, .cue, .talk {
+  font-family: var(--label-face), sans-serif;
+  text-transform: uppercase;
+}
+.kicker {
+  font-size: clamp(.66rem, .9vw, 1rem);
+  letter-spacing: .16em;
+  color: var(--ice);
+  margin-bottom: 2.45vw;
+}
+.hero h1 {
+  font-size: 7vw;
+  letter-spacing: -.043em;
+  line-height: 1.08;
+}
+.hero h1 strong, .intro h2 strong { font-weight: 700; }
+.hero a {
+  display: inline-block;
+  margin-top: 1.7vw;
+  color: var(--ice);
+  font-size: 4.93vw;
+  line-height: 1.14;
+  letter-spacing: -.043em;
+}
+.hero a:hover { text-decoration: underline .035em; text-underline-offset: .14em; }
+.cue {
+  position: absolute;
+  bottom: 4.4svh;
+  left: var(--gutter);
+  display: flex;
+  align-items: end;
+  gap: .7rem;
+  line-height: 1;
+  color: var(--ice);
+  letter-spacing: .18em;
+  font-size: .7rem;
+}
+.cue::before {
+  content: "";
+  width: 1px;
+  height: 4.5svh;
+  background: currentColor;
+}
+.identity {
+  z-index: 1;
+  position: relative;
+  padding-inline: var(--gutter);
+  background: var(--paper);
+}
+.intro {
+  padding-block: clamp(5rem, 13vw, 14rem) 5rem;
+  display: grid;
+  min-height: calc(100svh - 64px);
+  grid-template-columns: 48% 45.5%;
+  justify-content: space-between;
+  align-content: start;
+  align-items: start;
+}
+.intro h2, .promise {
+  font-family: var(--display-face), sans-serif;
+  font-size: 4.375vw;
+  line-height: 1.13;
+  letter-spacing: -.044em;
+}
+.story {
+  grid-column: 2;
+  grid-row: 1 / 4;
+  font-size: clamp(1.1rem, 1.67vw, 1.85rem);
+  line-height: 1.42;
+  letter-spacing: -.018em;
+  max-width: 21.5em;
+  padding-top: .45em;
+}
+.story p + p { margin-top: 1em; }
+.promise {
+  font-size: 2.85vw;
+  margin-top: 2.4vw;
+  letter-spacing: -.038em;
+  color: var(--berry);
+}
+.talk {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  font-size: .875rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  margin-top: 3.3vw;
+  padding-block: .75rem .45rem;
+  border-bottom: 1px solid;
+}
+.more {
+  display: flex;
+  gap: 2rem 8vw;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  border-top: 1px solid rgb(51 16 30 / 20%);
+  padding-block: 4rem;
+  line-height: 1.55;
+}
+.more > p { max-width: 26rem; align-self: center; }
+.links {
+  display: grid;
+  justify-items: start;
+  color: var(--berry);
+  font-weight: 600;
+}
+.links a { padding-block: .65rem; }
+.links a:hover, .talk:hover { color: var(--berry); text-decoration: underline; text-underline-offset: .2em; }
+.home [aria-labelledby="featured-publication-title"] {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+@media (max-width: 767px) and (orientation: portrait) {
+  .home { --gutter: 6vw; }
+  .hero {
+    padding: max(90px, 14.8svh) 0 64px;
+    align-content: start;
+  }
+  .words { padding-inline: var(--gutter); }
+  .kicker { font-size: clamp(.56rem, 2.5vw, .75rem); letter-spacing: .145em; margin-bottom: 6.2vw; }
+  .hero h1 { font-size: 13.5vw; line-height: 1.09; }
+  .hero a { margin-top: 4.3vw; font-size: 10.12vw; }
+  .cue { font-size: .59rem; bottom: 3.6svh; }
+  @media (min-aspect-ratio: 53/100) {
+    .hero { padding-block: max(86px, 12svh) 52px; }
+    .art { width: min(99%, 50svh); left: auto; justify-self: center; }
+  }
+}
+@media (max-width: 800px) {
+  .intro { display: flex; flex-direction: column; padding-block: 4.5rem; }
+  .intro h2 { font-size: min(8.6vw, 3.4rem); line-height: 1.18; }
+  .story { margin-top: 1.3rem; font-size: 1.07rem; line-height: 1.48; max-width: 32em; }
+  .promise { font-size: min(6.5vw, 2.5rem); margin-top: 1.5rem; }
+  .talk { font-size: .78rem; margin-top: 1.9rem; }
+}
+@media (max-height: 540px) { .hero { padding-block: 86px 58px; } .cue { display: none; } }
+@media (prefers-reduced-motion: reduce) { .cue { display: none; } }
+
+.track { position: relative; }
+.art {
+  pointer-events: none;
+  position: absolute;
+  left: 52.43%;
+  top: 52%;
+  transform: translateY(-50%);
+  width: 47.22%;
+  aspect-ratio: 680 / 508;
+}
+@media (max-width: 767px) and (orientation: portrait) {
+  .art {
+    position: relative;
+    left: -.5%;
+    width: 101.25%;
+    aspect-ratio: 405 / 305;
+    top: auto;
+    transform: none;
+    margin-top: clamp(20px, 100svh - 185vw, 7.1svh);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .track:has(svg[data-motion])::after { content: ""; display: block; height: 46svh; }
+  .cue { opacity: var(--cue-opacity, 1); }
+}
