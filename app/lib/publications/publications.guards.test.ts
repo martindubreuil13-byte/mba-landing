@@ -112,8 +112,10 @@ describe("navigation", () => {
     expect(order.indexOf("/publications")).toBeLessThan(order.indexOf("/lets-talk"));
     expect(activeCategory("/publications/any-book")?.id).toBe("library");
   });
-  it("both footers link to Publications", () => {
-    expect(read("app/components/Footer.tsx").match(/href="\/publications"/g)?.length).toBe(2);
+  it("the Library menu remains the public entry to Publications, not a duplicate legal-strip link", () => {
+    const library = NAV_CATEGORIES.find(c => c.label === "LIBRARY");
+    expect(library?.links).toContainEqual({label:"Books & Publications", href:"/publications"});
+    expect(read("app/components/PublicLegalFooter.tsx")).not.toContain('href="/publications"');
   });
 });
 

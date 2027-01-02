@@ -74,6 +74,9 @@ export default function WorkPathways({children}:{children:React.ReactNode}){
               <span>{group.title}</span><ArrowRight aria-hidden="true" strokeWidth={1.5}/>
             </a>;
           })}
+          <a href="/business-rearchitecture" className={styles.enterpriseChoice}>
+            <span><small>Enterprise advisory</small><strong>Business Re-Architecture</strong></span><ArrowRight aria-hidden="true" size={18} strokeWidth={1.5}/>
+          </a>
         </div>
         <a href="#all-programs" className={styles.lightLink} onClick={all}>Explore all programs <ArrowRight aria-hidden="true" size={18}/></a>
       </div>

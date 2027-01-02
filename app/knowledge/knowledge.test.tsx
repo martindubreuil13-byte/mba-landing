@@ -121,7 +121,7 @@ describe("Knowledge Hub", () => {
 
   it.each(["/", "/work", "/answers", "/thinking", "/answers/what-is-business-architecture",
     "/thinking/architecting-intelligence", "/cases", "/resources", "/publications", "/book/intro",
-    "/lets-talk", "/martin", "/martin/read", "/privacy"])("keeps a small legacy anchor, not a repeated invitation, on %s", (pathname) => {
+    "/lets-talk", "/martin", "/martin/read", "/privacy"])("keeps an explicit legacy anchor and legal-only footer, not a repeated invitation, on %s", (pathname) => {
     route.pathname = pathname;
     const footer = renderToStaticMarkup(<Footer />);
     expect(footer.match(/id="pick-my-brain"/g)).toHaveLength(1);
@@ -130,8 +130,16 @@ describe("Knowledge Hub", () => {
     expect(footer).not.toContain("Something specific on your mind?");
     expect(footer).not.toContain("Search the Knowledge Hub");
     expect(footer).not.toContain("pick-my-brain-query");
-    expect(footer).toContain("<footer");
-    expect(footer).toContain("Analytics preferences");
+    const legal = /<footer[\s\S]*?<\/footer>/.exec(footer)![0];
+    expect(text(legal)).toContain("© 2027 Martin Dubreuil");
+    expect(legal).toContain('href="/privacy"');
+    expect(legal).toContain("Analytics preferences");
+    expect(legal.match(/href="/g)).toHaveLength(1);
+    expect(legal).not.toContain("LinkedIn");
+    expect(legal).not.toContain("Substack");
+    const css=fs.readFileSync(path.join(APP,"components/publicLegalFooter.module.css"),"utf8");
+    expect(css).toMatch(/\.legacy\s*\{[^}]*clip-path:inset\(50%\)/);
+    expect(css).toMatch(/\.legacy:target,\.legacy:focus\s*\{[^}]*clip-path:none/);
   });
 
   it.each(["/lets-talk", "/martin", "/martin/read"])("keeps %s focused while preserving a small legacy link and private question deep-link", (pathname) => {
@@ -140,7 +148,7 @@ describe("Knowledge Hub", () => {
     expect(footer).not.toContain('<section id="pick-my-brain"');
     expect(footer).not.toContain('href="#ask"');
     expect(footer).toContain('<footer');
-    expect(footer).toContain('href="/lets-talk"');
+    expect(footer).toContain('href="/privacy"');
     expect(footer).toMatch(/<dialog[^>]* id="ask"/);
   });
 
