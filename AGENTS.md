@@ -21,6 +21,8 @@ These apply to every agent working in this repository. Procedure: [docs/WORKFLOW
 7. **Preserve existing functionality.** Do not remove or rewrite behaviour you were not asked to change. A change is not done until CI passes: `npm run release:check`, `SCHEDULING_DB_TESTS=0 npm test`, `npx tsc --noEmit`, `npm run lint`, `npm run build`.
 8. **Report faithfully.** If a check fails or was skipped, say so with the output.
 
+Routine editorial releases follow the [editorial release procedure](docs/WORKFLOW.md#editorial-releases). Martin can authorize each named release action in one publication approval for the approved editorial revision. Claude Code implements and validates in development. Martin or a separately authorized release session uses the approved GitHub and Vercel integrations for merge and promotion. Engineering releases use the standing approval and review rules.
+
 A push to `main` creates a production-target Vercel build that stays staged only while the project setting `autoAssignCustomDomains` is `false`. Check it before and after every release ([docs/WORKFLOW.md](docs/WORKFLOW.md#6-staged-vercel-deployments-and-explicit-promotion)).
 
 `.claude/settings.json` blocks the most dangerous commands for Claude Code. That is a procedural safeguard, not access control, and the production-write blocks are temporary: the goal is explicitly approved migrations and deployments run through a controlled procedure. The per-action approval stays either way. GitHub and Vercel permissions are the real enforcement. Do not work around a blocked command: ask Martin.

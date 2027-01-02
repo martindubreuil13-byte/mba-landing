@@ -70,7 +70,20 @@ Locally, also run `npm run release:check` before a release. It needs full Git hi
 
 A change with a red check is not mergeable. Do not weaken or skip a check to get it green; fix the cause or ask.
 
+## Editorial releases
+
+Use this procedure for approved article copy, article-specific presentation using existing site patterns, links, metadata and existing discovery registrations. Use the engineering release procedure for changes to shared application behaviour, APIs, auth, database, dependencies, security, CI, deployment configuration or permissions. Mixed or uncertain changes follow the engineering procedure.
+
+1. Martin approves the editorial revision. Implement it on a branch based on the latest `origin/main` and run the [required validation](#4-required-ci-checks). Check the diff against the approved content and editorial scope. Routine editorials need no independent Codex review.
+2. Present the diff summary, validated revision and check results to Martin. One explicit publication authorization may name the revision, branch and article URL and cover the individual actions of committing, pushing, merging by merge commit, and promoting the resulting verified production deployment. Record the authorization in the release handover. Reconfirm if the approved content or scope changes. A rollback or other production write requires its own approval.
+3. Commit and push the approved revision and open a PR to `main`. Wait for GitHub's required `verify` check. Confirm the PR still contains the approved revision and can merge through the normal branch rules. Record the current production deployment ID from the live domain alias. In Vercel, verify `mba-site` owns that alias and **Auto-assign Custom Production Domains** is off under **Settings → Environments → Production → Branch Tracking**. If the setting is on or cannot be read, stop before merging.
+4. Martin or the separately authorized release session merges the PR with a merge commit tied to the checked PR head. Wait for the Git-integrated `mba-site` build for that merge SHA from `main`. Require Production target, Ready status and the previous deployment still serving the live domain. Recheck the assignment setting and smoke-test the article on the staged deployment URL. Stop on any mismatch or failed check.
+5. The release operator promotes that specific staged deployment. Confirm the live domain now points to its deployment ID and automatic assignment is still off. Verify the article and index, featured status, internal and reciprocal links, canonical and metadata, JSON-LD, sitemap, `llms.txt`, Pick My Brain discovery and desktop/mobile rendering. Verify Pick My Brain records and UI without submitting a logged production query. Record the URL, merge SHA, deployment ID, rollback ID and verification results. Stop and report any unexpected production issue with the rollback ID.
+6. Use the current GitHub PR checks, Git-triggered Vercel staging and explicit promotion. Claude Code's denied release commands and provider protections apply throughout. A release session may use an existing authorized GitHub integration to merge the checked SHA and an existing authorized Vercel integration to promote the named deployment. Use the signed-in Vercel dashboard to read the assignment switch when the integration omits it. Martin performs those actions if a release session lacks the necessary access or authorization.
+
 ## 5. Merge approval
+
+Engineering releases use the rules below. Routine editorial releases use the [editorial procedure](#editorial-releases).
 
 - Only Martin approves a merge, and approves each one. An agent never merges, never enables auto-merge, and never pushes to `main`.
 - Merge only when: CI is green, the diff has been reviewed, the branch contains the latest `origin/main`, and any migration or environment-variable change is called out in the PR.
@@ -78,6 +91,8 @@ A change with a red check is not mergeable. Do not weaken or skip a check to get
 - After a merge, delete the branch on GitHub and locally. Update your next task from `origin/main` again.
 
 ## 6. Staged Vercel deployments and explicit promotion
+
+The staging and rollback safeguards apply to all releases. For routine editorial releases, use the [editorial authorization and verification steps](#editorial-releases).
 
 ### How staging works (verified)
 
@@ -111,7 +126,7 @@ Rules that do not bend:
 - Production deployments come from the reviewed commit on `origin/main`, never from a working tree, a feature branch, the legacy release checkout or an archived workspace. A CLI deploy from an uncommitted tree is how production once diverged from `main`.
 - Preview deployments of feature branches are fine and use isolated services only ([preview-safeguards.md](preview-safeguards.md)).
 - Production flags live in saved Vercel project settings, not command-line overrides.
-- Today an agent does not run `vercel deploy`, `--prod`, `promote`, `rollback`, `alias` or `env` write commands (blocked by the temporary rules). The approval to promote or roll back is given in this conversation and carried out by Martin, until a controlled execution path exists.
+- Today an agent does not run `vercel deploy`, `--prod`, `promote`, `rollback`, `alias` or `env` write commands (blocked by the temporary rules). For engineering releases, Martin carries out approved promotions and rollbacks until a controlled execution path exists. For an editorial promotion, use the authorized release session described above.
 
 ## 7. Rollback
 

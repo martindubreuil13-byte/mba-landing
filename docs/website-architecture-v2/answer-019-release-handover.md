@@ -2,6 +2,20 @@
 
 Prepared by Claude Code on 2026-12-22. **The independent Codex review was intentionally waived by the owner on 2026-12-22**, on the basis of the limited risk profile (an editorial and presentation addition, no backend, database, dependency or crawler-policy change) and the completed validation below. This file remains the record for whoever releases it. Read [AGENTS.md](../../AGENTS.md), [WORKFLOW.md](../WORKFLOW.md) and the [V2.0 record](../website-architecture-v2.md#independent-knowledge-enrichment-answer-019-how-do-i-reach-more-potential-customers). Standing risk-proportionate protocol applies.
 
+## Production release completed
+
+Martin accepted the release after live verification. [Answer 019](https://modernbusinessarchitect.com/answers/how-to-reach-more-potential-customers) went live on 2026-12-22.
+
+| Release record | Result |
+|---|---|
+| Pull request | [#36](https://github.com/martindubreuil13-byte/mba-landing/pull/36), required `verify` and Vercel checks passed |
+| Merge commit | `157104357a9538c7b73b97680bd0551ebb1ff993` |
+| Production deployment | [`dpl_EgtQN459CHaR2WxoK7xV7patrN5T`](https://vercel.com/martindubreuil13-bytes-projects/mba-site/EgtQN459CHaR2WxoK7xV7patrN5T), staged and verified before promotion in `mba-site` |
+| Rollback deployment | `dpl_BTxQRp4ymTYCyiVMZan8WSC2FJ1L`, confirmed Ready after promotion |
+| Domain assignment | `autoAssignCustomDomains=false` before merge and after promotion. The live domain alias moved to the intended deployment. |
+
+The live article returned HTTP 200 with one H1, the production canonical URL, indexable robots metadata, Open Graph metadata, and valid JSON-LD containing `Article` and `BreadcrumbList`. The Answers index showed 019 first and featured, and 018 in the regular list. The checked internal destinations returned HTTP 200 and all five reciprocal links were present. The sitemap and `llms.txt` included the article. The Pick My Brain entry point and the discovery record in the deployed revision were verified. A logged production search was outside the read-only verification. At 1440, 390 and 320 px, all three diagrams rendered without horizontal overflow or browser console errors.
+
 ## Assignment
 
 Release of an independent knowledge-enrichment article (outside the Phase 05 roadmap; Phase 04 is closed). The owner approved the article, the framework, the final readability and diagram pass, and release preparation, and authorized merging through GitHub by the owner personally. Claude Code does not merge or deploy: this session's rules deny those commands. **Do not start Phase 05.** This document authorizes nothing: get Martin's explicit approval in your own session for the merge, promotion, any rollback and any production write.
@@ -16,7 +30,7 @@ Release of an independent knowledge-enrichment article (outside the Phase 05 roa
 | Application commit | `483cb52c77b79140a518c0322d99ff6771b4a891`; later commits are documentation only: confirm `git diff <application commit> origin/feat/answer-019-reach -- . ':!docs'` is empty |
 | Baseline | `origin/main` `1cf2bd5` (Phase 04.06 closed); the branch is exactly one application commit ahead of it, with no merge commits |
 | Recommended PR title | `feat: Answer 019, how do I reach more potential customers?` |
-| Pull request | not opened |
+| Pull request | [#36](https://github.com/martindubreuil13-byte/mba-landing/pull/36) |
 
 ## What changes
 
@@ -63,12 +77,12 @@ Screenshots: [desktop framework](answer-019/desktop-framework.png), [mobile fram
 
 Recorded after Phase 04.06: live `530c5a0` / `dpl_BTxQRp4ymTYCyiVMZan8WSC2FJ1L`; this is also the rollback. No schema, data or environment change. Claude Code had no Vercel access: confirm what is live and `autoAssignCustomDomains=false` before merging.
 
-## Production-backed checks still required (one pass on the staged build)
+## Production verification checklist
 
-- [ ] The article URL: one H1, canonical, structured data, no unintended `noindex`, desktop and phone rendering, the three diagrams.
-- [ ] `/answers` lists 019 first, featured; 018 listed, not featured.
-- [ ] All links in the article, and the five reciprocal links on their pages.
-- [ ] The sitemap contains the new URL and `llms.txt` lists it. No Pick My Brain search is needed (a logged search needs Martin's approval); the record is unit-tested.
+- [x] The article URL: one H1, canonical, structured data, no unintended `noindex`, desktop and phone rendering, the three diagrams.
+- [x] `/answers` lists 019 first, featured; 018 listed, not featured.
+- [x] All links in the article, and the five reciprocal links on their pages.
+- [x] The sitemap contains the new URL and `llms.txt` lists it. No Pick My Brain search is needed (a logged search needs Martin's approval); the record is unit-tested.
 
 ## Limitations
 
