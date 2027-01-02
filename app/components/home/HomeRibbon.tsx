@@ -69,6 +69,7 @@ export default function HomeRibbon() {
     let frame = 0;
     let progress = 0;
     const start = performance.now();
+    const cinematic = svg.closest<HTMLElement>("[data-home-cinematic]");
     const paint = (q: number) => {
       progress = q;
       groups[mobile.matches ? 1 : 0].forEach((node, i) => {
@@ -81,7 +82,8 @@ export default function HomeRibbon() {
     const stop = () => cancelAnimationFrame(frame);
     const settle = () => { stop(); paint(1); };
     const animate = (now: number) => {
-      const q = Math.max(0, Math.min(1, (now - start) / 5000));
+      const scroll = Number(cinematic?.dataset.sceneProgress ?? 0);
+      const q = Math.max(progress, smooth((scroll-.025)/.18), Math.min(1, (now - start) / 5000));
       paint(q);
       if (q < 1) frame = requestAnimationFrame(animate);
     };

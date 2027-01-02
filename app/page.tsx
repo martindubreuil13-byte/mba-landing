@@ -1,7 +1,6 @@
 import { DM_Sans, Inter, Space_Grotesk } from "next/font/google";
 import styles from "@/app/components/home/home.module.css";
-import HomeHero from "@/app/components/home/HomeHero";
-import HomeIdentity from "@/app/components/home/HomeIdentity";
+import HomeCinematic from "@/app/components/home/HomeCinematic";
 import Navigation from "@/app/components/Navigation";
 import { PageStructuredData } from "@/app/components/PageStructuredData";
 import FeaturedPublication from "@/app/components/publications/FeaturedPublication";
@@ -38,8 +37,7 @@ export default async function Home() {
       />
       <Navigation />
       <main>
-        <HomeHero />
-        <HomeIdentity />
+        <HomeCinematic />
         {featured ? <FeaturedPublication publication={featured} /> : null}
       </main>
     </div>
