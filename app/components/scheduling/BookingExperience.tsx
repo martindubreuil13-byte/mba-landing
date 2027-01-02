@@ -3,11 +3,13 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import { ArrowLeft, ArrowRight } from "lucide-react";
+import Image from "next/image";
+import styles from "./booking2027.module.css";
 import SlotPicker, { type PickerSlot } from "./SlotPicker";
 import TimeZoneSelect from "./TimeZoneSelect";
-import { btnPrimary, eyebrow, field, focusRing, label, textLink } from "./ui";
+import { field, focusRing, label, textLink } from "./ui";
 import type { PublicMeetingType } from "@/app/lib/scheduling/service";
-import { formatDateLong, formatTime, isValidTimeZone, zoneOffsetLabel } from "@/app/lib/scheduling/timezone";
+import { formatDateLong, formatTime, isValidTimeZone, zoneOffsetLabel, zonedParts } from "@/app/lib/scheduling/timezone";
 
 const newKey = () => (typeof crypto !== "undefined" && "randomUUID" in crypto ? crypto.randomUUID() : `k-${Date.now()}-${Math.random().toString(36).slice(2)}`);
 
@@ -35,7 +37,7 @@ export default function BookingExperience({ type, invite, source, preview = fals
   const [pickerKey, setPickerKey] = useState(0);
   const [context, setContext] = useState<string | null>(initialContext);
   const key = useRef<string | null>(null);
-  const heading = useRef<HTMLHeadingElement>(null);
+  const heading = useCallback((el: HTMLHeadingElement | null) => { el?.focus(); }, []);
 
   // Detect the visitor's zone on the client only (never during render, so server and browser markup match).
   useEffect(() => {
@@ -43,7 +45,6 @@ export default function BookingExperience({ type, invite, source, preview = fals
     try { const z = Intl.DateTimeFormat().resolvedOptions().timeZone; if (isValidTimeZone(z)) detected = z; } catch { /* keep UTC */ }
     setTz(detected);
   }, []);
-  useEffect(() => { if (step === "details") heading.current?.focus(); }, [step]);
   // A link from an older e-mail carries the reference as ?ref=... (the server has already used it to fill the form). Take it out of the address bar whether or not
   // it matched anything, so it is not copied, shared or reported along with the page (the inline script on the page normally does this even earlier).
   useEffect(() => {
@@ -98,6 +99,10 @@ export default function BookingExperience({ type, invite, source, preview = fals
 
   const start = selected ? Date.parse(selected) : null;
   const end = start ? start + type.durationMinutes * 60_000 : null;
+  const freeIntro = type.slug === "complementary-session" && type.durationMinutes === 45 && (!type.priceLabel || /^(complimentary|complementary|free)$/i.test(type.priceLabel.trim()));
+  const displayName = freeIntro ? "Free 45-minute Zoom call" : type.name;
+  const clock = start && tz ? zonedParts(start, tz) : null;
+  const selection = start && end && tz ? `${formatTime(start, tz, hour12)} – ${formatTime(end, tz, hour12)}` : null;
   const spec = (name: string, value: React.ReactNode) => (
     <div className="flex items-baseline justify-between gap-6 border-t border-[#1a1816]/[.12] py-4 text-[15px]"><dt className={label}>{name}</dt><dd className="text-right text-[#1a1816]/85">{value}</dd></div>
   );
@@ -112,21 +117,30 @@ export default function BookingExperience({ type, invite, source, preview = fals
           <strong className="font-medium">Administrator preview.</strong> Public booking is switched off, and only you can see this page. You can choose a time and fill in the form to see how it looks and check your availability, but nothing will be booked, saved or sent.
         </p>
       )}
-      <div className="mx-auto grid max-w-7xl gap-14 px-6 pb-32 pt-12 md:px-10 md:pb-28 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-20 lg:pt-20">
-        <aside className="lg:sticky lg:top-12 lg:self-start">
-          <p className={eyebrow}>A conversation</p>
-          <h1 className="mt-6 text-5xl font-light leading-[1.04] tracking-[-0.025em] md:text-6xl">{type.name}</h1>
-          <div aria-hidden className="my-8 h-px w-12 bg-[#6b1f1f]" />
-          <p className="max-w-md text-lg font-light leading-[1.8] text-[#1a1816]/65">{type.description}</p>
-          <dl className="mt-10 max-w-md border-b border-[#1a1816]/[.12]">
-            {spec("Duration", `${type.durationMinutes} minutes`)}
-            {spec("Format", "Zoom, link sent after booking")}
-            {type.priceLabel && spec("Fee", type.priceLabel)}
-          </dl>
+      <div className={styles.booking}>
+        <aside className={styles.panel}>
+          <div className={styles.person}>
+            <Image src="/images/contact/martin-smiling.webp" alt="Martin Dubreuil" width={1086} height={1448} sizes="(max-width: 800px) 58px, 84px" priority/>
+            <div><p>Martin Dubreuil</p><span>Business Architect</span></div>
+          </div>
+          <div className={styles.intro}>
+            <p className={styles.kicker}>A conversation</p>
+            <h1>{freeIntro ? "Let’s talk." : type.name}</h1>
+            <p className={styles.offer}>{freeIntro ? displayName : `${type.durationMinutes} minutes · Zoom`}</p>
+            <p>Zoom link sent after booking.</p>
+            {!freeIntro && type.priceLabel && <p>Fee: {type.priceLabel}</p>}
+          </div>
+          <p className={styles.description}>{type.description}</p>
+          <svg viewBox="0 0 220 220" className={styles.dial} aria-hidden="true">
+            {Array.from({length:14},(_,i)=><ellipse key={i} cx="110" cy="110" rx={88+i*.6} ry={96-i*.55} transform={`rotate(${i*13} 110 110)`} stroke="currentColor" strokeWidth=".42" fill="none"/>)}
+            {Array.from({length:12},(_,i)=><circle key={i} cx={110+70*Math.sin(i*Math.PI/6)} cy={110-70*Math.cos(i*Math.PI/6)} r={i%3===0?1.9:.8} fill="currentColor"/>)}
+            <circle cx="110" cy="110" r="2.7" fill="currentColor"/>
+            {clock&&<g stroke="currentColor" strokeLinecap="round"><path d="M110 110V60" strokeWidth="2" transform={`rotate(${(clock.hour%12)*30+clock.minute*.5} 110 110)`}/><path d="M110 110V39" strokeWidth="1.5" transform={`rotate(${clock.minute*6} 110 110)`}/></g>}
+          </svg>
         </aside>
 
-        <section aria-label="Choose a time">
-          <ol className="mb-10 flex gap-10 border-b border-[#1a1816]/[.12]">
+        <section aria-label="Choose a time" className={styles.task}>
+          <ol className={styles.steps}>
             {stepLabel("01", "Select a time", step === "pick")}
             {stepLabel("02", "Your details", step === "details")}
           </ol>
@@ -138,17 +152,21 @@ export default function BookingExperience({ type, invite, source, preview = fals
             <AnimatePresence mode="wait" initial={false}>
               {step === "pick" ? (
                 <motion.div key="pick" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.25, ease: "easeOut" }}>
-                  <SlotPicker key={`${pickerKey}-${tz}`} load={load} timeZone={tz} value={selected} onChange={setSelected} hour12={hour12} />
-                  {type.slug === "complementary-session" && !invite && (
-                    <p className="mt-8 text-sm leading-relaxed text-[#1a1816]/65">No time that works for you? <a href="/lets-talk#write" className={textLink}>Send a message instead</a>.</p>
-                  )}
-                  <div className="mt-12 flex flex-wrap items-end justify-between gap-x-8 gap-y-6 border-t border-[#1a1816]/[.12] pt-6">
-                    <div className="flex flex-wrap items-baseline gap-x-8 gap-y-2">
-                      <TimeZoneSelect value={tz} onChange={(z) => { setTz(z); setSelected(null); }} />
-                      <button type="button" onClick={() => setHour12((v) => !v)} className={`text-[11px] uppercase tracking-[.2em] text-[#1a1816]/45 transition hover:text-[#6b1f1f] ${focusRing}`}>{hour12 ? "24-hour" : "12-hour"}</button>
+                  <div className={styles.toolbar}>
+                    <TimeZoneSelect value={tz} instant={start} onChange={(z) => { setTz(z); setSelected(null); }} />
+                    <div className={styles.toggles} aria-label="Time format">
+                      <button type="button" aria-pressed={hour12} onClick={() => setHour12(true)}>12h</button>
+                      <button type="button" aria-pressed={!hour12} onClick={() => setHour12(false)}>24h</button>
                     </div>
-                    <button type="button" disabled={!selected} onClick={() => { setNotice(""); setStep("details"); }} className={`max-md:hidden ${btnPrimary}`}>Continue <ArrowRight aria-hidden className="h-4 w-4" strokeWidth={1.25} /></button>
                   </div>
+                  <SlotPicker key={`${pickerKey}-${tz}`} load={load} timeZone={tz} value={selected} onChange={setSelected} hour12={hour12} />
+                  <div className={styles.actions}>
+                    {start && selection && <p className={styles.selection}>{formatDateLong(start, tz)}<span>{selection} · {zoneOffsetLabel(start, tz)}</span></p>}
+                    <button type="button" disabled={!selected} onClick={() => { setNotice(""); setStep("details"); }} className={styles.primary}>Continue <ArrowRight aria-hidden className="h-5 w-5" strokeWidth={1.25} /></button>
+                  </div>
+                  {type.slug === "complementary-session" && !invite && (
+                    <p className={styles.fallback}>No time that works for you? <a href="/lets-talk#write" className={textLink}>Send a message instead</a>.</p>
+                  )}
                 </motion.div>
               ) : (
                 <motion.form key="details" noValidate onSubmit={(e) => { e.preventDefault(); void submit(); }} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.25, ease: "easeOut" }}>
@@ -174,12 +192,12 @@ export default function BookingExperience({ type, invite, source, preview = fals
                     <div><label htmlFor="bk-email" className={label}>Email</label>
                       <input id="bk-email" type="email" autoComplete="email" className={field} value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} aria-invalid={!!errors.email} aria-describedby={errors.email ? "bk-email-e" : undefined} />
                       {errors.email && <p id="bk-email-e" role="alert" className="mt-2 text-sm text-[#8b2525]">{errors.email}</p>}</div>
-                    <div><label htmlFor="bk-msg" className={label}>Anything you’d like me to know <span className="normal-case tracking-normal text-[#1a1816]/35">(optional)</span></label>
+                    <div><label htmlFor="bk-msg" className={label}>Anything you’d like me to know <span className="normal-case tracking-normal text-[#735764]">(optional)</span></label>
                       <textarea id="bk-msg" rows={3} maxLength={1500} className={`${field} resize-y`} value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} /></div>
                   </div>
                   <div className="mt-12 flex flex-wrap items-center justify-between gap-6">
-                    <p className="max-w-xs text-xs leading-relaxed text-[#1a1816]/45">Your details are used only to arrange this conversation.</p>
-                    <button type="submit" disabled={busy || preview} className={`${btnPrimary} disabled:cursor-not-allowed disabled:opacity-50`}>{preview ? "Preview only: bookings are off" : busy ? "Confirming…" : "Confirm booking"}</button>
+                    <p className="max-w-xs text-xs leading-relaxed text-[#735764]">Your details are used only to arrange this conversation.</p>
+                    <button type="submit" disabled={busy || preview} className={styles.primary}>{preview ? "Preview only: bookings are off" : busy ? "Confirming…" : "Confirm booking"}</button>
                   </div>
                 </motion.form>
               )}
@@ -188,12 +206,6 @@ export default function BookingExperience({ type, invite, source, preview = fals
         </section>
       </div>
 
-      {tz && step === "pick" && selected && start && (
-        <div className="fixed inset-x-0 bottom-0 z-40 flex items-center justify-between gap-4 border-t border-[#1a1816]/[.12] bg-[#f5f1ed]/95 px-6 py-4 backdrop-blur md:hidden">
-          <p className="text-sm leading-snug"><span className="block text-[#1a1816]/50">{formatDateLong(start, tz).split(",").slice(0, 2).join(",")}</span>{formatTime(start, tz, hour12)}</p>
-          <button type="button" onClick={() => { setNotice(""); setStep("details"); }} className={btnPrimary}>Continue</button>
-        </div>
-      )}
     </MotionConfig>
   );
 }
