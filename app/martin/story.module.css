@@ -111,7 +111,7 @@
 
 @supports (animation-timeline: view()) {
   @media(prefers-reduced-motion:no-preference) {
-    .historyCopy h2,.blue h2,.practice h2,.signoff h2 {
+    .signoff h2 {
       animation: story-reveal linear both;
       animation-timeline:view();
       animation-range:entry 0% entry 70%;
@@ -119,3 +119,61 @@
     @keyframes story-reveal {from{opacity:.72;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
   }
 }
+
+/* Story-only continuous composition. The Reader and existing mobile portrait
+   have their own geometry; neither is affected by these desktop overrides. */
+@media(min-width:801px){
+ .opening{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:1.35rem clamp(2rem,5vw,5rem);}
+ .opening h1{font-size:clamp(2.7rem,5.05vw,5.35rem);}
+ .photo{width:58%;max-width:20rem;justify-self:end;margin-right:clamp(.5rem,2.7vw,2.8rem);}
+ .portraitTrace{width:174%;left:-84%;top:-35%;opacity:.95;}
+ .portrait::before{transform:translate(9px,9px);}
+}
+@media(min-width:801px) and (max-height:700px){
+ .opening h1{font-size:clamp(2.6rem,9.1vh,4.35rem);}
+ .photo{max-width:min(18.5rem,43svh);}
+}
+@media(min-width:801px) and (scripting:enabled) and (prefers-reduced-motion:no-preference){
+ .portraitTrace path{stroke-dasharray:1;animation:desktop-fingerprint-draw 4.76s linear var(--trace-delay,0ms) both;}
+ @keyframes desktop-fingerprint-draw{from{stroke-dashoffset:.9;}to{stroke-dashoffset:0;}}
+}
+.journey{--story-thread:clamp(.9rem,3.6vw,3.6rem);position:relative;isolation:isolate;background:var(--paper);padding-top:clamp(3.2rem,5.8vw,5.3rem);}
+.journey::before{content:"";position:absolute;top:clamp(3.2rem,5.8vw,5.3rem);bottom:0;left:var(--story-thread);border-left:1px solid rgb(112 34 68 / 26%);z-index:1;pointer-events:none;}
+.journeySeam{position:absolute;inset:0 0 auto;width:100%;height:clamp(3.2rem,5.8vw,5.3rem);color:var(--berry);opacity:.34;pointer-events:none;}
+.journeySeam path{stroke:currentColor;stroke-width:.8;}
+.journey .history{display:block;padding:clamp(1.6rem,3.5vw,3.6rem) max(var(--story-pad),calc(var(--story-thread) + 2.8rem)) clamp(3rem,7vw,6.8rem);}
+.historyCopy{display:grid;gap:clamp(2.7rem,6vw,6rem);}
+.chapter{display:grid;grid-template-columns:minmax(8rem,.36fr) minmax(0,1fr);gap:clamp(1.5rem,4.5vw,4.5rem);align-items:start;max-width:68rem;}
+.chapterNumber{color:var(--berry);display:grid;gap:.35rem;align-content:start;font-family:var(--display-face),sans-serif;border-top:1px solid rgb(112 34 68 / 35%);padding-top:.7rem;}
+.chapterNumber span{font-size:clamp(3rem,7vw,6.3rem);line-height:.9;font-weight:400;letter-spacing:-.08em;}
+.chapterNumber small{font-family:var(--label-face),sans-serif;font-size:.73rem;letter-spacing:.14em;text-transform:uppercase;margin:.1rem 0 1.2rem;}
+.chapter h2{font-size:clamp(2.35rem,4.8vw,4.9rem);margin-bottom:1.5rem;}
+.chapter p{max-width:40em;}
+.journey .coffee{font-family:var(--display-face),sans-serif;border:0;border-top:1px solid rgb(112 34 68 / 35%);font-size:clamp(1.35rem,2.5vw,2.3rem);line-height:1.35;color:var(--berry);padding:clamp(1.5rem,3vw,2.3rem) 0 0;margin:clamp(2.7rem,6vw,5.7rem) 0 0 clamp(0rem,22%,20rem);max-width:34ch;}
+.journey .blue{background:linear-gradient(112deg,transparent 14%,rgb(206 236 251 / 55%) 100%);padding:clamp(2.8rem,6vw,5.6rem) max(var(--story-pad),calc(var(--story-thread) + 2.8rem));}
+.journey .blue h2{max-width:18ch;margin:clamp(1.6rem,4vw,3.6rem) 0;font-size:clamp(2.35rem,4.8vw,4.9rem);}
+.journey .practice{padding:clamp(3rem,7vw,6.6rem) max(var(--story-pad),calc(var(--story-thread) + 2.8rem));}
+.journey .practice p,.journey .blue p{max-width:36em;}
+.journey .practice h2{font-size:clamp(2.35rem,4.25vw,4.3rem);margin-top:2.1rem;}
+/* Only genuinely offscreen content is primed by the client; default and
+   no-script markup stay fully readable. The reveal never captures scrolling. */
+@media(scripting:enabled) and (prefers-reduced-motion:no-preference){
+ .journey [data-journey-reveal][data-journey-pending]{opacity:.46;transform:translateY(27px);}
+ .journey [data-journey-reveal][data-journey-arrived]{animation:journey-arrive .88s cubic-bezier(.2,.75,.25,1) both;}
+ .journey [data-journey-reveal]:focus-within{opacity:1;transform:none;animation:none;}
+ @keyframes journey-arrive{from{opacity:.46;transform:translateY(27px)}to{opacity:1;transform:translateY(0)}}
+}
+@media(max-width:800px){
+ .journey{--story-thread:.85rem;padding-top:2.8rem;}
+ .journeySeam{height:2.8rem;opacity:.25;}
+ .journey::before{top:2.8rem;}
+ .journey .history,.journey .blue,.journey .practice{padding-inline:2rem 1.4rem;}
+ .chapter{grid-template-columns:minmax(0,1fr);gap:1.1rem;}
+ .chapterNumber{display:flex;align-items:baseline;flex-wrap:wrap;gap:.5rem;padding:.75rem 0 0;}
+ .chapterNumber span{font-size:2.8rem;}
+ .chapterNumber small{font-size:.62rem;margin:0 .8rem 0 0;}
+ .chapter h2{font-size:clamp(2rem,8vw,3.3rem);margin-bottom:1rem;}
+ .journey .coffee{margin-inline:0;font-size:1.3rem;}
+ .journey .blue h2,.journey .practice h2{font-size:clamp(2rem,8.5vw,3.3rem);}
+}
+@media(prefers-reduced-motion:reduce){.journey [data-journey-reveal]{opacity:1!important;transform:none!important;animation:none!important;}}

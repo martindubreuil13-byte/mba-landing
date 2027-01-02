@@ -38,8 +38,8 @@ const routePaths=lines.map(j=>plot(p=>routePoint(j,p)));
 export function PortraitTrace(){
   return <>
     <svg className={styles.portraitTrace} aria-hidden="true" focusable="false" viewBox="-255 -255 510 510" fill="none" strokeLinecap="round">
-      {lines.filter(j=>j%2===0).map(j=><path key={j} pathLength={1} d={plot(p=>printPoint(j,.06+.78*p))}
-        stroke={tones[j%5]} strokeWidth={1.38+1.32*(1-j/20)} opacity={.8-.1*cos(j/20*8)} style={{animationDelay:`${j*17}ms`}} />)}
+      {lines.filter(j=>j%2===0).map(j=><path key={j} pathLength={1} d={plot(p=>printPoint(j,p))}
+        stroke={tones[j%5]} strokeWidth={1.8+1.1*(1-j/20)} opacity={.86-.08*cos(j/20*8)} style={{"--trace-delay":`${j*9}ms`} as React.CSSProperties} />)}
     </svg>
     <svg className={styles.mobilePortraitTrace} aria-hidden="true" focusable="false" viewBox="-255 -255 510 510" fill="none" strokeLinecap="round">
       {lines.filter(j=>j%2===0).map(j=><path key={j} pathLength={1} d={plot(p=>printPoint(j,p))}
@@ -109,6 +109,40 @@ export function StoryReturn(){
     const y=returnScroll;returnScroll=null;
     const frame=requestAnimationFrame(()=>window.scrollTo({top:y,behavior:"instant"}));
     return ()=>cancelAnimationFrame(frame);
+  },[]);
+  return null;
+}
+
+/** Progressive enhancement only. Never conceal a currently visible passage.
+ * Off-screen passages receive a short reveal when approaching the viewport;
+ * reduced motion, no JS, skipped sections and cleanup remain readable. */
+export function StoryJourneyMotion(){
+  useEffect(()=>{
+    const journey=document.querySelector<HTMLElement>("[data-story-journey]");
+    const reduced=matchMedia("(prefers-reduced-motion: reduce)");
+    if(!journey||!window.IntersectionObserver||reduced.matches)return;
+    const passages=Array.from(journey.querySelectorAll<HTMLElement>("[data-journey-reveal]"));
+    const pending=passages.filter(el=>el.getBoundingClientRect().top>window.innerHeight+24);
+    const reveal=(el:HTMLElement)=>{
+      el.removeAttribute("data-journey-pending");
+      el.setAttribute("data-journey-arrived","");
+    };
+    pending.forEach(el=>el.setAttribute("data-journey-pending",""));
+    const observer=new IntersectionObserver(entries=>{
+      for(const entry of entries){
+        if(!entry.isIntersecting)continue;
+        reveal(entry.target as HTMLElement);
+        observer.unobserve(entry.target);
+      }
+    },{rootMargin:"0px 0px 40px 0px",threshold:0});
+    pending.forEach(el=>observer.observe(el));
+    const restore=()=>{
+      passages.forEach(el=>{el.removeAttribute("data-journey-pending");el.removeAttribute("data-journey-arrived");});
+      observer.disconnect();
+    };
+    const onPreference=()=>{if(reduced.matches)restore();};
+    reduced.addEventListener?.("change",onPreference);
+    return ()=>{restore();reduced.removeEventListener?.("change",onPreference);};
   },[]);
   return null;
 }
