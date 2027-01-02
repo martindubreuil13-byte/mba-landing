@@ -984,3 +984,7 @@ Homepage continuation: local owner-review candidate adds two fine decorative str
 Owner-feedback refinement: replace the decorative connecting thread with an asymmetric ivory surface that unfolds as the intro enters view, then stage the real headline lines, supporting text, promise and CTA with clipped reveals. Static HTML is always readable before enhancement; only targets below the viewport arm, focused controls are immediately visible, and no-JS/reduced-motion stays static.
 
 Owner-approved cinematic candidate (local-only, separate branch): ordinary scrolling directs a single 100svh scene across a short sticky track. The original ribbon progresses from loose form to M, moves to the measured font-glyph position, hands off to the actual M in Martin Dubreuil, then name, role and promise unfold on plum before the supporting passages on ivory. Static and reduced-motion HTML remains readable, no scroll interception or new services.
+
+## 2027 Let’s Talk candidate (2027-01-02)
+
+Local-only entry-page redesign based on the approved desktop/mobile Let’s Talk mockups: plum, powder-blue and modern type, the separate smiling portrait with metadata stripped, restrained waveform/speech bubble and both immediately available contact actions. All existing program, inquiry, form-token, idempotency, attribution, booking, email, navigation and metadata contracts remain unchanged; no calendar/backend changes.
