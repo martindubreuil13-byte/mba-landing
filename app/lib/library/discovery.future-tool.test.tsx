@@ -16,6 +16,7 @@ vi.mock("@/app/lib/library/tools", async (importOriginal) => {
   return { ...actual, LIBRARY_TOOLS: [...actual.LIBRARY_TOOLS, FUTURE] };
 });
 vi.mock("server-only", () => ({}));
+vi.mock("next/font/google", () => ({ DM_Sans: () => ({variable:"dm-sans"}), Inter: () => ({variable:"inter"}), Space_Grotesk: () => ({variable:"space-grotesk"}) }));
 const empty = vi.hoisted(() => ({ client: null as unknown as { client: () => unknown } }));
 vi.mock("@/app/lib/supabase/service", () => ({ getServiceClient: () => empty.client.client() }));
 vi.mock("@/app/components/Navigation", () => ({ default: () => null }));

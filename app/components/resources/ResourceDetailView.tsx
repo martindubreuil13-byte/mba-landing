@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import { motion } from "framer-motion";
 import Link from "next/link";
 import Navigation from "@/app/components/Navigation";
 import ResourceCover from "@/app/components/resources/ResourceCover";
@@ -62,17 +61,13 @@ export default function ResourceDetailView({
     <>
       <Navigation />
       <div className="h-16" />
-      <main data-progressive-reveal className="w-full bg-white text-[#1a1816]">
+      <main data-resource-worksheet className="w-full bg-white text-[#1a1816]">
         <article className="w-full px-6 md:px-12 lg:px-16 py-40 md:py-56">
           <div className="max-w-5xl mx-auto">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
-              viewport={{ once: true, margin: "-50px" }}
+            <div
               className="grid grid-cols-1 md:grid-cols-[280px_1fr] gap-12 md:gap-16"
             >
-              <div className="w-full max-w-[280px]">
+              <div data-resource-cover className="w-full max-w-[280px]">
                 <ResourceCover coverUrl={coverUrl} title={title} />
               </div>
 
@@ -104,18 +99,14 @@ export default function ResourceDetailView({
                   </div>
                 )}
               </div>
-            </motion.div>
+            </div>
           </div>
         </article>
 
         {/* FORM */}
         <section className="w-full px-6 md:px-12 lg:px-16 py-24 md:py-32 border-t border-[#1a1816]/8 bg-[#f5f1ed]">
           <div className="max-w-xl mx-auto">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
-              viewport={{ once: true, margin: "-50px" }}
+            <div
               className="border border-[#1a1816]/10 bg-white p-8 md:p-12 space-y-8"
             >
               <div>
@@ -125,7 +116,7 @@ export default function ResourceDetailView({
                 <h2 className="text-2xl md:text-3xl font-light text-[#1a1816]">{title}</h2>
               </div>
               <ResourceRequestForm resourceSlug={slug} resourceTitle={title} resourceType={resourceType} />
-            </motion.div>
+            </div>
           </div>
         </section>
 

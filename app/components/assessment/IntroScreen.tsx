@@ -11,6 +11,7 @@ export default function IntroScreen({ onStart }: { onStart: () => void }) {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6 }}
       className="max-w-2xl"
+      data-tool-intro
     >
       <p className="text-xs tracking-widest uppercase text-[#6b1f1f] font-semibold mb-6">
         The Business Idea Reality Check

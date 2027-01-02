@@ -10,6 +10,7 @@ const published = vi.hoisted(() => ({ rows: [] as Record<string, unknown>[] }));
 vi.mock("@/app/lib/resources/queries", () => ({ listPublishedResources: async () => published.rows }));
 vi.mock("@/app/lib/resources/storage", () => ({ getResourceCoverUrl: (r: { slug: string }) => `/cover/${r.slug}` }));
 vi.mock("@/app/components/Navigation", () => ({ default: () => null }));
+vi.mock("next/font/google", () => ({ DM_Sans:()=>({variable:"body"}), Inter:()=>({variable:"label"}), Space_Grotesk:()=>({variable:"display"}) }));
 
 const row = (slug: string, resource_type: string) => ({ slug, resource_type, title: `Title ${slug}`, short_description: `About ${slug}`, audience: null });
 const TOOLS = ["business-idea-reality-check", "napkin-principle", "/life"];

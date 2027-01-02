@@ -1048,3 +1048,24 @@ Owner-selected compact public legal strip with current site-year and existing pr
 ### 2027 booking calendar
 - The local booking visual refresh uses the established meeting type and scheduling service, with a branded session panel, real selected-time dial, visitor timezone and 12/24-hour controls above the calendar, and readable selected date/time states. The new CSS is scoped to the public booking flow; the admin reschedule picker retains its own styling.
 - The free introductory label applies only to the existing 45-minute introductory meeting when its fee is empty or explicitly complimentary. Other meeting types retain their real names, durations and price labels. Existing privacy, eligibility, provenance, availability, form, confirmation, integration gates and routes remain unchanged. Preview fixtures use mock calendar/Zoom/email; no reservations are made during design review. The current compact public legal strip, legacy Hub target and native private-question access are retained without adding a promotional panel.
+
+### 2027 publications
+- The public catalogue uses the same published-only query, order and metadata. The shelf uses the existing cover derivatives and presents the active publication's real title, subtitle, author, availability and introduction. Every publication is present in server-rendered HTML with its direct link; no script leaves the complete readable cover-and-description list.
+- The user chooses the active book (no auto-rotation); small screens wrap future entries and reduced motion removes shelf transitions. Book detail pages, retail destinations, assets, publication permissions and administration are unchanged.
+
+### 2027 resources index
+- The public resources index retains the tool registry, published resource query, existing categories/counts and no-script anchor navigation. The three featured tool rows put the real title first, preserve their single direct links, explanation and duration, and use a decorative 13-question dial, clearly labelled example break-even arithmetic and an illustrative 52-Monday calendar. Those illustrations are not personal results, defaults or new tool inputs.
+- The guides/worksheets keep published cover images and resource landing destinations, order, audience and descriptions. The Napkin viewport event remains one per mount. Tool calculations, resource access, subscriber consent, downloads, private records and administration are unchanged.
+
+## 2027 publication detail candidate (2027-01-02)
+
+The public per-title reading template adopts the powder-blue cover stage, plum/ivory navigation, modern display face and equally weighted retailer rows. Original cover dimensions, all body paragraphs, facts, availability, actual retailer URLs, labels, related links, metadata and structured data stay unchanged. The library index and shared admin preview body are untouched. No JavaScript is needed for content or links.
+
+### 2027 interactive tools
+- The Napkin Principle and Business Idea Reality Check use a shared presentation-only frame retaining the original client flows, values, result and consent controls. The decorative Napkin artwork uses the existing coffee-shop worked example (not participant values or defaults); Reality Check displays the existing question count, not a score.
+- The standalone Monday Experiment retains its canvas model, category colours, control ranges, legend, reset and closing/consent journey. Its presentation now uses the 2027 palette, display type, compact opening and a branded map panel without changing a calculation or persisting information.
+- All tool states, units, calculations, API contracts, private result routes, consent, persistence and SEO remain as before; the public entry routes and resource index are unchanged.
+
+## 2027 resource reading candidate (2027-01-02)
+
+The resource detail route has its own plum, ivory and powder-blue reading surface, original cover aspect ratio, complete server-rendered online chapters and distinct worksheet request form. No content, form, consent, member eligibility, confirmation, delivery, analytics or metadata changed. Reading remains available without joining or enabling scripts; printable and worksheet actions retain their former requirements.
