@@ -64,16 +64,19 @@ export default function HomeRibbon() {
     const svg = ref.current;
     if (!svg) return;
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    const mobile = matchMedia("(max-width: 767px) and (orientation: portrait)");
     const groups = [svg.querySelectorAll("[data-ribbon-desktop] path"), svg.querySelectorAll("[data-ribbon-mobile] path")];
     let frame = 0;
+    let progress = 0;
     const start = performance.now();
     const paint = (q: number) => {
-      groups.forEach((paths, mobile) => paths.forEach((node, i) => {
-        const values = ribbon(strands[i], q, Boolean(mobile));
+      progress = q;
+      groups[mobile.matches ? 1 : 0].forEach((node, i) => {
+        const values = ribbon(strands[i], q, mobile.matches);
         node.setAttribute("d", values.d);
         node.setAttribute("stroke-width", String(values.strokeWidth));
         node.setAttribute("opacity", String(values.opacity));
-      }));
+      });
     };
     const stop = () => cancelAnimationFrame(frame);
     const settle = () => { stop(); paint(1); };
@@ -82,17 +85,20 @@ export default function HomeRibbon() {
       paint(q);
       if (q < 1) frame = requestAnimationFrame(animate);
     };
-    const onPreferenceChange = () => { if (reduced.matches) settle(); };
+    const resize = () => paint(progress);
+    const onPreferenceChange = () => { if (reduced.matches) settle(); else resize(); };
     svg.dataset.motion = "ready";
     if (reduced.matches) paint(1);
     else {
       paint(0);
       frame = requestAnimationFrame(animate);
     }
+    mobile.addEventListener("change", resize);
     reduced.addEventListener("change", onPreferenceChange);
     return () => {
       stop();
       delete svg.dataset.motion;
+      mobile.removeEventListener("change", resize);
       reduced.removeEventListener("change", onPreferenceChange);
     };
   }, []);
