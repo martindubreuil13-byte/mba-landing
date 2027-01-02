@@ -14,6 +14,7 @@ import KnowledgePage, { metadata } from "./page";
 /** The Knowledge Hub as served, before any script runs. Searching and sending need a real browser and are not covered here. */
 const route = vi.hoisted(() => ({ pathname: "/knowledge" }));
 vi.mock("next/navigation", () => ({ usePathname: () => route.pathname }));
+vi.mock("next/font/google", () => ({ DM_Sans: () => ({variable:"dm-sans"}), Inter: () => ({variable:"inter"}), Space_Grotesk: () => ({variable:"space-grotesk"}) }));
 
 const APP = path.resolve(__dirname, "..");
 const render = () => {
@@ -27,10 +28,9 @@ describe("Knowledge Hub", () => {
   it("opens with the approved words", () => {
     const words = text(main());
     for (const line of [
-      "The Knowledge Hub", "Before you build, consider this.", "Questions worth asking.", "Perspectives worth exploring.", "Knowledge worth building on.",
-      "01 / Explore", "Questions & Answers", "Real business questions. Considered answers.", "Explore the questions",
-      "02 / Discover", "Thinking.", "Different perspectives. New possibilities.", "Explore the ideas",
-      "Pick My Brain", "Something specific on your mind?", "What are you trying to figure out?",
+      "The Knowledge Hub", "Pick my brain.", "Start with a question.", "I may have answered it already.",
+      "01 / Questions & Answers", "What people ask me.", "02 / Thinking", "How I see things.",
+      "Search the Knowledge Hub", "What’s on your mind?", "Want to skip the search?", "Ask me privately",
     ]) {
       expect(words).toContain(line);
     }
@@ -38,7 +38,8 @@ describe("Knowledge Hub", () => {
 
   it("is a gateway: two pages to read, one search, and no archive of its own", () => {
     const html = main();
-    expect([...html.matchAll(/<a [^>]*href="([^"]+)"/g)].map((match) => match[1]).filter((href) => href !== "/privacy" && href !== "/lets-talk")).toEqual(["/answers", "/thinking"]);
+    expect([...html.matchAll(/<a [^>]*href="([^"]+)"/g)].map((match) => match[1]).filter((href) => href !== "/privacy" && href !== "/lets-talk")).toEqual(["/answers", "/thinking", "#ask"]);
+    expect(html.indexOf('role="search"')).toBeLessThan(html.indexOf('href="/answers"'));
     expect([...html.matchAll(/<section[^>]* id="([^"]+)"/g)].map((match) => match[1])).toEqual(["pick-my-brain"]);
     expect(html.match(/role="search"/g)).toHaveLength(1);
     for (const { title } of [...ANSWERS, ...THINKING_ARTICLES]) expect(text(html)).not.toContain(title);
@@ -130,7 +131,7 @@ describe("Knowledge Hub", () => {
     }
     const hub = render();
     expect(hub).toContain('id="pick-my-brain-query"');
-    expect(hub).not.toContain("Search the Knowledge Hub");
+    expect(hub).toContain("Search the Knowledge Hub");
     expect(hub).toMatch(/<section id="pick-my-brain"[^>]*scroll-mt-/);
   });
 
