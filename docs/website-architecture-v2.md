@@ -1016,3 +1016,7 @@ Approved pale-blue folded leaf and compact newest-first live list; the Q morphs 
 ## iPhone layout refinement (2027-01-02)
 
 Owner-requested mobile-only scope: a smaller asymmetrically placed Story portrait with visible fine fingerprint drawing over five seconds and restrained continuing decorative motion; a left branching motif aligned with full-height destination rows in the reading page; and a complete compass in a reserved grid cell beside the Work opening title. Desktop styles, copy, destinations, program state, footer choices and backend remain unchanged. Reduced motion and no-script keep complete static geometry.
+
+## Work With Me editorial refinement (2027-01-02)
+
+Owner-requested scoped refinement: powder-blue progress track and plum compass-style marker on the same native eight-position selector; replace the four generic approach boxes with a clearly labeled illustrative exchange, a three-step quote, extra work and margin walkthrough and a concrete next-job quotation test. The actual catalog, all program IDs, fees, duration, deliverables, disclosure and CTA, hashes/history, keyboard behavior and tracking remain unchanged. Retain coaching, co-design and the separate written implementation engagement. The illustration is not a client outcome. Decorative finite drawing respects reduced motion/no-script and does not block reading. No backend change.

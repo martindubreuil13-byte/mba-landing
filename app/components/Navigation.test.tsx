@@ -52,7 +52,11 @@ describe("structure", () => {
   it.each([...allLinks, NAV_CTA].map((l) => l.href))("leads somewhere real: %s", (href) => {
     const [pathname, anchor] = href.split("#");
     expect(fs.existsSync(path.join(APP, pathname.slice(1), "page.tsx")), pathname).toBe(true);
-    if (anchor === "why-heading") expect(read("work/page.tsx")).toMatch(/id="why-heading" className="scroll-mt-/);
+    if (anchor === "why-heading") {
+      expect(read("work/page.tsx")).toContain("<WorkEditorial />");
+      expect(read("work/WorkEditorial.tsx")).toContain('id="why-heading"');
+      expect(read("work/workEditorial.module.css")).toMatch(/\.section h2\s*\{[^}]*scroll-margin-top:84px/);
+    }
     else expect(anchor).toBeUndefined();
   });
 });
