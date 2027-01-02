@@ -24,7 +24,7 @@ export default function CaseOpening({slug}:{slug:CaseSlug}){
       <div className={styles.caseDecision}>
         <h2>{copy.headline}{copy.accent&&<> <strong>{copy.accent}</strong></>}</h2>
         {slug==="kill-it"&&<div className={styles.metric}><strong>US$10–20 million</strong><p>The estimated cost of the proof-of-concept and pilot phase.</p></div>}
-        <div className={styles.caseNarrative}>{copy.lines.map(line=><p key={line}>{line}</p>)}{copy.note&&<p>{copy.note}</p>}</div>
+        <div className={styles.caseNarrative}><p>{copy.lines.join(" ")}</p>{copy.note&&<p>{copy.note}</p>}</div>
         <a className={styles.readCase} href="#case-body">Read the full case <ArrowRight aria-hidden="true" size={23} strokeWidth={1.5}/></a>
       </div>
     </div>
