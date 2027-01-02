@@ -1036,3 +1036,7 @@ Approved ivory folded lead essay presentation, finite decorative quotes, exact p
 ## Work With Me: seven-reason book (2027-01-02)
 
 Owner-approved replacement of the quote dialogue and order illustration with the reviewed physical book study. The cover and seven short statements use the exact approved original vector illustrations, finite turning and incoming ink state; no new offer or body copy. Desktop has a spread, phones a single page. All reasons are server-rendered, with native static reading if scripts are unavailable and instant reduced-motion navigation. Previous/next/direct buttons, scoped keyboard and horizontal touch gestures never capture document scrolling or the preceding selector's keyboard. The #why-heading deep link, original written implementation/coaching scope, definition link, all eight program records, pricing, compass, slider, Hub-only footer and contact routes are preserved. No backend or tracking changes.
+
+## 2027 Case Studies candidate (2027-01-02)
+
+Approved branch-to-five decision index, compact shared opening on each original case URL, finite decorative marks and direct full-body anchors. The original anonymized situation/tension/discovery summaries, detailed narratives, qualification of the US$10–20 million estimated proof-of-concept/pilot cost, no launch or savings claims, canonical links, consent and metadata remain. No client identities, new metrics or backend changes. Local candidate only.
